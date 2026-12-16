@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Courier · MuJoCo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#17344c;font:15px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1020px;margin:22px auto;padding:0 18px}
+header,.controls,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{margin:0 0 12px 0}h1{font-size:24px;margin:0;letter-spacing:-.5px}
+h2{font-size:17px;margin:20px 0 8px}header small{font-weight:600;color:#587181;margin-left:auto}
+canvas{display:block;width:100%;height:auto;border-radius:16px;background:#d6e0e3}
+.controls{background:white;padding:13px 15px;border-radius:13px;margin-top:10px;gap:15px}
+button,select{appearance:auto;font:inherit;font-weight:600;color:#28435a;border:1px solid #d0dce5;background:white;border-radius:8px;cursor:pointer;min-height:40px;padding:6px 12px}
+button:hover,select:hover{border-color:#1e847e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #31bba2}
+#play{background:#164342;color:white;min-width:85px;border:none}
+input{min-width:130px;flex:1;accent-color:#157368;cursor:pointer}
+#scan{min-width:0;flex:none;vertical-align:middle}label{cursor:pointer}
+output,time{font-variant-numeric:tabular-nums}
+.legend{margin:8px 0 0;color:#36526a;font-size:14px;gap:6px 20px}
+.legend span:before{display:inline-block;content:'';width:25px;border-top:3px solid #519e92;margin:0 6px 4px 0}
+.legend span+span:before{border-top:3px dashed #3164c3}
+.legend span+span+span:before{border:3px solid #d45129;border-radius:50%;width:8px;height:8px;margin-bottom:-1px}
+#events{display:flex;flex-wrap:wrap;gap:7px}
+#events button{font-size:14px;font-weight:500;text-align:left}
+#events time{display:block;color:#628196;font-size:12px}
+#events button[aria-current=true]{background:#ddf8f1;border-color:#1e847e}
+@media(max-width:560px){.controls{gap:8px;padding:10px}input{order:-1;flex:1 0 100%}select{margin-left:auto}header small{margin:0}}
+</style>
+<main>
+<header><h1 id="heading">Courier</h1><small id="subtitle"></small></header>
+<canvas width="960" height="540" id="screen" role="img" aria-label="Warehouse simulation"></canvas>
+<div class="controls">
+<button id="play" disabled>Play</button>
+<input type="range" id="seek" min="0" value="0" step="0.005" disabled>
+<output id="clock"></output>
+<select id="rate"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+</div>
+<div class="legend"><span id="actual"></span><span id="planned"></span><span id="blocked"></span>
+<label><input type="checkbox" id="scan"><b id="scanCaption"></b></label></div>
+<h2 id="eventsTitle"></h2>
+<div id="events"></div>
+</main>
+<script>
+"use strict";
+const data=/*COURIER_DATA*/null;
+const $=id=>document.getElementById(id), canvas=$("screen"), ctx=canvas.getContext("2d");
+const zh=navigator.language.startsWith("zh"), t=(en,cn)=>zh?cn:en;
+document.documentElement.lang=t("en","zh");
+$("heading").textContent=t("Courier · Route replay","配送车 · 路线回放");
+$("subtitle").textContent=t("MuJoCo simulation · Recorded odometry","MuJoCo 仿真 · 里程计记录");
+$("actual").textContent=t("Travelled","已行驶");
+$("planned").textContent=t("Planned route","计划路线");
+$("blocked").textContent=t("Range return","障碍测距点");
+$("scanCaption").textContent=t("Show 36 range beams","显示 36 束测距");
+$("eventsTitle").textContent=t("Jump to an event","跳转到事件");
+$("seek").ariaLabel=t("Simulation time","仿真时间");
+$("rate").ariaLabel=t("Playback speed","播放速度");
+const names={
+  ready:"就绪",planning:"规划",turning:"转向",moving:"行驶",braking:"刹车",arrived:"到达",
+  failed:"未到达",rerouting:"改道",obstacle:"发现障碍",reroute:"改道",request:"请求",
+  collision:"碰撞",stopped:"已停止",no_route:"无可用路线",route_blocked:"路线受阻",
+  outside_station:"未进入站点",timeout:"超时",waypoint:"经过路口"
+};
+function label(word){
+  if(zh && names[word]) return names[word];
+  return word[0].toUpperCase()+word.slice(1).replaceAll("_"," ");
+}
+function point([x,y],z=0){return [480+77*x+6*y,291+4.5*x-57.75*y-51.6*z]}
+function line(points,color,dashed=false){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin="round";
+  ctx.setLineDash(dashed?[7,6]:[]);
+  points.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([]);
+}
+function text(s,x,y,c="#eaf2f5",size=15,align="left"){
+  ctx.font="bold "+size+"px Segoe UI, sans-serif";
+  ctx.fillStyle=c;ctx.textBaseline="middle";ctx.textAlign=align;ctx.fillText(s,x,y);
+}
+const bg=new Image(),vehicles=new Image();
+const frames=data.frames, paths=frames.map(f=>point(f.pose));
+const end=frames[frames.length-1].time_s, events=data.events.filter(e=>e.type!=="waypoint");
+let current=0,playing=false,previous=0,animation=0,lastIndex=-1;
+function draw(i){
+  const f=frames[i],pos=paths[i];
+  ctx.drawImage(bg,0,0);line(paths.slice(0,i+1),"#519e92");
+  line([pos,...f.route.map(n=>point(data.waypoints[n]))],"#3164c3",true);
+  if($("scan").checked){
+    const [x,y,yaw]=f.pose;
+    f.ranges_m.forEach((r,k)=>{
+      const a=yaw+k*2*Math.PI/f.ranges_m.length;
+      const dest=point([x+r*Math.cos(a),y+r*Math.sin(a)],.23);
+      ctx.beginPath();ctx.moveTo(...point(f.pose,.23));ctx.lineTo(...dest);
+      ctx.strokeStyle=k===0?"#087887":"#27878266";ctx.lineWidth=k===0?2:1;ctx.stroke();
+      if(r<2.2){ctx.beginPath();ctx.arc(...dest,2,0,Math.PI*2);ctx.fillStyle="#0e786a";ctx.fill()}
+    });
+  }
+  if(f.detection){
+    const d=f.detection,[x,y,a]=d.pose,r=d.front_m;
+    const hit=point([x+r*Math.cos(a),y+r*Math.sin(a)],.23);
+    if(f.phase==="braking")line([point(d.pose,.23),hit],"#ff7a3d");
+    ctx.beginPath();ctx.arc(...hit,11,0,Math.PI*2);ctx.lineWidth=6;ctx.strokeStyle="white";ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle="#d45129";ctx.stroke();
+  }
+  const slot=(Math.round(f.pose[2]*36/Math.PI)+72)%72;
+  ctx.drawImage(vehicles,slot%12*96,Math.floor(slot/12)*96,96,96,Math.round(pos[0])-48,Math.round(pos[1])-56,96,96);
+
+  const mint="#62f1cc", ink="#14283b", emphasis=f.fault||f.detection?"#ffc376":mint;
+  ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(24,10,912,45,15);ctx.fill();
+  text(t("Courier","配送车")+"   /",46,33,"white",17);text(f.goal||"dock",158,33,mint,16);
+  let state=label(f.fault||f.phase);
+  if(f.detection&&!f.fault)state=f.phase==="braking"?t("Obstacle · braking","发现障碍 · 刹车"):t("Detour · ","改道 · ")+state;
+  text(state,350,33,emphasis,15,"center");
+  text(f.time_s.toFixed(1)+" s",586,33,"white",15,"right");
+  text(f.distance_m.toFixed(2)+" m",710,33,"white",15,"right");
+  text(t(f.reroute_count+" reroute"+(f.reroute_count===1?"":"s"),"改道 "+f.reroute_count+" 次"),912,33,emphasis,14,"right");
+  text(t("MUJOCO  /  SIMULATION","MUJOCO  /  仿真"),35,518,"#485f70",12);
+  text(t("Front  ","前方测距  ")+f.front_m.toFixed(2)+" m",625,518,ink,13,"right");
+  text(t("Contacts  ","碰撞  ")+f.collisions,914,518,ink,13,"right");
+  canvas.ariaLabel=(f.goal||"dock")+" · "+state+" · "+f.time_s+" s";
+}
+function seek(to){
+  current=Math.max(0,Math.min(to,end));
+  let lo=0,hi=frames.length;
+  while(lo+1<hi){const m=(lo+hi)>>1;if(frames[m].time_s<=current)lo=m;else hi=m}
+  if(lo!==lastIndex){draw(lo);lastIndex=lo}
+  $("seek").value=current;
+  $("clock").textContent=current.toFixed(2)+" / "+end.toFixed(2)+" s";
+  events.forEach((e,i)=>$("events").children[i].setAttribute("aria-current",
+    String(e.time_s<=current&&(!events[i+1]||events[i+1].time_s>current))));
+}
+function pause(){
+  playing=false;cancelAnimationFrame(animation);$("play").textContent=t("Play","播放");
+}
+function tick(now){
+  if(!playing)return;
+  seek(current+(now-previous)*Number($("rate").value)/1000);previous=now;
+  if(current>=end)pause();else animation=requestAnimationFrame(tick);
+}
+function init(){
+  events.forEach(e=>{
+    const b=document.createElement("button"),stamp=document.createElement("time");
+    stamp.textContent=e.time_s.toFixed(2)+" s";b.append(stamp);
+    const details=e.goal||e.route?.[e.route.length-1]||"";
+    b.append(label(e.reason||e.type)+(details?" · "+details:""));
+    b.onclick=()=>{pause();seek(e.time_s)};$("events").append(b);
+  });
+  $("seek").max=end;$("seek").disabled=$("play").disabled=!end;
+  $("scan").onchange=()=>draw(lastIndex);
+  $("seek").oninput=()=>{pause();seek(Number($("seek").value))};
+  $("play").onclick=()=>{
+    if(playing){pause();return}
+    if(current>=end)seek(0);
+    playing=true;previous=performance.now();$("play").textContent=t("Pause","暂停");
+    animation=requestAnimationFrame(tick);
+  };
+  pause();seek(0);
+}
+bg.src=data.background;vehicles.src=data.vehicles;
+Promise.all([bg.decode(),vehicles.decode()]).then(init).catch(e=>{
+  $("heading").textContent=t("Replay unavailable","无法显示回放");console.error(e);
+});
+</script>
+</html>

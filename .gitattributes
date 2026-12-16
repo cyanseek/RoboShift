@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.stl binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.webp binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.obj -text
+/arm/panda/** -text
+/arm/panda/manifest.json text eol=lf
+# Preserve the original receiver archive exactly as listed in FILES.sha256.
+/receiver/** -text whitespace=cr-at-eol,-blank-at-eof

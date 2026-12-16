@@ -1,0 +1,1346 @@
+[
+  {
+    "surface": 0,
+    "dropped": false,
+    "states": [
+      {
+        "image": "14ed1406403213eb3e408817b642c82d9bf3b0b4a7844ffbbf3638dd68200e1e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.20587891346369966,
+          "y_m": 1.3597522749631082e-17,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 6.015078267593126e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06380823326970538,
+          "belt_abs_shear_ns": 0.06383934868269615
+        },
+        "belt_m": -2.115683562302733e-22
+      },
+      {
+        "image": "874f46d6ff1583ca74a9dbca913afab218386aad1ff9c773b20af2f11681873f",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.40587891346369803,
+          "y_m": 1.7522643228933787e-17,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 9.544419529643642e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762038
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "9f2759c0b1cfeef1963e9853124e236e7279540dd6f0f8eac519a18b0d8a471c",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.6058789134636979,
+          "y_m": 2.0542045436036288e-17,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 9.690523104987264e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762086
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 0,
+    "dropped": true,
+    "states": [
+      {
+        "image": "14ed1406403213eb3e408817b642c82d9bf3b0b4a7844ffbbf3638dd68200e1e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.20587891346369966,
+          "y_m": 1.3597522749631082e-17,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 6.015078267593126e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06380823326970538,
+          "belt_abs_shear_ns": 0.06383934868269615
+        },
+        "belt_m": -2.115683562302733e-22
+      },
+      {
+        "image": "14ed1406403213eb3e408817b642c82d9bf3b0b4a7844ffbbf3638dd68200e1e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.20587891346369966,
+          "y_m": 5.54620828975076e-17,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 6.639388405757784e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.0654037785938216e-16
+        },
+        "belt_m": -1.2996707341705706e-21
+      },
+      {
+        "image": "874f46d6ff1583ca74a9dbca913afab218386aad1ff9c773b20af2f11681873f",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.4058789134636982,
+          "y_m": 5.931022039935517e-17,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 9.005834086562746e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620324
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 1,
+    "dropped": false,
+    "states": [
+      {
+        "image": "c8fd4d140dd244ef51a337e751dc3b661903001f474e45c048854ad91dbe1669",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.0019301997194844653,
+          "y_m": 3.4485790725614476e-17,
+          "z_m": 0.016992325238327863,
+          "speed_mps": 5.663851575679491e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06455359434123228,
+          "belt_abs_shear_ns": 0.06458015198373702
+        },
+        "belt_m": -3.775727096307985e-22
+      },
+      {
+        "image": "9388ad658983a7e2c8e3f7608dff02e4e41553fce109a1c7ddc333a007c2c8cc",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.19806980028051557,
+          "y_m": 3.7468624139591003e-17,
+          "z_m": 0.01699232523832789,
+          "speed_mps": 1.1175545013248272e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620234
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "15690cb989858f895b90b92acf9d35292178eacc8b42601e8ce4becd34e6bad3",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.39806980028051475,
+          "y_m": 4.1150320631299496e-17,
+          "z_m": 0.0169923252383279,
+          "speed_mps": 9.724998444043084e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762134
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 1,
+    "dropped": true,
+    "states": [
+      {
+        "image": "c8fd4d140dd244ef51a337e751dc3b661903001f474e45c048854ad91dbe1669",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.0019301997194844653,
+          "y_m": 3.4485790725614476e-17,
+          "z_m": 0.016992325238327863,
+          "speed_mps": 5.663851575679491e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06455359434123228,
+          "belt_abs_shear_ns": 0.06458015198373702
+        },
+        "belt_m": -3.775727096307985e-22
+      },
+      {
+        "image": "c8fd4d140dd244ef51a337e751dc3b661903001f474e45c048854ad91dbe1669",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.0019301997194844653,
+          "y_m": 7.583565560867434e-17,
+          "z_m": 0.016992325238327863,
+          "speed_mps": 5.690762175294362e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.3602254012549226e-16
+        },
+        "belt_m": -4.142976052580475e-22
+      },
+      {
+        "image": "9388ad658983a7e2c8e3f7608dff02e4e41553fce109a1c7ddc333a007c2c8cc",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.19806980028051555,
+          "y_m": 7.917831308166408e-17,
+          "z_m": 0.01699232523832789,
+          "speed_mps": 8.879126641748489e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762019
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 2,
+    "dropped": false,
+    "states": [
+      {
+        "image": "c946265e895dc14fce639d145dcd18496b9bed78cfdd858452a2ae6ddf32cf80",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.021139538859904047,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 6.325017020049774e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06440495584188859,
+          "belt_abs_shear_ns": 0.06442833053362414
+        },
+        "belt_m": -2.09694158798725e-23
+      },
+      {
+        "image": "d2bfa84fc490182e22bfdaa004ff319d86e05725290e9101c6c384a21da24d54",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.2211395388599042,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 1.1647082002339494e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620165
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "fb4649d2073f08a989d63cff33c4070a0caed807bfea8b752ce53ad2e936f43d",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.4211395388599028,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 9.351166147483925e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762086
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 2,
+    "dropped": true,
+    "states": [
+      {
+        "image": "c946265e895dc14fce639d145dcd18496b9bed78cfdd858452a2ae6ddf32cf80",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.021139538859904047,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 6.325017020049774e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06440495584188859,
+          "belt_abs_shear_ns": 0.06442833053362414
+        },
+        "belt_m": -2.09694158798725e-23
+      },
+      {
+        "image": "c946265e895dc14fce639d145dcd18496b9bed78cfdd858452a2ae6ddf32cf80",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.021139538859904047,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 5.829055396713568e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.0374444815126672e-16
+        },
+        "belt_m": 8.949228516363505e-22
+      },
+      {
+        "image": "d2bfa84fc490182e22bfdaa004ff319d86e05725290e9101c6c384a21da24d54",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.22113953885990417,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 1.1300856127063118e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762018
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 3,
+    "dropped": false,
+    "states": [
+      {
+        "image": "7960790beabf52ca535c227ab04e99b1cda2a804731aa0c8b9b36344fa43ff1f",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.18497928067343264,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.01699232523832788,
+          "speed_mps": 7.148265759049675e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.0638434513193529,
+          "belt_abs_shear_ns": 0.06389755151341679
+        },
+        "belt_m": -3.3064860541357206e-22
+      },
+      {
+        "image": "4138180013da6690d77a4f0271b1d421c5e7964324c333a3f1c9a7d00d484703",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.38497928067343135,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 1.119532138898082e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762024
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "30b318c2f363e4cb23d74d6cbbcfc01d37e031973fdb716b628ce99d652e9237",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.5849792806734311,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.0169923252383279,
+          "speed_mps": 9.657269489279421e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762092
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 3,
+    "dropped": true,
+    "states": [
+      {
+        "image": "7960790beabf52ca535c227ab04e99b1cda2a804731aa0c8b9b36344fa43ff1f",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.18497928067343264,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.01699232523832788,
+          "speed_mps": 7.148265759049675e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.0638434513193529,
+          "belt_abs_shear_ns": 0.06389755151341679
+        },
+        "belt_m": -3.3064860541357206e-22
+      },
+      {
+        "image": "7960790beabf52ca535c227ab04e99b1cda2a804731aa0c8b9b36344fa43ff1f",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.18497928067343264,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.01699232523832788,
+          "speed_mps": 6.809700028723582e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.0648836297760124e-16
+        },
+        "belt_m": -5.667669299894035e-22
+      },
+      {
+        "image": "4138180013da6690d77a4f0271b1d421c5e7964324c333a3f1c9a7d00d484703",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.3849792806734313,
+          "y_m": 0.012000000000000002,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 9.128662516056967e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762041
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 4,
+    "dropped": false,
+    "states": [
+      {
+        "image": "14511b71f2ac401147563c456fc0834d2d8aae20572613327719d06b6dfec10e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.2209774189637503,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.01699232523832787,
+          "speed_mps": 5.238677604844585e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06378519771570187,
+          "belt_abs_shear_ns": 0.06381345202189838
+        },
+        "belt_m": -6.538382287488939e-22
+      },
+      {
+        "image": "b83e50e29a8ca2e42b0c532bfeabbe9f59aa01b27f755b64e7e641923c7857e2",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.4209774189637485,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 1.0744766977657188e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620206
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "9f2759c0b1cfeef1963e9853124e236e7279540dd6f0f8eac519a18b0d8a471c",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.6209774189637487,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327895,
+          "speed_mps": 9.56980663618832e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762082
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 4,
+    "dropped": true,
+    "states": [
+      {
+        "image": "14511b71f2ac401147563c456fc0834d2d8aae20572613327719d06b6dfec10e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.2209774189637503,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.01699232523832787,
+          "speed_mps": 5.238677604844585e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06378519771570187,
+          "belt_abs_shear_ns": 0.06381345202189838
+        },
+        "belt_m": -6.538382287488939e-22
+      },
+      {
+        "image": "14511b71f2ac401147563c456fc0834d2d8aae20572613327719d06b6dfec10e",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.2209774189637503,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.01699232523832787,
+          "speed_mps": 5.183650428973692e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.468876880858003e-16
+        },
+        "belt_m": 2.3082645169684356e-22
+      },
+      {
+        "image": "b83e50e29a8ca2e42b0c532bfeabbe9f59aa01b27f755b64e7e641923c7857e2",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.42097741896374863,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 8.944417959921319e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762013
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 5,
+    "dropped": false,
+    "states": [
+      {
+        "image": "825d7677c8db9385ebd8feb6b161ced575e3314ee675b3c922eb79914e811afb",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.012014851653787469,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.679731493010256e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06463050900692559,
+          "belt_abs_shear_ns": 0.06467893596524855
+        },
+        "belt_m": 8.890481726036735e-23
+      },
+      {
+        "image": "8793bbf1a3592656daa823ff6068df681fd43de660aa18f602829a3443400a81",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.18798514834621266,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327874,
+          "speed_mps": 1.1501474759089788e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762011
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "c5341f73ee3cc6df8d863a12d9d0010bfd5bdc594b186e37da63e2f72d5773b3",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.38798514834621173,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 9.783823948677616e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762099
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 5,
+    "dropped": true,
+    "states": [
+      {
+        "image": "825d7677c8db9385ebd8feb6b161ced575e3314ee675b3c922eb79914e811afb",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.012014851653787469,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.679731493010256e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06463050900692559,
+          "belt_abs_shear_ns": 0.06467893596524855
+        },
+        "belt_m": 8.890481726036735e-23
+      },
+      {
+        "image": "825d7677c8db9385ebd8feb6b161ced575e3314ee675b3c922eb79914e811afb",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.012014851653787469,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.6529418509385285e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.3927761508880464e-16
+        },
+        "belt_m": -9.518743824393777e-23
+      },
+      {
+        "image": "8793bbf1a3592656daa823ff6068df681fd43de660aa18f602829a3443400a81",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.1879851483462127,
+          "y_m": -0.014000000000012862,
+          "z_m": 0.016992325238327874,
+          "speed_mps": 1.1446124201699173e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620165
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 6,
+    "dropped": false,
+    "states": [
+      {
+        "image": "57b0af6a62d4281dfc9926f77137602fa09ae1d368a862e347366330bc8707ea",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.02128210921200474,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.672577090430602e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06470915097373123,
+          "belt_abs_shear_ns": 0.06482511825300298
+        },
+        "belt_m": 2.1616310677171833e-22
+      },
+      {
+        "image": "dfc5897c83cccd31fdb7297d8652e68ddb2879f5f59232240dcecce5cd011899",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.17871789078799516,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327874,
+          "speed_mps": 9.711131377543388e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.031870282047620296
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "37648956880bdc296a0f5b06b0c573b26043f91d7fb9a9997607127a1f75f391",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.3787178907879942,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 1.0409663349855833e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762076
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 6,
+    "dropped": true,
+    "states": [
+      {
+        "image": "57b0af6a62d4281dfc9926f77137602fa09ae1d368a862e347366330bc8707ea",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.02128210921200474,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.672577090430602e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06470915097373123,
+          "belt_abs_shear_ns": 0.06482511825300298
+        },
+        "belt_m": 2.1616310677171833e-22
+      },
+      {
+        "image": "57b0af6a62d4281dfc9926f77137602fa09ae1d368a862e347366330bc8707ea",
+        "view": "pending",
+        "truth": {
+          "status": "pending",
+          "received": false,
+          "pending": true,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": -0.02128210921200474,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327888,
+          "speed_mps": 5.724093852933621e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.500930693136643e-16
+        },
+        "belt_m": 3.526773940609638e-22
+      },
+      {
+        "image": "dfc5897c83cccd31fdb7297d8652e68ddb2879f5f59232240dcecce5cd011899",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.17871789078799558,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327874,
+          "speed_mps": 1.1524230329880956e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762021
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  },
+  {
+    "surface": 7,
+    "dropped": false,
+    "states": [
+      {
+        "image": "902f19225df6b3ddcd679e7a504209e3c3a738fabb843b06013da16947f6d5d6",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.16852400871182957,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 5.582193623924656e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06407464860663445,
+          "belt_abs_shear_ns": 0.06413559054262821
+        },
+        "belt_m": 7.328712901367451e-22
+      },
+      {
+        "image": "2b37e9be76e94e0cbe40c35dd5c4f47a2ba3b74a828d01ca4765ebd8f21b32dd",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.3685240087118285,
+          "y_m": 0.018,
+          "z_m": 0.0169923252383279,
+          "speed_mps": 9.539630199994118e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762029
+        },
+        "belt_m": 0.19999999999999998
+      },
+      {
+        "image": "a424aeafe9a90e4e29ef861fd812ade9a0552804766b6315e1aa3450e40f8a67",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.5685240087118284,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327874,
+          "speed_mps": 1.0825561922160027e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762061
+        },
+        "belt_m": 0.4
+      }
+    ]
+  },
+  {
+    "surface": 7,
+    "dropped": true,
+    "states": [
+      {
+        "image": "902f19225df6b3ddcd679e7a504209e3c3a738fabb843b06013da16947f6d5d6",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.16852400871182957,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 5.582193623924656e-16,
+          "released": true,
+          "recovered": false
+        },
+        "pulse": {
+          "stage": "release",
+          "start_ms": 0,
+          "end_ms": 2000,
+          "ram_impulse_ns": 0.06407464860663445,
+          "belt_abs_shear_ns": 0.06413559054262821
+        },
+        "belt_m": 7.328712901367451e-22
+      },
+      {
+        "image": "902f19225df6b3ddcd679e7a504209e3c3a738fabb843b06013da16947f6d5d6",
+        "view": "received",
+        "truth": {
+          "status": "received",
+          "received": true,
+          "pending": false,
+          "wrong_bin": false,
+          "overrun": false,
+          "settled": true,
+          "x_m": 0.16852400871182957,
+          "y_m": 0.018,
+          "z_m": 0.016992325238327884,
+          "speed_mps": 5.632929079419003e-16,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "unpowered",
+          "start_ms": 2000,
+          "end_ms": 4600,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 2.475067554849904e-16
+        },
+        "belt_m": 4.708661685531881e-22
+      },
+      {
+        "image": "2b37e9be76e94e0cbe40c35dd5c4f47a2ba3b74a828d01ca4765ebd8f21b32dd",
+        "view": "unknown",
+        "truth": {
+          "status": "overrun",
+          "received": false,
+          "pending": false,
+          "wrong_bin": true,
+          "overrun": true,
+          "settled": true,
+          "x_m": 0.3685240087118285,
+          "y_m": 0.018,
+          "z_m": 0.0169923252383279,
+          "speed_mps": 1.088711940142106e-15,
+          "released": true,
+          "recovered": true
+        },
+        "pulse": {
+          "stage": "advance",
+          "start_ms": 4600,
+          "end_ms": 7200,
+          "ram_impulse_ns": 0.0,
+          "belt_abs_shear_ns": 0.03187028204762009
+        },
+        "belt_m": 0.19999999999999998
+      }
+    ]
+  }
+]

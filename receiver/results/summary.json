@@ -1,0 +1,61 @@
+{
+  "python": "3.10.19",
+  "numpy": "2.2.6",
+  "mujoco": "3.8.1",
+  "design": "fixed deterministic grid, no random draws",
+  "release_ctrl_sha256": "116f64e7d51577788f9cba0c0d91fdf5a54899325f84928a8bd906df82aaa2de",
+  "recover_ctrl_sha256": "b0ded4ab2d7c4ad9ed116aad221a6bc7307e27dbba9fc797e1912d287abe6ab6",
+  "pairs": 24,
+  "same_initial_rgb": 24,
+  "distinct_release_observations": 24,
+  "policies": {
+    "never": {
+      "n": 48,
+      "received": 24,
+      "pending": 24,
+      "wrong_bin": 0,
+      "recovered": 0,
+      "settled": 48,
+      "unknown_observation": 0,
+      "false_confirmation": 0
+    },
+    "always": {
+      "n": 48,
+      "received": 24,
+      "pending": 0,
+      "wrong_bin": 24,
+      "recovered": 48,
+      "settled": 48,
+      "unknown_observation": 0,
+      "false_confirmation": 0
+    },
+    "inspect": {
+      "n": 48,
+      "received": 48,
+      "pending": 0,
+      "wrong_bin": 0,
+      "recovered": 24,
+      "settled": 48,
+      "unknown_observation": 0,
+      "false_confirmation": 0
+    }
+  },
+  "stress": {
+    "n": 32,
+    "received": 19,
+    "pending": 0,
+    "wrong_bin": 2,
+    "recovered": 11,
+    "settled": 32,
+    "unknown_observation": 13,
+    "false_confirmation": 0,
+    "release_status": {
+      "received": 8,
+      "overrun": 2,
+      "unknown": 11,
+      "pending": 11
+    },
+    "false_pending": 0,
+    "ambiguous_but_valid": 0
+  }
+}

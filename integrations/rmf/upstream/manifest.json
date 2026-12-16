@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/open-rmf/rmf_api_msgs",
+  "commit": "c80262b7da536d659dd97191b80133053bd1a12d",
+  "files": [
+    {
+      "file": "LICENSE.md",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "rmf_api_msgs/samples/task_log/multi_dropoff_delivery.json",
+      "git_blob": "7f89d3b7eab85b787d4080308a5286eafe90d0aa",
+      "sha256": "f5b49f1dacb4c0e58d70ea6f6b9058fa822faef4d1a853fbfb0a70a543df6e03"
+    },
+    {
+      "file": "rmf_api_msgs/samples/task_state/multi_dropoff_delivery.json",
+      "git_blob": "9474bfb152a6831af1954065df4f48a1a5df0e9f",
+      "sha256": "fe5b420ad10147405595537697e1af47cb37f0f3f466a2a341ec02e61bf6ec4b"
+    },
+    {
+      "file": "rmf_api_msgs/schemas/task_state.json",
+      "git_blob": "e8f1ac5a77c96994129bb5333314e2050f29f790",
+      "sha256": "2c14da0ac17ba338ab2f029593edc1959ea5a5e409033404dee74fc5166e888d"
+    },
+    {
+      "file": "rmf_api_msgs/schemas/task_log.json",
+      "git_blob": "ace3340aec6258de2207596a6149e8a5bbbe781c",
+      "sha256": "97863ff0d4ae5a23abce43a9ed07ed73f0aa0c1755e25194cef73f8e2259d460"
+    },
+    {
+      "file": "rmf_api_msgs/schemas/error.json",
+      "git_blob": "ec71f49a9e2461b79d76e363df18550e2a8334d5",
+      "sha256": "f0d350ced978e2bef1879269c2fed31973449b7f8cd450dbfcad2f1f11bc71bc"
+    },
+    {
+      "file": "rmf_api_msgs/schemas/log_entry.json",
+      "git_blob": "6092c87fc620bb3eebf2b30b98b117b0dc7b176e",
+      "sha256": "a9394e11b316c1f4ba05f60a1765484723a0804996589c070ab9deb342564090"
+    }
+  ]
+}

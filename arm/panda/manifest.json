@@ -1,0 +1,82 @@
+{
+  "upstream": "https://github.com/google-deepmind/mujoco_menagerie",
+  "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+  "directory": "franka_emika_panda",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "blob": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e12684556d0154bdf2a9e77e7009ed680cd06ca89904f9e6303050f9fe59300c",
+      "blob": "fe10493a981079003d1f7fa245225703ad520b0f"
+    },
+    {
+      "path": "panda.xml",
+      "sha256": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+      "blob": "9592be16b71b25b3591d4dc8aadc6343ede3b38b"
+    },
+    {
+      "path": "assets/finger_0.obj",
+      "sha256": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c",
+      "blob": "104cf631a225dad6a0bdc8f5cf31dc994c75216f"
+    },
+    {
+      "path": "assets/hand.stl",
+      "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+      "blob": "4e820902eba7b9d959a2e0cc8091f4b0f09ed77a"
+    },
+    {
+      "path": "assets/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+      "blob": "def070c7077c0ddb33bbe16cd6c75f19dd318734"
+    },
+    {
+      "path": "assets/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+      "blob": "426bcf2d7a04e067e01ab198d0ccfef63c6846e8"
+    },
+    {
+      "path": "assets/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+      "blob": "b369f1599a3c1356611716621f998bd8b5a8863b"
+    },
+    {
+      "path": "assets/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+      "blob": "25162eeedf286d1e27fdd4ba38950ae90678bb0f"
+    },
+    {
+      "path": "assets/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+      "blob": "76c8c33c3e1e6c184f8c3693b390892c25b179e3"
+    },
+    {
+      "path": "assets/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b",
+      "blob": "6d6eb5203b88af66dd209f3866755fdaf718b22d"
+    },
+    {
+      "path": "assets/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15",
+      "blob": "2eeeeea1709d0fe8f5232ee81544b1d520f0f5e1"
+    },
+    {
+      "path": "assets/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040",
+      "blob": "6b563bff798a9b4607e3ae7e4e2847f13c0bda0b"
+    },
+    {
+      "path": "assets/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+      "blob": "2e9594a873f97e572ec68a4e0ab6d65f41f5007e"
+    },
+    {
+      "path": "assets/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+      "blob": "0532d057507637533d25f4b3ed451f213685a61d"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+__pycache__/
+.venv/
+*.pyc
+build/
+dist/
+*.egg-info/
+runs/
+.env*
+access.json
+*.db
+*.sqlite
+*.log
+*.wav
+*.tmp
+*.npz
+*.key
+.DS_Store
+Thumbs.db
+/NVIDIA Corporation/
+/paper/*.aux
+/paper/*.out
+/paper/RoboShift.pdf
+/paper/*.xdv
+/*.jsonl
+/outputs/
+/results/**/.cache/
+*.partial

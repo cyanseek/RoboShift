@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the software version and task family used."
+title: "RoboShift"
+authors:
+  - name: "RoboShift contributors"
+version: 0.1.0
+date-released: 2026-12-16
+repository-code: "https://github.com/cyanseek/RoboShift"
+url: "https://cyanseek.github.io/RoboShift/"
+license: MIT
+type: software
+keywords:
+  - robot-use agents
+  - computer use
+  - benchmarks
+  - active perception
+  - physical verification
+  - MuJoCo
+  - embodied AI

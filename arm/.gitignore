@@ -1,0 +1,9 @@
+__pycache__/
+*.npz
+detail_assets/
+evidence/
+example/
+*.mp4
+*.zip
+*.png
+*.log

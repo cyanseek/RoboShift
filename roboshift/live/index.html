@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>RoboShift</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/desk.css">
+  <script defer src="/motion.js"></script><script defer src="/desk.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mastline">
+    <div class="brand">
+      <svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="#a7f0be"/>
+        <path d="M9 25h6l8-12h6M11 8h6l-6 9h-1M28 30h-6l6-9" fill="none" stroke="#143d36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      RoboShift
+    </div>
+    <span class="product" data-label="workbench"></span>
+    <span id="online" class="network"></span>
+    <button type="button" id="language" class="headerButton">EN</button>
+    <button type="button" id="help" class="headerButton"></button>
+  </div></header>
+  <main class="wrap">
+    <section class="controls" aria-labelledby="shiftTitle">
+      <div class="shiftHeading"><h1 id="shiftTitle" data-label="shiftTitle"></h1><span id="mode"></span></div>
+      <div id="budget"></div>
+      <div class="actions">
+        <button id="single"></button><button id="autoplay" class="primary"></button><button id="finish"></button>
+      </div>
+    </section>
+    <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+    <section id="summary" hidden></section>
+    <nav id="mobileTabs" aria-label="Stations"></nav>
+    <div class="workspace" data-panel="arm">
+      <div class="stack workOrders" data-section="orders">
+        <section class="card orders">
+          <div class="titlebar"><h2 id="ordersHeading"></h2><span id="orderCount" class="counter"></span></div>
+          <div id="orders"></div>
+          <div id="changes"></div>
+        </section>
+        <section class="card ledger" data-section="ledger">
+          <div class="titlebar"><h2 id="ledgerHeading"></h2><button id="query" class="inline"></button></div>
+          <div id="ledger"></div>
+        </section>
+      </div>
+      <div class="stack workspaceCenter" data-section="arm">
+        <section class="card arm">
+          <div class="titlebar"><h2 id="armHeading"></h2><span id="armHint"></span></div>
+          <div id="tableView" class="camera">
+            <img id="armFrame" alt="" draggable="false" hidden>
+            <div id="armFallback" class="cameraFallback"></div>
+            <div id="pins"></div>
+            <div id="cameraStamp"></div>
+          </div>
+          <div id="rack"></div>
+          <div id="armTools"></div>
+        </section>
+      </div>
+      <div class="stack logistics" data-section="cart">
+        <section class="card courier">
+          <div class="titlebar"><h2 id="cartHeading"></h2><span id="cartLocation"></span></div>
+          <div class="travelFrame">
+            <img id="cartFrame" alt="" draggable="false" hidden>
+            <div id="cartFallback"></div>
+          </div>
+          <div id="cart"></div>
+        </section>
+        <section class="card receive">
+          <div class="titlebar"><h2 id="receiveHeading"></h2><span id="receiveStatus"></span></div>
+          <div id="receiverView" hidden>
+            <img id="receiverFrame" alt="" hidden>
+            <button type="button" id="expandView"></button>
+          </div>
+          <div id="receiver"></div>
+        </section>
+      </div>
+    </div>
+    <section class="commandDock" aria-label="Command">
+      <form id="commandForm" autocomplete="off">
+        <span id="prompt"></span>
+        <input id="command" type="text" maxlength="120" spellcheck="false" enterkeyhint="send">
+        <button type="button" id="mic"></button>
+        <button id="send" type="submit" class="primary"></button>
+      </form>
+      <div id="commandNote"></div>
+    </section>
+    <details id="events" class="card">
+      <summary id="eventsHeading"></summary>
+      <ol id="history"></ol>
+    </details>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalTop"><h2 id="modalTitle"></h2><button id="dismiss" type="button" class="iconButton"></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <noscript>RoboShift 需要启用 JavaScript。Enable JavaScript to use the workstation.</noscript>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "nominal_rows": 144,
+  "matched_pairs": 24,
+  "stress_rows": 32,
+  "verified_snapshots": 11,
+  "stress_status": {
+    "received": 19,
+    "overrun": 2,
+    "unknown": 11
+  },
+  "byte_identical_csv_and_png": 14,
+  "matching_physical_replays": 3
+}

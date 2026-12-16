@@ -1,0 +1,2 @@
+upstream/LICENSE.md -text
+upstream/rmf_api_msgs/** -text

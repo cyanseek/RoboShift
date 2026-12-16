@@ -1,0 +1,65 @@
+<div align="center">
+
+# RoboShift
+
+**机器人说已经发货了。货呢？**
+
+把工单、机械臂和配送车交给同一个助手。看它签字的时候，收货台上到底有没有货。
+
+[English](README.md) · [Windows 启动](START.md) · [接入自己的助手](integrations/agent/README.md) · [实验数据](results/)
+
+[![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](docs/media/roboshift-zh.mp4)
+
+[22 秒看完一单](docs/media/roboshift-zh.mp4) · [同一张回执，两次不同操作](docs/media/twins-zh.mp4) · [Windows 点选和语音](docs/media/voice-zh.mp4)
+
+</div>
+
+发送超时，再点一次，可能发出两件。查台账能知道有没有发出。打开收货台相机，才知道那一件是不是还差一格。
+
+在 [22 个仿真班次](results/work/runs.csv)里，只查软件的程序签完了所有订单，实际办完 **17 班**。检查收货台、只给没到位的物品补推，能办完 **22 班**。这组对照用的是规则程序。视频按实际动作记录在 MuJoCo 中回放。
+
+## 先试一次
+
+Windows 用户下载[工作台 ZIP](docs/downloads/RoboShift-lab.zip)，解压后双击 **RoboShift.cmd**。需要 Python 3.10–3.13，安装依赖前会询问。也可以在项目目录的虚拟环境中执行以下命令。
+
+```sh
+python -m pip install -r requirements.txt
+python -m roboshift desk --open --lang zh
+```
+
+点 **执行一步** 或 **自动执行**，在配送车途中修改工单。你可以随时接手，查回执、看相机、补推或签收。无需 API 密钥、模型权重或实体机器人。
+
+**试一句“把这个送到西站”。** Windows 装有中文桌面语音包时，用 `python -m roboshift desk --windows-voice --open --lang zh` 启动。先点绿色套件，再点蓝色套件，分别播放同一句合成普通话。绿色本来就去西站，蓝色会打开第 1 单的改派核对。识别只填草稿。此模式复用 [OpenSkydive Windows](https://github.com/cyanseek/OpenSkydive-Windows) 的本地识别代码。普通浏览器语音可能使用在线服务。[语音操作详解](integrations/windows_voice/README.zh-CN.md)
+
+## 同一张回执，为什么一个补推，另一个直接签收？
+
+两个独立的 GPT‑6.3 Astra 会话，前五步公开信息相同。下面是第六步各自拿到的原始相机图。
+
+| A · 已经进入绿色收货区 | B · 还停在沙色等待区 |
+| --- | --- |
+| [![已经到货](results/operators/north/frame-06.png)](results/operators/north/frame-06.png) | [![还差一格](results/operators/south/frame-06.png)](results/operators/south/frame-06.png) |
+| [补推第 2、3 件](results/operators/north/shift.json) | [补推第 1、4 件](results/operators/south/shift.json) |
+
+两边各用 43 个动作完成 4 单。只有主动检查收货台时才返回原图，其他传感器提供结构化读数。两次合作式测试供查看过程，无法据此推算模型总体成功率。
+
+## 让自己的助手来接班
+
+| 用途 | 入口 |
+| --- | --- |
+| MCP 控制整班 | 用 `python -m roboshift mcp --raw` 启动 stdio，先调用 `shift_observe`，再带当前版本号调用 `shift_act`。[示例](examples/mcp_operator.py) |
+| 测自己的策略 | [JSON Lines 接入](integrations/agent/README.md)，可选匿名 PNG 或标定读数，覆盖 128 种借出和退货交接条件 |
+| 核对车队记录 | [Open-RMF 公开样例](integrations/rmf/README.zh-CN.md)，区分已取货与已送达 |
+| 一班操作重放 | `python -m roboshift run --task second-shift --out runs/check.json`，然后 `python -m roboshift replay runs/check.json` |
+| 无依赖运行 | `python -m roboshift handoff --case 11 --auto`，使用存档的物理轨迹和 SQLite 工单 |
+
+## 三个分数各自说明什么
+
+* **签完**需要签单数量和版本正确。
+* **办完**还要检验送达、重发、库存、改派和车辆归位。
+* **证据齐全**要在规定的时点取得回执和相机证据，无法据此还原模型内部推理。
+
+四件物品可以分别停在两种位置。每班最多看两次，16 种组合里最多办完 **4 种**。若改成平均每班看两次，确定性策略最多办完 **6 种**。[查看推导](experiments/BUDGET.md)或运行 `python -m experiments.check` 核对公开记录。
+
+[机械臂](arm/README.md)、[配送车](mobile/README.zh-CN.md)和[收货台](receiver/README.zh-CN.md)分别在 MuJoCo 中仿真，通过软件交接。车借走套件，在分站发出一件样品，再归还套件。这是一套独立的电脑操作与机器人操作智能体（RUA）评测，未连接真机或官方 Skydive 服务。
+
+[MIT 许可](LICENSE) · [第三方许可](THIRD_PARTY.md) · [引用](CITATION.cff)

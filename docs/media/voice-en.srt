@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:04,584
+Select green · “Send this to West.”
+One voice command. Two orders.
+
+2
+00:00:04,584 --> 00:00:05,773
+Voice to text · “Send this to West.”
+The draft awaits review.
+
+3
+00:00:05,773 --> 00:00:07,973
+Order 2 goes West · No change
+The desk disables confirmation.
+
+4
+00:00:07,973 --> 00:00:12,079
+Select blue · “Send this to West.”
+Play the same audio again.
+
+5
+00:00:12,079 --> 00:00:13,246
+Same transcript · “Send this to West.”
+The pointer now refers to order 1.
+
+6
+00:00:13,246 --> 00:00:15,490
+Order 1 goes East · Confirm the edit
+Check the new destination.
+
+7
+00:00:15,490 --> 00:00:17,740
+Order 1 updated · East → West
+Only this order has changed.

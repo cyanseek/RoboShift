@@ -1,0 +1,48 @@
+name: Local desk and physical replay
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    timeout-minutes: 15
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+            exe: ./.venv/bin/python
+            gl: egl
+          - os: windows-latest
+            python: "3.13"
+            exe: ./.venv/Scripts/python.exe
+            gl: glfw
+    env:
+      MUJOCO_GL: ${{ matrix.gl }}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      ROBOSHIFT_NO_PAUSE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check argument forwarding and local logic server
+        run: python -B tests/test_bootstrap.py
+      - name: Create isolated environment
+        run: python -m venv .venv
+      - name: Install pinned packages
+        run: >-
+          ${{ matrix.exe }} -m pip install --only-binary=:all: -r requirements.txt
+      - name: Check the installed desk
+        run: ${{ matrix.exe }} -B bootstrap.py --check --no-open
+      - name: Run one physical shift
+        run: ${{ matrix.exe }} -B -m roboshift run --task second-shift --out runs/check.json
+      - name: Replay on the same runner
+        run: ${{ matrix.exe }} -B -m roboshift replay runs/check.json

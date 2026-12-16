@@ -1,0 +1,42 @@
+{
+  "task_id": "delivery_2021:11:08:23:50",
+  "lines": [
+    {
+      "phase_id": 2,
+      "item_index": 0,
+      "event_id": 2,
+      "order": {
+        "id": "demo-line-203",
+        "revision": 2,
+        "posted": false,
+        "item": "soda",
+        "quantity": 1,
+        "destination": "room_203",
+        "type_guid": "demo-soda",
+        "target_guid": "demo-ingestor-203",
+        "request_guid": "demo-request-41"
+      },
+      "request": {
+        "request_guid": "demo-request-41",
+        "target_guid": "demo-ingestor-203",
+        "items": [{"type_guid": "demo-soda", "quantity": 1, "compartment_name": "left"}]
+      },
+      "result": {
+        "request_guid": "demo-request-41",
+        "source_guid": "demo-ingestor-203",
+        "status": 1
+      },
+      "receipt": {
+        "id": "demo-observation-66",
+        "order_id": "demo-line-203",
+        "revision": 2,
+        "request_guid": "demo-request-41",
+        "item": "soda",
+        "quantity": 1,
+        "destination": "room_203",
+        "status": "received",
+        "observed": true
+      }
+    }
+  ]
+}

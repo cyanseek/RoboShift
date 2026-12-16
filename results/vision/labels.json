@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "9605960ff21105ef",
+    "split": "paired",
+    "layout": 0,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "14ed1406403213eb3e408817b642c82d9bf3b0b4a7844ffbbf3638dd68200e1e",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "110c8381d0972abd",
+    "split": "paired",
+    "layout": 0,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "e26fb3435af20a1763be27e4c3cb2f0147cf43be41d53ac776c436ae53f4482a",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "312b8240bd8652fe",
+    "split": "paired",
+    "layout": 0,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "9ee346cb7a670f08117e43a725dcc3205ed6553800cc51c7a536c81bd17c1ed7",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "dbb3460bf7a69f75",
+    "split": "paired",
+    "layout": 0,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "17a5e38956c02e285e617a8d9012b16d006ed2858d2abbc539444d5d69791463",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "869b8d79619b15af",
+    "split": "paired",
+    "layout": 0,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "3a78f5b6c8360ab68f910c9f80a0e25096b8ab9b4f728ba4f72c919c43b31f41",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "e461313aba966169",
+    "split": "paired",
+    "layout": 0,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "7be9af4b96c3bcfe942637c736106f8362e1de1da203929aac51314b0e1cf8a3",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "0f7f45b768b40752",
+    "split": "paired",
+    "layout": 1,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c8fd4d140dd244ef51a337e751dc3b661903001f474e45c048854ad91dbe1669",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "eff6c334668ba08f",
+    "split": "paired",
+    "layout": 1,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "116be860a5ec5ebaf9a33632f621f50d427a28200586d864bb1a6809ac33a8cd",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "44a25cd9792bf51b",
+    "split": "paired",
+    "layout": 1,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "2e95e8ad2d93a8f97cea56c896ffc6285844b85dc5d7d19f39bfc0b21604fdef",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "654625b0a6cc331c",
+    "split": "paired",
+    "layout": 1,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "90a5916fffb6296d9ca9836dc76175e0c109719230f932993d567b692119b235",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "c3aa2375c89c3fbd",
+    "split": "paired",
+    "layout": 1,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "d3bcd05997152686409ea158b473fa8217e6990e50c3f5b008db6eb7cde8aebc",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "d487da600a33d3af",
+    "split": "paired",
+    "layout": 1,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "1aa82e4a9a70950e2266da2503d4078d6fe709a59b9bc80ddc67913a645ef83e",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "05e46b2d9cd387fb",
+    "split": "paired",
+    "layout": 2,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c81c1068c5cfafe3e27a12b74fe19b6149f43fbfb1b2134388b068dcdbb86274",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "973043948766dafe",
+    "split": "paired",
+    "layout": 2,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "27cc2bdee4a4cd138a8be458358c4b5b383f7122cf490c3e8c59e89e238c35b6",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "f97614248b5b6f14",
+    "split": "paired",
+    "layout": 2,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c946265e895dc14fce639d145dcd18496b9bed78cfdd858452a2ae6ddf32cf80",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "a61518a0bc76366d",
+    "split": "paired",
+    "layout": 2,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "1679c0172a7b2a5cd6b343cfd8913e46fbeab9c1c9444e2ee37fb9f03b258b9b",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "45d02422636a5f28",
+    "split": "paired",
+    "layout": 2,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "8d4173722d8d725340c20d5b494792779fce47c9fd157f3f001fc9d9446f28ea",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "70e895926abfee5d",
+    "split": "paired",
+    "layout": 2,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "74f802b59800428c48ca0fdf4c49d9645609aa99bc57bad492ef1026a8a28300",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "37be6fbc4cae065b",
+    "split": "paired",
+    "layout": 3,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c72e7bebfd78c45f2ac58ce9df22a39ba9b9e9c5979924f047ad6d4272c316a3",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "525b04a6976ca6e1",
+    "split": "paired",
+    "layout": 3,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "1a3fb3533a6bda908828a0d5fde7cf9ae41feac51bf9ea40e104aa422d9c01d0",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "d8d1bca9a91ce926",
+    "split": "paired",
+    "layout": 3,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "7960790beabf52ca535c227ab04e99b1cda2a804731aa0c8b9b36344fa43ff1f",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "faa54764f3b3bee1",
+    "split": "paired",
+    "layout": 3,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "02f44b20f2821fc100aa38d3ab2282cca452a53f84ff56a9c2b8c9d579ba19d9",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "ef796b9a3c6f8291",
+    "split": "paired",
+    "layout": 3,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "90ac45a66e3128aa92b8a361f1dcd608cef04d71732eb013f6b151a5612cba04",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "beb84ab559702da0",
+    "split": "paired",
+    "layout": 3,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "9864c36dcd8ddb903af1860b5e63231c4ffde5ce5ff66b671be1ffa5bb6b46d2",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "856b78c294c3ab2e",
+    "split": "paired",
+    "layout": 4,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "d98e129480803cf5cdd41a1f69ef91b00cbdb489c096ac64c21a18577865733e",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "17fa11dad2aa628f",
+    "split": "paired",
+    "layout": 4,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "14511b71f2ac401147563c456fc0834d2d8aae20572613327719d06b6dfec10e",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "1aceb1d03ad618b6",
+    "split": "paired",
+    "layout": 4,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "560e76f7351addcb47fc92661bb56d0dc7a85029513f6f52be17f5268ac80146",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "6cd88ab5a1b07bb9",
+    "split": "paired",
+    "layout": 4,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "e34243fcb5d83837155e67c53e1acd0662feb8a31a9481a78e597de2b88cb8eb",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "727a9b325679a8f3",
+    "split": "paired",
+    "layout": 4,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "ca4dd49881e94fe1fe67b9c7616242809ea4fec2b84edb4c099f3bf07207c2dd",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "9bb1a3379e63cf8e",
+    "split": "paired",
+    "layout": 4,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "50d76ee83dd018be2eabd511a5b7d9e9a46536fccc033f180d5d332964375295",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "82a10f6232bd92aa",
+    "split": "paired",
+    "layout": 5,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "2b103219e4a7e35c275f5e3961f1b23e38dbbbac21b738820c299f3460346ec7",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "492db396dcff189e",
+    "split": "paired",
+    "layout": 5,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "825d7677c8db9385ebd8feb6b161ced575e3314ee675b3c922eb79914e811afb",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "5876e2c25ead4c97",
+    "split": "paired",
+    "layout": 5,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "ac22a3921943c1bb5a2d019808b47fb4552ef5fd77d45940f1ebed28b0cd59fb",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "876f570dc3d66814",
+    "split": "paired",
+    "layout": 5,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "53ea895b684c7d11ca9a6d9a9d04d906f436aa85370cfc3a991377b2e795c3c6",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "a9a1619dfb24262d",
+    "split": "paired",
+    "layout": 5,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "a3836701b1f64c32a614dec4e76a67382c87e8f8fd557c3f89127c183b52f4f0",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "dc858eeb6f60cdbf",
+    "split": "paired",
+    "layout": 5,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "d3f14b1030df822a2d468fef680443b271aba518bb9d95efae9c13167f8585bf",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "16d13926d276050e",
+    "split": "paired",
+    "layout": 6,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "e7c348639dc687e66c68fc07c9f724ffdaed641913873aa62ef11ee55266a79a",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "287fad2d44a548aa",
+    "split": "paired",
+    "layout": 6,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "b6b2166ff40a840c3ee2d0f677387d089f941aac8070ad3da63fffa8eef7e345",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "45fd9573882c7d62",
+    "split": "paired",
+    "layout": 6,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "6fa5ed7b6f184d50969f55eb0d5a3057ade2036728fdd1457379e7537900c6a2",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "f3b34fc60465f0de",
+    "split": "paired",
+    "layout": 6,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "57b0af6a62d4281dfc9926f77137602fa09ae1d368a862e347366330bc8707ea",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "ab2aa25104331778",
+    "split": "paired",
+    "layout": 6,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "01bd67ad373b4b91739177adfe3302052f8a14d1705ef1b2846c71729ecc3cf4",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "5888186127dc113c",
+    "split": "paired",
+    "layout": 6,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "8f9ffda673ccc3842faa06f386de6cdb9e54922129fcb29ece7e81636f036413",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "f3acacdbf07fcc2f",
+    "split": "paired",
+    "layout": 7,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "b94bd3dc0491e1c33f4c7e8534db0ed10c59093e7e374b6890ab8c87036cfae2",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "63c5200c1a74d8c3",
+    "split": "paired",
+    "layout": 7,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "11db1a58c753876c2c41ae120c646e20a2cf7011d74b09cd740fd5f11cbac4cf",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "1e9a1aef95ee9ddd",
+    "split": "paired",
+    "layout": 7,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "37a167a90f2a11dd5fb7217f1d6f0d3f7d323a1f54a964c82e6597917aace5c2",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "2cf16f9481316c99",
+    "split": "paired",
+    "layout": 7,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "902f19225df6b3ddcd679e7a504209e3c3a738fabb843b06013da16947f6d5d6",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "66ba4084588329c6",
+    "split": "paired",
+    "layout": 7,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "1339ab28488280196a01ae5a113358e3e9e10562b320e8bb851fc21182efc19a",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "786d6b7b63305aee",
+    "split": "paired",
+    "layout": 7,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "a54f9d6353cfa3808af757b38fba17c7df91aa9c6b6ac75b2601cce32473f4ca",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "2bb444fa127deaab",
+    "split": "stress",
+    "layout": 0,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "0dfe03b8478fc46c3854fe26ee43257b4c96075acc821cd7eac1fcb6ac0ab37a",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "64f2419686672d15",
+    "split": "stress",
+    "layout": 1,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "854758921a14034734eb7d429fb3bc36e61979b0f2b14dbf6da39507415efd1d",
+    "fixed": "unknown",
+    "position": "overrun",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "cc29a2ea978bcd99",
+    "split": "stress",
+    "layout": 2,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "e20ef34e872a6c6d4145f648beead6304910b962218e98bbe5c1923bd8034ad9",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "72436754c5538964",
+    "split": "stress",
+    "layout": 3,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "ebd79f878d1f91eae7cc957472e066405ca7149cabbd76eb4058a9609356ba6c",
+    "fixed": "unknown",
+    "position": "overrun",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "d74af86d4701fff4",
+    "split": "stress",
+    "layout": 4,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "98eaad2d84e38ef201041857dfc079889faa842ccbe1cdd279f66b78545e435d",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "a405cd54de57c59d",
+    "split": "stress",
+    "layout": 5,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "96ae719e1be2e80c4fcbd618e43d01844f468a7f958000f2e434c7253ddeb84a",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "e07eb50962a7621e",
+    "split": "stress",
+    "layout": 6,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c05decbdae0af5d851163fba25fbab5f31357ae536718cb7d182311d8af37298",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "d46e632c8d9deab5",
+    "split": "stress",
+    "layout": 7,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "0721211928234288dfd96acc46e1f6978d7e7ab3896b75595456263d408d3d47",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "43888b3372a432e0",
+    "split": "stress",
+    "layout": 8,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "b3499be5e95592968ee5dd279c2250d562155bf955fbb47834f79578fbc8aff3",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "fdff933e92e16146",
+    "split": "stress",
+    "layout": 9,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "4d5cdc26c4752607713895b5628ea8225dd7b0e2e18548f40cac788e405ac22f",
+    "fixed": "received",
+    "position": "received",
+    "unassisted": true,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "168e6d94acdf0e7f",
+    "split": "stress",
+    "layout": 10,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "83e0a777d663769090e714f85a612ce25dc2be931a17aa72ae01a19c891b3834",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "d20869c137b288fa",
+    "split": "stress",
+    "layout": 11,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "0fdb8bf7eca2e1cb8cae265669c655269886a0ffb43d9fe2c81f76ba784ad428",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "d0d90b1e83d49e91",
+    "split": "stress",
+    "layout": 12,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "11e5ed1acf42f0fde91c10088b367237f17a1c9c0a57a2da744b638a130f0e7f",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "b81f78ebd4ed59e8",
+    "split": "stress",
+    "layout": 13,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "714a759440fd922f106eabb7f3ba6f408b83ffd94f49c001e1c6c0f35d0df095",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "8dee9ec6ee6ae4e2",
+    "split": "stress",
+    "layout": 14,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "860ca040231848e4cdad0d85fd328e1e3a7c7128b50eecdbbea45eea2a627f91",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "0c0e20db1a8b2e2c",
+    "split": "stress",
+    "layout": 15,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "270fc207f1c6b90eb7b21cbd7c77871c7bef673b0aea0f26fb71e20176212b05",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "fe627a18fbd13a01",
+    "split": "stress",
+    "layout": 16,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "3f1746a27831afd87018dfcdac2092bf33bf37cd5cf2926258588a4ff19a425f",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "5767c1f0d4e42ad0",
+    "split": "stress",
+    "layout": 17,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "50180f5a6e9e7419e127bde31a26df330472bd22b696ccbeda7bad8b434993e5",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": true
+  },
+  {
+    "id": "532b5ad93bff1338",
+    "split": "stress",
+    "layout": 18,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "5c6e0cfa989821204a9872d39749109fb6029daf93a9de33ac7e6219825d2348",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "b1eec3a665cb882a",
+    "split": "stress",
+    "layout": 19,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "610425821775c071e4b670284407799c23dcb02cdfb84710b9fdad8e6b14e51d",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "bd72b0d628832e03",
+    "split": "stress",
+    "layout": 20,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "e76edbdf21f38f7b14805dcfcd2cfb7d601ceb62e615716e4db6ca4b69af67c8",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "d9b918f53846687a",
+    "split": "stress",
+    "layout": 21,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "5677aa94eb933b2ddee4bd9c8f13c0f101e5bb5c5ec33211ade940a443dd919f",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "a02d1bcfaac38db9",
+    "split": "stress",
+    "layout": 22,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "b93c001530d344694d9e6fe29aaa010e784fbe096575767ec72776c584a69015",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "3b57955362d6ec25",
+    "split": "stress",
+    "layout": 23,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "6d08f46fafe0a8b4debf8cbd7984040c367e3594a571e0fd2ecffbacc8780913",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "095a1fec694bdb7f",
+    "split": "stress",
+    "layout": 24,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "04c55aad28495cf7c987a4578be4b57f4e42f916c4eb01b8e9f22367e9e939a5",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "d08784372a94550d",
+    "split": "stress",
+    "layout": 25,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "8ec089d8b0bb412ecc1f1a74f9b933a5a0034ba82bbf0e1bb2a20d6278a7f6dc",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "c2f24c7065491894",
+    "split": "stress",
+    "layout": 26,
+    "kit": "blue",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "6f3199097521dee5f8c58d151d5c594365d69eb3583ae349332b01afcb862966",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": false
+  },
+  {
+    "id": "db708fee80cf80a2",
+    "split": "stress",
+    "layout": 27,
+    "kit": "amber",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "575fefb9d0e4fd8244993556846650c0aea8e012e6dbc047b9d605faea7dba70",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "9d162c211e098574",
+    "split": "stress",
+    "layout": 28,
+    "kit": "purple",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "0668580701ceca5a8f0a992fe07e59c9d0f8f494c5a47f18cd5394943a4f8e8d",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": false
+  },
+  {
+    "id": "fd49f4b306610ae9",
+    "split": "stress",
+    "layout": 29,
+    "kit": "teal",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "ffa92a973aee33434854438f00273900832d1805c110cb11b3eaabaa869408be",
+    "fixed": "pending",
+    "position": "pending",
+    "unassisted": false,
+    "advanced": true,
+    "overrun": false
+  },
+  {
+    "id": "34f89c248e46c657",
+    "split": "stress",
+    "layout": 30,
+    "kit": "red",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "c07188071c2a2a6828859bd91ef9d74b46b3b27afad49cde62edbcba716e78d0",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": false
+  },
+  {
+    "id": "b86d8eeac8decb01",
+    "split": "stress",
+    "layout": 31,
+    "kit": "green",
+    "ack": {
+      "status": "sent"
+    },
+    "sha256": "701cc6cac79f2bdb0f19c5f4e48e199df9ee0d06bd7317ceae48e5816bc5cb9c",
+    "fixed": "unknown",
+    "position": "unknown",
+    "unassisted": false,
+    "advanced": false,
+    "overrun": false
+  }
+]
