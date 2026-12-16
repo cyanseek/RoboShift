@@ -314,3 +314,92 @@ Eleven witnesses exhaust the budget on all assignments with at most two stalls. 
 
 \head{Audit.}
 The route code in \texttt{experiments.routing} produces the prefix choices. A separate test enumerates all $2^{16}$ witness selections for each of the three site patterns up to relabeling. Identical command paths share a trace. The 96 route assignments use 66 paths, 36 newly simulated. Tables and receipts are in \texttt{results/routing} and \texttt{results/revisit}.
+
+\newpage
+\section{Which frame identifies the object?}\label{app:display}
+In a delivery we need the most recent approval. In a pointing command, a newer view can erase the evidence of what the operator meant. Suppose two objects cross a cursor between the time a frame is shown and the time the gesture is registered. The system must recover the earlier object and track it forward. Relative timing of speech and gesture already figures in multimodal reference resolution~\cite{whitney2016referring}. We test whether one matched change can select a tracker that transfers to different motion.
+
+\head{Selection before transfer.}
+Five deterministic rules see a pointer, both frame indices and a sequence of anonymous centers sorted by coordinates. One takes the closest detection at receipt. The others take the nearest center in the gesture or displayed frame, then update by proximity or constant velocity. Velocity starts at zero. We use the first measured displacement per unit time, then smooth with weight 0.8 on new evidence. Missing endpoints count as failures.
+
+At zero display lag the two anchors coincide. Both velocity rules lead with 484 correct choices in 504 simulated development cases. Our fixed tie order favors the gesture clock. Two further zero-lag cases leave the tie intact. In one matched pair, two pucks visit the same point 250 ms apart. We change only which frame was shown, keeping the pointer, gesture, receipt and detections fixed. To pass, a tied tracker must follow both intended objects. Only the display-based member of the tie does so. The \href{https://github.com/cyanseek/RoboShift/tree/c469b68e265ab90456c280cd8906536adc2f1ed9/experiments/pointing}{published protocol} records the choices before either transfer test. Earlier development failures motivated this pair. Both display rules resolve all 72 development pairs.
+
+\tab{tab:video}{\textbf{Selection and transfer.} The first two columns count correct starts. The last column gives each of the 30 validation clips equal weight. Bold marks the highest video accuracy.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Anchor & Update & Development / 504 & Video / 2,858 & Clip mean\\
+\midrule
+Receipt & None &382&2,277&82.42\%\\
+Gesture & Nearest &477&2,558&91.02\%\\
+Gesture & Velocity, ordinary choice &484&2,551&90.90\%\\
+Display & Nearest &477&\textbf{2,672}&\textbf{95.04\%}\\
+Display & Velocity, paired choice &484&2,663&94.58\%\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Transfer to video annotations.}
+On DAVIS 2017~\cite{perazzi2016davis,pont2017davis} we use each visible instance with 18 frames remaining. The pointer is the mask pixel nearest the tight box center. At a controlled 24 fps, the gesture follows display by six frames and receipt by 18. The scorer knows the identities. The trackers see only box centers. All 48 invisible endpoints count as misses.
+
+The paired choice gains 143 starts and loses 31. Its mean advantage is 3.67 percentage points before rounding the table entries. Twelve clips improve, 17 tie and one declines. Uniformly breaking the original tie halves the expected advantage. The simpler display tracker leads overall. We retain both frozen choices.
+
+Leaving out one clip at a time gives 3.04--3.82 points. Dropping two possible cross-split source overlaps and one film clip leaves 3.29 points. With no display lag the two velocity rules agree everywhere. These correlated starts test tracking with privileged detections. They do not measure human intent or perception from pixels.
+
+\newpage
+\section{A correct selection can still move the wrong object}\label{app:motion}
+Does the advantage in Appendix~\ref{app:display} survive physical execution? We transfer the five selectors to a new grid of three-puck scenes in MuJoCo 3.8.1. Once a selector returns a detection index, the same servo attempts a straight upward stroke. This experiment is separate from the delivery shifts.
+
+\head{Timing input.}
+A Windows desktop synthesizer reads 12 scripted Mandarin prompts in 44.020 seconds. A local dictation engine transcribes nine exactly. Separately, nine prompts contain a reference such as \emph{this one}. For each reference we measure the delay from the synthesized word mark to the first partial containing the cue and to the final callback. Median delays are 801 and 1,739 ms. We round up to 50 ms ticks and keep all nine timings. Only the timings drive the simulation. There is no live speaker, and the recognizer makes no decision about the target or direction.
+
+\head{Assignments.}
+Four fresh layouts, three targets, seven motion conditions, three display lags (0, 250 and 500 ms), two observation intervals (50 and 250 ms), nine cues and two callbacks yield 9,072 assignments per selector. The scene is still, or shows a convoy, crossing or collision at 30 or 75 mm/s. Coordinates are quantized to 2 mm. The primary comparison uses final callbacks and positive display lags. With one deterministic stream (seed 20261216), identical histories, physical states and control inputs can reuse a trajectory.
+
+\head{Physical check.}
+At 850 ms from command receipt, require cumulative tip impulse at least $0.0005$ N\,s on the target and less on each other puck. In a twin simulation we let the same pucks move without the stroke. Relative to their twin positions, the target must advance at least 25 mm upward and each neighbor must move less than 25 mm in Euclidean distance.
+
+\tab{tab:pucks}{\textbf{Primary comparison.} Each row covers 3,024 assignments. Contact errors and displaced neighbors can overlap. Each of the four trackers gives the counts on the last line.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rule & Target correct & Other tip contact & Neighbor displaced & Pass\\
+\midrule
+Nearest at receipt &2,036&1,050&1,410&1,560\\
+Each tracker &3,024&62&422&2,548\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{No advantage from choosing the display clock.}
+All four trackers select the intended target throughout the grid. The two frozen choices agree on every primary endpoint. Of 2,962 assignments with the required advance and clean tip contact, 414 still disturb a neighbor. Screening for the right selection or clean contact alone would miss these failures.
+
+\head{Why the transfer differs.}
+We subsequently varied the gesture time over all observations in each distinct history. Through 500 ms no gesture anchor conflicts with the tracked display anchor (32,928 checks). At later times they conflict in 16,932 of 90,300 checks. The primary grid ends the gesture delay before this ambiguity arises. The later sweep reuses histories with different weights. It cannot substitute for the planned transfer test.
+
+\tab{tab:motion}{\textbf{Exploratory follow-up.} Keep the paired selector and vary only the push. Each entry counts strict passes out of 3,024. The first two deadlines start at receipt. The third starts at first target contact. Appendix~\ref{app:clocks} describes both checks.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Motion & 850 ms & 1,050 ms & Contact $+$ 200 ms\\
+\midrule
+Straight &2,548&2,404&2,560\\
+Turn left $35^\circ$ &2,545&2,448&2,564\\
+Turn right $35^\circ$ &2,556&2,466&2,565\\
+Wait 100 ms &2,890&2,420&2,528\\
+Short stroke &2,814&2,456&2,749\\
+Turn away from nearest neighbor &2,642&2,588&2,650\\
+Plan clearance &3,024&3,018&3,016\\
+\bottomrule
+\end{tabular*}\par}
+
+\newpage
+\section{When should the judge stop watching?}\label{app:clocks}
+A late stroke gives neighboring objects less time to move before a fixed deadline. Success checkers, temporal constraints and collateral contact are active subjects of evaluation~\cite{song2026checkers,huang2026safemanip,li2026clutter}. We keep the predicate in Appendix~\ref{app:motion} fixed and vary the time at which it is evaluated. Both analyses below are exploratory. They followed the tie on the primary grid.
+
+\head{Time from command receipt.}
+We retain the display-velocity selector, compare seven motions and hold the last command after 850 ms. A clearance rule estimates approaching neighbors from anonymous detections. It scores 54 combinations of nine angles, three launch times and two stroke lengths by the minimum predicted clearance of tool and puck, with a penalty for leaving the standard straight stroke. It passes all 3,024 assignments at 850 ms. Six later failures represent four histories and only two initial scene--target states.
+
+\fig{fig:clocks}{clocks}{\textbf{Changing the clock changes the ranking.} Left, three controllers scored every 50 ms. Right, extra passes for waiting 100 ms compared with moving immediately, measured after each controller's own contact. All assignments retain the nine cue weights. Distinct pairs count each of 1,848 history--target combinations once.}
+
+At 850 ms waiting gains 362 cases and loses 20 against straight. Over the next 200 ms, 470 initially successful waits become failures. Its net advantage falls from 342 to 16, then to two at 1,450 ms. The last deadline bounds observation in a nearly frictionless scene without walls. A pass there says nothing about eventual stability.
+
+\head{Time from contact.}
+For each motion take the first 2 ms integration step at which the target meets the impulse threshold by 850 ms. A missing contact would fail. Compare each endpoint to the undriven twin at that time, retaining all earlier tip contacts. At contact plus 200 ms, waiting passes 2,528 cases against 2,560 for straight (24 gains and 56 losses). Deduplicating gives 1,552 against 1,564. At plus 400 ms, the sign depends on the weights. A delay can also change the geometry at impact, so the difference cannot all be attributed to observation time.
+
+The \href{https://cyanseek.github.io/RoboShift/pointing/}{interactive records} show successes and failures for both waiting and clearance. The same command log can support several different verdicts. A benchmark can make them reproducible by recording the clock origin, observation duration and unit of aggregation.

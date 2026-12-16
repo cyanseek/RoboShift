@@ -1,0 +1,5 @@
+runs/
+*.wav
+*.exe
+*.pdb
+__pycache__/

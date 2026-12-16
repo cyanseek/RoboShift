@@ -4,7 +4,7 @@
 
 **The robot says “sent”. Did the parcel arrive?**
 
-A robot delivery benchmark for computer use and robot use agents. One assistant runs the work queue, a robot arm and a courier. Check every signature against the receiving camera.
+A robot delivery benchmark for computer use and robot use agents. One assistant handles desktop work orders, a robot arm and a courier in the same shift. Check every signature against the receiving camera.
 
 [**Watch now**](https://cyanseek.github.io/RoboShift/) · [Download the lab](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 takeovers](https://cyanseek.github.io/RoboShift/#operator) · [Paper](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [中文](README.zh-CN.md)
 
@@ -12,7 +12,7 @@ A robot delivery benchmark for computer use and robot use agents. One assistant 
 
 [22-second replay](https://cyanseek.github.io/RoboShift/watch/shift/) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/watch/camera/) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/watch/voice/)
 
-[48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Proof of delivery](https://cyanseek.github.io/RoboShift/budget/) · [Bring your own agent](integrations/shifts/)
+[48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Proof of delivery](https://cyanseek.github.io/RoboShift/budget/) · [Watch a push fail late](https://cyanseek.github.io/RoboShift/pointing/) · [Bring your own agent](integrations/shifts/)
 
 </div>
 
@@ -64,6 +64,14 @@ Forcing a journal check on timeout cut duplicates from 32 to zero. The model the
 
 In a separate takeover test, Qwen2.5-VL-7B got 64 of 128 initial RGB decisions right. A rule that only reads approval reproduced all 128 choices. In 64 pairs where the location changed and a different action was required, the model never switched. There were 16 distinct input pairs. [See the images side by side](https://cyanseek.github.io/RoboShift/pairs/) · [Audit 5,880 decisions](experiments/EVIDENCE.md) · [What happens at the boundary?](experiments/BORDER.md)
 
+## What if the judge stops watching too soon?
+
+[**Watch both pushes for 13 seconds**](https://cyanseek.github.io/RoboShift/pointing/) · [Compare seven controllers](https://cyanseek.github.io/RoboShift/pointing/#clock) · [Code and records](experiments/pointing/)
+
+In a separate MuJoCo test, the robot must advance one puck without disturbing either neighbor. A controller that waits 100 ms passes 2,890 of 3,024 conditions at 850 ms. Keep watching for 200 ms and **470 of those passes fail**. Count 200 ms from each controller’s first target contact and waiting trails a straight push by 32 cases. The same scenes recur across timing conditions.
+
+On [30 DAVIS sequences](https://cyanseek.github.io/RoboShift/pointing/#video), tracking from the frame a person would see fixes 143 selections and breaks 31 against tracking from gesture time. These are scripted pointers on video annotations. Neither tracker loses a single target on the main simulated grid.
+
 ## Connect an agent
 
 Test robot use agents (RUA) on computer use, arm manipulation and mobile robot navigation in MuJoCo. Your agent reads a work order, handles package delivery and checks for proof of delivery before signing.
@@ -80,7 +88,7 @@ Test robot use agents (RUA) on computer use, arm manipulation and mobile robot n
 
 ## What runs in the warehouse simulation?
 
-A single agent handles warehouse work orders, arm manipulation, mobile robot delivery and receiving. For a mobile manipulation benchmark that needs one continuous body, note that the arm and courier here are separate simulations. The desk passes custody in software. The [pointing test](experiments/pointing/) measures which moving object an instruction selects when the screen is delayed.
+The benchmark links a desktop work queue to an embodied agent task. A single agent handles warehouse work orders, arm manipulation, mobile robot delivery and receiving. Its actions update a SQLite ledger. The same evaluator checks the delivered parcel and the signed order. Agents use structured commands, with camera checks available during the shift. For a mobile manipulation benchmark that needs one continuous body, note that the arm and courier here are separate simulations. The desk passes custody in software.
 
 ## What counts as success?
 

@@ -1,0 +1,43 @@
+.proof{display:grid;grid-template-columns:1.49fr 1fr;gap:clamp(22px,3vw,42px);align-items:center;margin:25px 0 42px}
+.proof figure,.proof .summaryBox,.pt{min-width:0}
+.proof video{aspect-ratio:auto 1440/984;height:auto;border-radius:17px;background:#08151e}
+.proof .leadtext{font-size:clamp(16px,1.25vw,19px)}
+.proof table{background:transparent;margin-top:14px}
+.proof table caption{text-align:left;font-size:13px;color:var(--muted);padding:4px 0}
+.proof table :is(td,th){padding:8px 6px}
+.proof table tr:first-child td{background:#e0efe8;font-weight:700}
+.proof .summaryBox{align-self:center}
+.quick{display:flex;gap:8px 18px;flex-wrap:wrap;margin:17px 0 8px;font-size:15px}
+.sources,details p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:12px}
+.pt{margin:30px 0 0;padding:36px 0 14px;border-top:1px solid var(--line)}
+.pt h2{font-size:clamp(29px,3.45vw,43px);margin:15px 0 14px}
+.pt details{margin-top:16px}
+.pt summary{font-size:15px;font-weight:650;color:var(--green);cursor:pointer}
+.pt details p,#limits p{max-width:900px;margin-top:14px}
+.pTools:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:12px 10px;margin:22px 0 16px}
+.pTools label{min-width:0;display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
+.pTools :is(select,button){border:1px solid #c2cec6;background:#fff;color:var(--ink);font-size:14px}
+.pTools button[aria-pressed=true],.pTools #run{background:var(--ink);color:white;border-color:var(--ink)}
+.pTools .seek{flex:1;min-width:170px}
+.pTools input{margin:0;width:100%;accent-color:var(--green);height:40px}
+.pTools output{display:block;font:650 16px/40px ui-monospace,Consolas,monospace;min-width:87px}
+.clockOutcome{color:var(--green);font-size:clamp(17px,2.1vw,22px);font-weight:700;margin-bottom:13px}
+.scrollboard{overflow:auto;border:1px solid var(--line);border-radius:12px;max-width:100%;background:white}
+.pt table{font-size:15px}
+.pt table tr:last-child :is(td,th){border-bottom:0}
+#timeGrid td:nth-child(2){background:linear-gradient(to right,#e0efe8 var(--ratio,0),#f4f8f5 0);font-weight:650}
+#timeGrid tr[data-name=delay100] td:nth-child(2){background:linear-gradient(to right,#fceaba var(--ratio,0),#fff9ed 0)}
+#timeGrid tbody th,#videoGrid tbody th{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
+#timeGrid tr:is([data-name=delay100],[data-name=straight]) th{font-weight:750}
+#twins:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#twins figure{background:#153444;color:white;border-radius:12px;overflow:hidden}
+#twins strong,#twins figcaption{display:block;margin:0;text-align:center;padding:10px 0;font-size:16px;color:#e0e9ed}
+#twins canvas{display:block;width:100%;height:auto}
+#twins [data-state=pass]{color:#64f0d2}
+#twins [data-state=fail]{color:#ff9983}
+#twins figcaption{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:990px){.proof{grid-template-columns:1.15fr 1fr;gap:23px}.proof .leadtext{font-size:15px}.proof .quick{font-size:14px;gap:5px 12px}}
+@media(max-width:800px){.proof{grid-template-columns:100%;gap:17px;margin:18px 0 28px}.study{padding-top:24px}.study h1,.study:lang(zh-CN) h1{font-size:clamp(30px,6.6vw,42px)}.proof figcaption{font-size:13px}.pt{padding:24px 0 7px}.pTools:not([hidden]){gap:10px}.pt table :is(td,th){padding:10px 8px}#twins:not([hidden]){gap:5px}#twins strong,#twins figcaption{font-size:clamp(11px,2.8vw,15px)}}
+@media(max-width:520px){.pt table :is(td,th),#timeGrid tbody th,#videoGrid tbody th{font-size:12px;padding:9px 6px}.pTools :is(select,button){font-size:13px;padding:8px}.pTools .seek{order:3;flex-basis:70%}.pTools output{order:4}.pTools .jump{padding:7px}.pTools:not([hidden]){gap:8px}.proof table{font-size:14px}#twins strong,#twins figcaption{white-space:normal;line-height:1.2}#twins figcaption{min-height:45px}#twins figure{border-radius:8px}.study h1,.study:lang(zh-CN) h1{font-size:clamp(28px,7.55vw,38px)}.proof .summaryBox table{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(max-width:560px){.proof video{aspect-ratio:auto 4/5;max-height:60svh}.proof{margin-top:14px;gap:12px}.proof figcaption{font-size:12px}.proof .leadtext{font-size:14px}}

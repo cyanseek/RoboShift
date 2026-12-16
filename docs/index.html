@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f8f5">
 <title>RoboShift | Robot delivery benchmark for computer use and robot use agents</title>
-<meta name="description" content="Run work orders, robot arm manipulation and proof of delivery in MuJoCo. Compare GPT and Qwen decisions or try the local MCP workbench.">
+<meta name="description" content="Test one AI agent on desktop work orders and simulated robot delivery in the same shift. Verify completion from a receiving camera and a SQLite ledger. Run the open-source MuJoCo benchmark locally.">
 <link rel="canonical" href="https://cyanseek.github.io/RoboShift/"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/">
 <meta property="og:type" content="website"><meta property="og:title" content="RoboShift | Robot delivery benchmark for computer use and robot use agents">
-<meta property="og:description" content="Run work orders, robot arm manipulation and proof of delivery in MuJoCo. Compare GPT and Qwen decisions or try the local MCP workbench."><meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-en.png">
+<meta property="og:description" content="Test one AI agent on desktop work orders and simulated robot delivery in the same shift. Verify completion from a receiving camera and a SQLite ledger. Run the open-source MuJoCo benchmark locally."><meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/"><link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"url": "https://cyanseek.github.io/RoboShift/", "inLanguage": "en", "codeRepository": "https://github.com/cyanseek/RoboShift", "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RoboShift", "description": "Run work orders, robot arm manipulation and proof of delivery in MuJoCo. Compare GPT and Qwen decisions or try the local MCP workbench.", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10–3.13", "license": "https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"url": "https://cyanseek.github.io/RoboShift/", "inLanguage": "en", "codeRepository": "https://github.com/cyanseek/RoboShift", "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RoboShift", "description": "Test one AI agent on desktop work orders and simulated robot delivery in the same shift. Verify completion from a receiving camera and a SQLite ledger. Run the open-source MuJoCo benchmark locally.", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10–3.13", "license": "https://opensource.org/license/mit"}</script>
 <script defer src="data/replay.js"></script><script defer src="site.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
     <h1>It says sent.<br><em>Did it arrive?</em></h1>
     <p>Put one assistant in charge of a work queue, a robot arm and a courier. Can it verify each delivery before signing off?</p>
     <div class="buttons"><a href="#operator" class="primary">Compare agents <span>↓</span></a><a href="downloads/RoboShift-lab.zip" download class="secondary">Download lab <span>↘</span></a></div>
-    <div class="fresh"><a href="camera/index.html">48 shifts with GPT →</a><a href="pairs/index.html">Test Qwen on matched pairs →</a><a href="budget/index.html">Six fewer return trips →</a></div>
+    <div class="fresh"><a href="camera/index.html">48 shifts with GPT →</a><a href="pairs/index.html">Test Qwen on matched pairs →</a><a href="budget/index.html">Six fewer return trips →</a><a href="pointing/index.html">470 passes fail 200 ms later →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; MuJoCo simulation · Runs locally · No API key</small>
   </div>
   <div class="lead">
@@ -120,6 +120,7 @@
     <a href="data/traces.jsonl.gz" download>528 shift traces <small>JSONL.GZ ↓</small></a>
     <a href="data/handoff-summary.csv">Takeover scores <small>CSV ↓</small></a>
     <a href="data/handoff-rollouts.csv">Takeover runs <small>CSV ↓</small></a>
+    <a href="pointing/index.html">When a push fails late <small>13 s replay ↗</small></a>
     <a href="budget/index.html">Five dispatch rules <small>Calculator ↗</small></a>
     <a href="data/budget.json">Inspection limits <small>JSON ↓</small></a>
     <a href="data/inspection.json">Minimum-cost takeover trees <small>JSON ↓</small></a>

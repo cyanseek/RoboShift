@@ -1,0 +1,21 @@
+{
+  "files": {
+    "clearance.py": "8f6aeb3a360c25b25fe1dbc3cf86babd2a052be5ce118aefd11c27b3ad0e0f4c",
+    "motion.py": "3b8f8f59795daaf0527f7349ddb9f87aef38e28e608dcadda250c63da80e5bed",
+    "followup.md": "7481242c50a8a4dc695505fa26c0387c5e09624427b1f9b51674e7c71654eac0",
+    "engine.py": "9e734c733885f39713c6aa3274fd974632c1f856473c09086a5c9b87d721f388",
+    "selector.py": "06a24d0433ebf6c8eed605333b300a3224142c5e39b75bc803ad49723b7aa6f4",
+    "selected.json": "e542902c2bd9763625d0761124e379f1cdf462d7684393ab487e4a665f8598de"
+  },
+  "histories": 1568,
+  "sha256": "a6f8744750687c0ca087b8ad56406b5a7af74ab59d594fdb2ac2af07019f7fd7",
+  "order": [
+    "straight",
+    "left35",
+    "right35",
+    "delay100",
+    "short65",
+    "away35",
+    "clearance"
+  ]
+}

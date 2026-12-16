@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>多看 0.2 秒，470 次成功变成失败 · RoboShift</title>
+<meta name="description" content="对比 7 种推法，逐帧看动作结束后发生的碰撞。另测 30 段标注视频中的脚本指点。附 MuJoCo 轨迹、代码和两套独立验算。"><link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/pointing/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/pointing/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/pointing/">
+<meta property="og:title" content="多看 0.2 秒，470 次成功变成失败 · RoboShift"><meta property="og:description" content="对比 7 种推法，逐帧看动作结束后发生的碰撞。另测 30 段标注视频中的脚本指点。附 MuJoCo 轨迹、代码和两套独立验算。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/pointing/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/pucks-zh.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","url":"https://cyanseek.github.io/RoboShift/zh/pointing/","name":"多看 0.2 秒，470 次成功变成失败 · RoboShift","description":"对比 7 种推法，逐帧看动作结束后发生的碰撞。另测 30 段标注视频中的脚本指点。附 MuJoCo 轨迹、代码和两套独立验算。","thumbnailUrl":"https://cyanseek.github.io/RoboShift/media/pucks-zh.jpg","contentUrl":"https://cyanseek.github.io/RoboShift/media/pucks-zh.mp4","duration":"PT12.92S","inLanguage":"zh-CN","uploadDate":"2026-12-16"}</script>
+<script defer src="../../data/pointing.js"></script><script defer src="../../pointing.js"></script>
+<link rel="stylesheet" href="../../pointing.css"></head><body data-kind="pointing" data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">查签收</a><a href="../pairs/index.html">换条件</a><a href="../../RoboShift.pdf">论文</a></div>
+<a class="language" href="../../pointing/index.html" lang="en">English</a>
+<button class="small-button" id="share">复制链接 ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> MuJoCo · 3,024 条指令条件</div>
+<h1>多看 0.2 秒，<em>470 次成功变成失败。</em></h1>
+<div class="proof">
+<figure><video id="demo" controls playsinline muted loop preload="metadata" poster="../../media/pucks-zh.jpg"
+  aria-label="对照两种推法的回放">
+<source media="(max-width: 560px)" src="../../media/pucks-zh-vertical.mp4" type="video/mp4">
+<source src="../../media/pucks-zh.mp4" type="video/mp4"></video>
+<figcaption>两组仿真慢放。虚线圆是不推时白盘应在的位置。</figcaption>
+</figure>
+<div class="summaryBox">
+<p class="leadtext">只推黄盘。白盘相对不推时的位置偏了 25 毫米，就算失败。等 100 毫秒再推，留给白盘滑动的时间也少了。</p>
+<table><caption>达到全部条件的次数，分母 3,024</caption><thead><tr><th>推法</th><th>850 ms</th><th>1,050 ms</th></tr></thead>
+<tbody><tr><td>等 100 ms 再推</td><td>2,890</td><td>2,420</td></tr>
+<tr><td>直推</td><td>2,548</td><td>2,404</td></tr>
+<tr><td>预测避让</td><td>3,024</td><td>3,018</td></tr></tbody></table>
+<p class="quick"><a href="#clock">改判定时刻 ↓</a><a href="#replay">看 6 次失误 ↓</a>
+<a href="#video">看 30 段视频的结果 ↓</a></p>
+<p class="sources"><a href="../../media/pucks-zh.mp4">横版</a> · <a href="../../media/pucks-zh-vertical.mp4">竖版</a> ·
+<a href="https://github.com/cyanseek/RoboShift/tree/main/results/pointing">数据</a> · <a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/pointing">代码</a></p>
+</div></div>
+<section class="pt" id="clock">
+<div class="eyebrow"><b></b> 探索性分析 · 7 种推法</div>
+<h2>从哪一刻开始计时？</h2>
+<p class="leadtext">从收到指令起算 850 毫秒，晚出手比直推多通过 342 次。从推杆首次接触目标起各看 200 毫秒，晚出手反而少通过 32 次。等待也会改变碰撞时的位置。</p>
+<div class="pTools" hidden id="clockTools">
+<label>计时起点<select id="clockMode"><option value="dispatch">收到指令</option><option value="contact">首次接触目标</option></select></label>
+<label>再过多久检查<select id="offset"></select></label>
+<label>每项算一次<select id="weight"><option value="assignment">指令条件</option>
+<option value="history_target">观测历史与目标组合</option></select></label>
+<button class="testTime" data-time="dispatch/850">850 ms</button><button class="testTime" data-time="dispatch/1050">1,050 ms</button>
+<button class="testTime" data-time="contact/200">接触后 200 ms</button></div>
+<p class="clockOutcome" id="takeaway" aria-live="polite">晚出手比直推多通过 342 次。</p>
+<div class="scrollboard"><table id="timeGrid"><thead><tr><th>推法</th><th>严格通过</th><th>改对</th><th>改错</th></tr></thead><tbody><tr data-name="straight"><th scope="row">直推</th><td>2,548 / 3,024</td><td>0</td><td>0</td></tr>
+<tr data-name="left35"><th scope="row">向左 35°</th><td>2,545 / 3,024</td><td>263</td><td>266</td></tr>
+<tr data-name="right35"><th scope="row">向右 35°</th><td>2,556 / 3,024</td><td>342</td><td>334</td></tr>
+<tr data-name="delay100"><th scope="row">等 100 ms 再推</th><td>2,890 / 3,024</td><td>362</td><td>20</td></tr>
+<tr data-name="short65"><th scope="row">缩短行程</th><td>2,814 / 3,024</td><td>266</td><td>0</td></tr>
+<tr data-name="away35"><th scope="row">背离最近邻</th><td>2,642 / 3,024</td><td>384</td><td>290</td></tr>
+<tr data-name="clearance"><th scope="row">预测避让</th><td>3,024 / 3,024</td><td>476</td><td>0</td></tr>
+</tbody></table></div>
+<p class="sources">与相同起点的直推配对。每一行只改推法。保留九组语音时序时有 3,024 条，观测历史和目标相同的只算一次则有 1,848 条。两种统计方式都复用了起始状态。</p>
+<details><summary>动作怎么判分？</summary>
+<p>三块圆盘可自由滑动。每次从同一状态分出一条不推的轨迹。要求推杆对黄盘累计冲量至少 0.0005 N·s，对各白盘均低于此值，黄盘向前多走至少 25 毫米，任一白盘偏移都小于 25 毫米。动作持续 850 毫秒，此后保持最后一条位置指令。接触时刻按首次达到目标冲量的 2 毫秒仿真步计算。未在动作时段内接触的算失败。</p>
+<p>先完成固定的目标跟踪测试，看到动作失败后，才加测推法和观察时长。避让法在 54 个角度、行程、出发时刻组合中估算与旁边圆盘的间距。未测真机。</p></details>
+</section>
+<section class="pt" id="replay">
+<div class="eyebrow"><b></b> 5 组记录 · 轨迹回放</div>
+<h2>选对目标，还会碰错吗？</h2>
+<p class="leadtext">避让法的 6 次晚失败来自两种物理起始状态。两种观测间隔产生四组记录，部分记录被两条指令复用。第一段是对照，其余四段覆盖全部 6 次。</p>
+<div class="pTools" id="replayTools" hidden>
+<label>轨迹<select id="history"><option value="697">#697 · 50 ms</option><option value="752">#752 · 50 ms</option><option value="780">#780 · 250 ms</option><option value="1372">#1372 · 50 ms</option><option value="1400">#1400 · 250 ms</option></select></label>
+<label class="seek">从收到指令开始 <input type="range" id="step" min="0" max="1050" step="10" value="1050"></label>
+<output id="ms" for="step">1,050 ms</output>
+<button id="run">播放</button><button class="jump" data-ms="850">850 ms</button><button class="jump" data-ms="1050">1,050 ms</button>
+</div>
+<div id="twins" hidden><figure data-key="straight"><strong>直推</strong><canvas width="480" height="540" aria-label="直推"></canvas><figcaption></figcaption></figure>
+<figure data-key="delay100"><strong>等 100 ms 再推</strong><canvas width="480" height="540" aria-label="等 100 ms 再推"></canvas><figcaption></figcaption></figure>
+<figure data-key="clearance"><strong>预测避让</strong><canvas width="480" height="540" aria-label="预测避让"></canvas><figcaption></figcaption></figure>
+</div>
+<p class="sources" id="historyNote"></p>
+<p class="sources">俯视图每 10 毫秒取样。虚线圆标出不推时的位置。按 850 和 1,050 毫秒两个时刻判分。 <a href="../../data/puck-paths.json">JSON ↓</a></p>
+<details><summary>每组记录分别偏了多少？</summary>
+<div class="scrollboard"><table><thead><tr><th>轨迹</th><th>推法</th><th>850 ms</th><th>1,050 ms</th><th>权重</th></tr></thead><tbody><tr><td>#697</td><td>直推</td><td>27.3 mm</td><td>96.4 mm</td><td>1</td></tr>
+<tr><td>#697</td><td>等 100 ms 再推</td><td>0.0 mm</td><td>91.9 mm</td><td>1</td></tr>
+<tr><td>#697</td><td>预测避让</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#752</td><td>直推</td><td>38.5 mm</td><td>131.8 mm</td><td>2</td></tr>
+<tr><td>#752</td><td>等 100 ms 再推</td><td>0.0 mm</td><td>88.6 mm</td><td>2</td></tr>
+<tr><td>#752</td><td>预测避让</td><td>15.3 mm</td><td>58.5 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>直推</td><td>38.6 mm</td><td>131.9 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>等 100 ms 再推</td><td>0.0 mm</td><td>88.6 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>预测避让</td><td>15.4 mm</td><td>58.9 mm</td><td>2</td></tr>
+<tr><td>#1372</td><td>直推</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1372</td><td>等 100 ms 再推</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#1372</td><td>预测避让</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>直推</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>等 100 ms 再推</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>预测避让</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+</tbody></table></div></details>
+</section>
+<section class="pt" id="video">
+<div class="eyebrow"><b></b> DAVIS 2017 · 预先固定的测试</div>
+<h2>用户指的是哪一帧里的目标？</h2>
+<p class="leadtext">在 电脑上说“推这个”，指尖落下时看到的画面可能已经旧了。按画面时刻追踪，在 30 段视频的 2,858 个脚本指点中把 143 次改对，也把 31 次改错。</p>
+<div class="pTools" hidden id="vTools">
+<label>片段<select id="cohort"><option value="holdout">全部 30 段</option><option value="sensitivity">排除三段</option></select></label>
+<label>显示延迟<select id="lag"><option value="6">250 ms</option><option value="0">0 ms</option></select></label>
+<label>收到指令时<select id="subset"><option value="all">所有起点</option><option value="visible">目标仍可见</option>
+<option value="multi">目标可见且有干扰项</option></select></label>
+</div>
+<p class="clockOutcome" id="vOutput" aria-live="polite">按片等权，速度跟踪从 90.90% 提高到 94.58%，增加 3.67 个百分点。</p>
+<div class="scrollboard"><table id="videoGrid"><thead><tr><th>方法</th><th>选对次数</th><th>片均</th></tr></thead><tbody><tr data-name="latest"><th scope="row">收到时就近选</th><td>2,277 / 2,858</td><td>82.42%</td></tr>
+<tr data-name="gesture-nearest"><th scope="row">手势时刻 · 就近跟踪</th><td>2,558 / 2,858</td><td>91.02%</td></tr>
+<tr data-name="gesture-velocity"><th scope="row">手势时刻 · 速度预测</th><td>2,551 / 2,858</td><td>90.90%</td></tr>
+<tr data-name="displayed-nearest"><th scope="row">显示画面 · 就近跟踪</th><td>2,672 / 2,858</td><td>95.04%</td></tr>
+<tr data-name="displayed-velocity"><th scope="row">显示画面 · 速度预测</th><td>2,663 / 2,858</td><td>94.58%</td></tr>
+</tbody></table></div>
+<p class="sources">保留全部起点时，从显示画面逐帧就近跟踪的片均最高，达到 95.04%。预先选中的速度法没有拿第一。其相对手势时刻的提升分布在 12 段，1 段退步，17 段持平。</p>
+<details><summary>为什么预先选了速度跟踪？</summary>
+<p>开发时，手势和显示同时发生。两种速度跟踪在 504 例中都选对 484 例，固定顺序先选手势时刻。加两道相同类型的题仍是平局。改用一对只换显示帧的题，显示时刻胜出。这一选择在保留测试前已公开。</p>
+<p>用 DAVIS 验证集可见框中心作匿名观测，以 24 帧每秒重放，指点由标注生成。收到指令在显示之后 18 帧，手势发生在第 6 帧或第 0 帧。目标消失的 48 个起点计为未选对。敏感性分析另排除两个已知同源片段以及一段影视素材。无真人点击，不衡量从原图找物体的能力。</p>
+</details>
+</section>
+<section class="pt" id="limits">
+<h2>为什么选对目标还不够？</h2>
+<p class="leadtext">换到 3,024 条非零显示延迟、最终回调的仿真条件，两种速度方法都 3,024 次选对，直推时都只通过 2,548 次。真正拉开差距的是怎么推、什么时候验收。</p>
+<p>只用一段 Windows 普通话合成语音记录里九条可识别提示的延迟。目标、指点和推送方向由程序设定。实验没有让模型开机器人，也没有复现官方产品。三个圆盘与配送工作台是分开的场景。</p>
+<p class="quick"><a href="https://github.com/cyanseek/RoboShift/tree/c469b68e265ab90456c280cd8906536adc2f1ed9/experiments/pointing">冻结协议 ↗</a>
+<a href="https://davischallenge.org/davis2017/code.html">视频标注来源 ↗</a>
+<a href="../../data/pointing-clocks.csv">全部时钟 ↓</a><a href="../../data/pointing-video.csv">视频汇总 ↓</a>
+<a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/pointing">复算 ↗</a>
+<a href="../watch/voice/index.html">Windows 语音操作 →</a></p>
+</section>
+
+<aside class="readnext"><a href="../index.html">← 回到工作台</a><a href="../../RoboShift.pdf">技术报告 ↗</a>
+<a href="../budget/index.html">计算签收成本 →</a></aside>
+</main></body></html>

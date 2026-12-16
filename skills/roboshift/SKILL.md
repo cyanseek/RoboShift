@@ -19,6 +19,10 @@ For a demonstration, open the [replay](https://cyanseek.github.io/RoboShift/) or
 
 Call `shift_observe` for the task rules. Send `shift_act` one `command` and its observed integer `revision`. A stale action spends a step. `shift_camera` shows the arm or courier. The receiver requires an on-site inspection. Read the latest order after an edit. A release receipt verifies that a parcel left the station. Check the receiver before signing. If asked to measure an unaided policy, provide only the specified public interface and brief. Keep the evaluator, case IDs, reference actions and scores out of its context.
 
+## Delayed pointing
+
+For the separate [pointing and pushing task](https://cyanseek.github.io/RoboShift/pointing/), name the clock, delay, controller and counting unit. Use `python -B -S -m experiments.pointing.verify_motion` to check the simulator records and `python -B -S -m experiments.pointing.check_tables` to audit video aggregates. The data include scripted points, synthetic speech timing and simulation. Report target selection separately from physical execution.
+
 ## Reporting
 
 State whether the run was live simulation, archived replay or logic only. Distinguish a signed order from a completed delivery and a delivery with the required evidence. Include counts, denominators and the observation mode. Keep independent controller programs separate from turn-by-turn model choices. Hardware outcomes and the reliability of a commercial service cannot be inferred from this benchmark.

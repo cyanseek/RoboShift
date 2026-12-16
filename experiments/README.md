@@ -2,6 +2,8 @@
 
 Use the [full repository](https://github.com/cyanseek/RoboShift) with Python 3.10–3.13. The small workbench ZIP is intended for running a shift. The archive checks below read recorded observations and commands. No weights, GPU, service or pip install required for these checks.
 
+For a delayed screen, speech and moving objects, see [which object gets pushed and when the push counts](pointing/). The archived results include two transfer tests and two exploratory checks.
+
 For proof of delivery under a camera budget, start with the [exact calculator](bounds/), [two signing rules](../results/revisit/) and [three dispatch rules](../results/routing/).
 
 ```sh

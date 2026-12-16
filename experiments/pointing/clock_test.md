@@ -1,0 +1,9 @@
+# Does the ranking depend on when the judge stops watching?
+
+This is a second exploratory check on the same physical grid. We saw 470 late losses with the 100 ms delay and six with clearance between 850 and 1,050 ms. We want to know how much of the apparent advantage of waiting survives if every controller gets the same observation period **after first target contact**.
+
+Use all final callbacks with 250 or 500 ms of display lag. Retain the three targets and all timings with their original weights. Include all seven existing controllers unchanged. Report one view per assignment and one view per distinct history–target pair. Use the displayed-velocity output, checked against the corresponding original state and endpoint digests. Hold the final command. The largest absolute observation time is 1,450 ms, deliberately finite for nearly frictionless motion. This simulator has no walls. Do not claim stationarity or field reliability.
+
+At each 50 ms observation from 850 through 1,450 ms after dispatch, count strict passes. For each controller separately find the first 2 ms integration step that reaches 0.0005 N s cumulative tip impulse on the target, at or before 850 ms. Grade again 200, 400 and 600 ms after that step. A missing contact is a failure at each relative horizon. Compare to an undriven twin at the same physical time, with exactly the original thresholds. Keep all wrong contacts through the corresponding endpoint. Also count every direct gain and loss in strict success relative to the straight controller. Record the earliest sampled violation after an initial pass, and distinguish it from failure at the last observation. No edits to the original endpoints or to the frozen tests.
+
+The relative clock alters observation time. It does not isolate every cause of failure. Waiting also changes local geometry at impact. The study asks a finite scoring question and introduces no new controller or policy search.

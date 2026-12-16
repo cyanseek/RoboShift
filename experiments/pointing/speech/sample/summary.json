@@ -1,0 +1,260 @@
+{
+  "verified_wave": "not retained",
+  "stream_duration_ms": 44020.0,
+  "stream_zero_process_ms": 523.7231,
+  "clock_hz": 10000000,
+  "stages_ms": {
+    "synthesis_start": -521.2158,
+    "voice_ready": -321.0061,
+    "synthesis_end": -168.0404,
+    "engine_load_start": -149.897,
+    "engine_created": -110.2036,
+    "dictation_loaded": -86.3933,
+    "stream_attached": -63.1675,
+    "recognize_call": -63.0435,
+    "recognize_return": -62.549,
+    "queue_wait_end": 44023.237
+  },
+  "engine_load_ms": 63.5037,
+  "stream_attach_ms": 23.2258,
+  "stream_read_complete": true,
+  "completed": true,
+  "completion_ms": [
+    44023.2135
+  ],
+  "events": {
+    "detected": 12,
+    "partial": 68,
+    "recognized": 12,
+    "complete": 1
+  },
+  "unmapped_terminal_ids": [],
+  "block_late_ms": {
+    "n": 1098,
+    "min": 0.013,
+    "median": 7.774,
+    "p95_nearest_rank": 14.6222,
+    "max": 16.0199
+  },
+  "first_chunk_lag_ms": {
+    "n": 12,
+    "min": 9.7947,
+    "median": 20.2071,
+    "p95_nearest_rank": 52.1005,
+    "max": 52.1005
+  },
+  "last_chunk_lag_ms": {
+    "n": 12,
+    "min": 8.865,
+    "median": 32.7499,
+    "p95_nearest_rank": 44.4125,
+    "max": 44.4125
+  },
+  "speech_onset_spread_ms": {
+    "n": 12,
+    "min": 2.4375,
+    "median": 6.625,
+    "p95_nearest_rank": 23.875,
+    "max": 23.875
+  },
+  "speech_end_spread_ms": {
+    "n": 12,
+    "min": 12.4375,
+    "median": 21.4688,
+    "p95_nearest_rank": 44.625,
+    "max": 44.625
+  },
+  "cue_partial_delay_ms": {
+    "n": 9,
+    "min": 728.1956,
+    "median": 800.9687,
+    "p95_nearest_rank": 853.985,
+    "max": 853.985
+  },
+  "cue_final_delay_ms": {
+    "n": 9,
+    "min": 1681.0357,
+    "median": 1738.6684,
+    "p95_nearest_rank": 3728.5113,
+    "max": 3728.5113
+  },
+  "cue_alignment_abs_difference_ms": {
+    "n": 9,
+    "min": 0.0,
+    "median": 5.0,
+    "p95_nearest_rank": 20.0,
+    "max": 20.0
+  },
+  "by_length": {
+    "all": {
+      "n": 12,
+      "counts": {
+        "exact": 9,
+        "mismatch": 3
+      },
+      "literal": 8,
+      "speech_span_ms": {
+        "n": 12,
+        "min": 304.0,
+        "median": 1337.375,
+        "p95_nearest_rank": 2539.375,
+        "max": 2539.375
+      },
+      "partial_after_start_ms": {
+        "n": 12,
+        "min": 466.0941,
+        "median": 498.3874,
+        "p95_nearest_rank": 579.9789,
+        "max": 579.9789
+      },
+      "final_after_start_ms": {
+        "n": 12,
+        "min": 1658.7794,
+        "median": 2753.625,
+        "p95_nearest_rank": 3873.0738,
+        "max": 3873.0738
+      },
+      "final_after_end_ms": {
+        "n": 12,
+        "min": 1333.6988,
+        "median": 1403.0559,
+        "p95_nearest_rank": 1461.9845,
+        "max": 1461.9845
+      },
+      "final_after_last_chunk_ms": {
+        "n": 12,
+        "min": 1301.1236,
+        "median": 1367.059,
+        "p95_nearest_rank": 1420.2505,
+        "max": 1420.2505
+      }
+    },
+    "short": {
+      "n": 4,
+      "counts": {
+        "exact": 4
+      },
+      "literal": 4,
+      "speech_span_ms": {
+        "n": 4,
+        "min": 304.0,
+        "median": 545.625,
+        "p95_nearest_rank": 605.5625,
+        "max": 605.5625
+      },
+      "partial_after_start_ms": {
+        "n": 4,
+        "min": 481.2091,
+        "median": 504.9731,
+        "p95_nearest_rank": 534.2084,
+        "max": 534.2084
+      },
+      "final_after_start_ms": {
+        "n": 4,
+        "min": 1658.7794,
+        "median": 1939.3228,
+        "p95_nearest_rank": 2007.6554,
+        "max": 2007.6554
+      },
+      "final_after_end_ms": {
+        "n": 4,
+        "min": 1354.7794,
+        "median": 1388.16,
+        "p95_nearest_rank": 1413.1684,
+        "max": 1413.1684
+      },
+      "final_after_last_chunk_ms": {
+        "n": 4,
+        "min": 1324.9055,
+        "median": 1362.5839,
+        "p95_nearest_rank": 1368.7559,
+        "max": 1368.7559
+      }
+    },
+    "medium": {
+      "n": 4,
+      "counts": {
+        "exact": 4
+      },
+      "literal": 3,
+      "speech_span_ms": {
+        "n": 4,
+        "min": 907.875,
+        "median": 1337.375,
+        "p95_nearest_rank": 1398.8125,
+        "max": 1398.8125
+      },
+      "partial_after_start_ms": {
+        "n": 4,
+        "min": 466.0941,
+        "median": 489.1239,
+        "p95_nearest_rank": 579.9789,
+        "max": 579.9789
+      },
+      "final_after_start_ms": {
+        "n": 4,
+        "min": 2272.3494,
+        "median": 2753.625,
+        "p95_nearest_rank": 2816.1707,
+        "max": 2816.1707
+      },
+      "final_after_end_ms": {
+        "n": 4,
+        "min": 1364.4744,
+        "median": 1410.6885,
+        "p95_nearest_rank": 1428.481,
+        "max": 1428.481
+      },
+      "final_after_last_chunk_ms": {
+        "n": 4,
+        "min": 1336.777,
+        "median": 1373.8579,
+        "p95_nearest_rank": 1415.7331,
+        "max": 1415.7331
+      }
+    },
+    "long": {
+      "n": 4,
+      "counts": {
+        "exact": 1,
+        "mismatch": 3
+      },
+      "literal": 1,
+      "speech_span_ms": {
+        "n": 4,
+        "min": 1843.25,
+        "median": 2004.8438,
+        "p95_nearest_rank": 2539.375,
+        "max": 2539.375
+      },
+      "partial_after_start_ms": {
+        "n": 4,
+        "min": 466.6688,
+        "median": 498.3874,
+        "p95_nearest_rank": 542.3242,
+        "max": 542.3242
+      },
+      "final_after_start_ms": {
+        "n": 4,
+        "min": 3267.3673,
+        "median": 3418.6976,
+        "p95_nearest_rank": 3873.0738,
+        "max": 3873.0738
+      },
+      "final_after_end_ms": {
+        "n": 4,
+        "min": 1333.6988,
+        "median": 1394.9202,
+        "p95_nearest_rank": 1461.9845,
+        "max": 1461.9845
+      },
+      "final_after_last_chunk_ms": {
+        "n": 4,
+        "min": 1301.1236,
+        "median": 1368.2607,
+        "p95_nearest_rank": 1420.2505,
+        "max": 1420.2505
+      }
+    }
+  }
+}

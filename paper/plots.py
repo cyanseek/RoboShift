@@ -270,6 +270,75 @@ def boundary():
     c.save()
 
 
+def clock_comparison():
+    """Count passes at dispatch deadlines and differences at contact horizons."""
+    with (DATA / "pointing" / "clocks.csv").open(encoding="utf8", newline="") as f:
+        rows = {(r["weight"], r["clock"], int(r["ms"]), r["control"]): r for r in csv.DictReader(f)}
+
+    def count(weight, clock, time, motion):
+        row = rows[weight, clock, time, motion]
+        assert int(row["n"]) == (3024 if weight == "assignment" else 1848)
+        return int(row["strict"])
+
+    begin("clocks", 154)
+    text(0, 9, "a    Passes out of 3,024 by time from dispatch", 8.3, INK, True)
+    text(221, 9, "b    Wait minus straight after contact (ms)", 8.3, INK, True)
+    left, right = 28, 200
+    def tx(ms):
+        return left + (ms - 850) * (right - left) / 600
+    def ty(n):
+        return 120 - (n - 2300) * .105
+
+    for n in (2400, 2600, 2800, 3000):
+        y = ty(n)
+        line(left, y, right, y)
+        text(left - 4, y + 2.5, f"{n:,}", 7.4, SUB, False, 2)
+    for ms in (850, 1050, 1250, 1450):
+        text(tx(ms), 134, f"{ms:,}", 7.6, SUB, False, 1)
+    for x, name, label, color, dashed in [
+            (0, "straight", "Straight", BLUE, False),
+            (63, "delay100", "Wait 100 ms", RED, True),
+            (141, "clearance", "Clearance", TEAL, False)]:
+        line(x, 23, x + 14, 23, color, 1.5, dashed)
+        text(x + 18, 25.8, label, 7.8, color, True)
+        values = [(tx(t), ty(count("assignment", "dispatch", t, name))) for t in range(850, 1451, 50)]
+        for a, b in zip(values, values[1:]):
+            line(*a, *b, color, 1.4, dashed)
+        for i, (px, py) in enumerate(values):
+            if name == "clearance":
+                box(px - 1.7, py - 1.7, 3.4, 3.4, color, 0)
+            elif dashed:
+                c.setFillColor(HexColor(WHITE))
+                c.setStrokeColor(HexColor(color))
+                c.setLineWidth(.9)
+                c.circle(px, H - py, 2.1, stroke=1, fill=1)
+            else:
+                dot(px, py, color)
+    text(114, 150, "Time from receipt (ms)", 7.8, INK, True, 1)
+    line(214, 16, 214, 150, RULE, .6)
+
+    for x, color, label in ((222, RED, "All assignments"), (309, BLUE, "Distinct pairs")):
+        box(x, 19, 7, 7, color, 1)
+        text(x + 11, 25.6, label, 7.7, color, True)
+    zero = 349
+    for x, n in ((265, -30), (293, -20), (321, -10), (349, 0)):
+        line(x, 36, x, 120, SUB if n == 0 else RULE, .7)
+        text(x, 134, n, 7.4, SUB, False, 1)
+    for j, ms in enumerate((200, 400, 600)):
+        cy = 49 + 28 * j
+        text(221, cy + 2.6, f"+{ms}", 7.6, INK, True)
+        for y, w, color in ((cy-5, "assignment", RED), (cy+5, "history_target", BLUE)):
+            diff = count(w, "contact", ms, "delay100") - count(w, "contact", ms, "straight")
+            end = zero + 2.8 * diff
+            if diff:
+                box(min(end, zero), y - 3.3, abs(end - zero), 6.6, color, .6)
+            else:
+                dot(zero, y, color)
+            text(max(zero, end) + 5, y + 2.6, f"{diff:+d}" if diff else "0", 7.8, color, True)
+    text(303, 150, "Difference in pass counts", 7.8, INK, True, 1)
+    c.save()
+
+
 if __name__=="__main__":
     shift()
     budget()
@@ -277,3 +346,4 @@ if __name__=="__main__":
     harm()
     paired_decisions()
     boundary()
+    clock_comparison()

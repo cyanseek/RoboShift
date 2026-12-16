@@ -37,6 +37,18 @@ jobs:
         run: python -B tests/test_bootstrap.py
       - name: Verify the archives using only standard Python
         run: python -S -B -m experiments.check
+      - name: Recount pointing and robot action tests offline
+        run: |
+          python -B -S -m unittest experiments.pointing.test_video experiments.pointing.test_verify_motion
+          python -B -S -m experiments.pointing.select_clock --check
+          python -B -S experiments/pointing/speech/verify.py experiments/pointing/speech/sample
+          python -B -S -m experiments.pointing.check_tables
+          python -B -S -m experiments.pointing.scores --check
+          python -B -S -m experiments.pointing.compare_motion --check
+          python -B -S -m experiments.pointing.verify_motion
+          python -B -S -m experiments.pointing.clocks --check
+          python -B -S -m experiments.pointing.replay
+          python -B -S -m tools.pointing_page --check
       - name: Check full-shift controller choices
         run: python -S -B -m experiments.crew_scores
       - name: Verify takeover runs

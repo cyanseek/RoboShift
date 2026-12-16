@@ -25,3 +25,12 @@ Thumbs.db
 /outputs/
 /results/**/.cache/
 *.partial
+
+# Third-party archives, masks and per-click inputs stay local.
+/experiments/pointing/cache/
+/experiments/pointing/trajectories.jsonl
+/experiments/pointing/queries.jsonl
+/experiments/pointing/manifest.json
+/DAVIS*/
+/Annotations/
+/experiments/pointing/Annotations/

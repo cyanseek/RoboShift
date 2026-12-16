@@ -1,0 +1,142 @@
+{
+  "fps": 24,
+  "receipt_frames": 18,
+  "lag_frames": [
+    6,
+    0
+  ],
+  "controllers": [
+    "latest",
+    "gesture-nearest",
+    "gesture-velocity",
+    "displayed-nearest",
+    "displayed-velocity"
+  ],
+  "excluded": [
+    "drift-chicane",
+    "motocross-jump",
+    "shooting"
+  ],
+  "videos": {
+    "bike-packing": {
+      "frames": 69,
+      "tied_frames": 0
+    },
+    "blackswan": {
+      "frames": 50,
+      "tied_frames": 0
+    },
+    "bmx-trees": {
+      "frames": 80,
+      "tied_frames": 0
+    },
+    "breakdance": {
+      "frames": 84,
+      "tied_frames": 0
+    },
+    "camel": {
+      "frames": 90,
+      "tied_frames": 0
+    },
+    "car-roundabout": {
+      "frames": 75,
+      "tied_frames": 0
+    },
+    "car-shadow": {
+      "frames": 40,
+      "tied_frames": 0
+    },
+    "cows": {
+      "frames": 104,
+      "tied_frames": 0
+    },
+    "dance-twirl": {
+      "frames": 90,
+      "tied_frames": 0
+    },
+    "dog": {
+      "frames": 60,
+      "tied_frames": 0
+    },
+    "dogs-jump": {
+      "frames": 66,
+      "tied_frames": 0
+    },
+    "drift-chicane": {
+      "frames": 52,
+      "tied_frames": 0
+    },
+    "drift-straight": {
+      "frames": 50,
+      "tied_frames": 0
+    },
+    "goat": {
+      "frames": 90,
+      "tied_frames": 0
+    },
+    "gold-fish": {
+      "frames": 78,
+      "tied_frames": 0
+    },
+    "horsejump-high": {
+      "frames": 50,
+      "tied_frames": 0
+    },
+    "india": {
+      "frames": 81,
+      "tied_frames": 0
+    },
+    "judo": {
+      "frames": 34,
+      "tied_frames": 0
+    },
+    "kite-surf": {
+      "frames": 50,
+      "tied_frames": 0
+    },
+    "lab-coat": {
+      "frames": 47,
+      "tied_frames": 0
+    },
+    "libby": {
+      "frames": 49,
+      "tied_frames": 0
+    },
+    "loading": {
+      "frames": 50,
+      "tied_frames": 0
+    },
+    "mbike-trick": {
+      "frames": 79,
+      "tied_frames": 0
+    },
+    "motocross-jump": {
+      "frames": 40,
+      "tied_frames": 0
+    },
+    "paragliding-launch": {
+      "frames": 80,
+      "tied_frames": 0
+    },
+    "parkour": {
+      "frames": 100,
+      "tied_frames": 0
+    },
+    "pigs": {
+      "frames": 79,
+      "tied_frames": 0
+    },
+    "scooter-black": {
+      "frames": 43,
+      "tied_frames": 0
+    },
+    "shooting": {
+      "frames": 40,
+      "tied_frames": 0
+    },
+    "soapbox": {
+      "frames": 99,
+      "tied_frames": 0
+    }
+  }
+}

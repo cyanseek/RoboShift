@@ -1,0 +1,15 @@
+weight,control,initial,first_loss_900,first_loss_950,first_loss_1000,first_loss_1050,first_loss_1100,first_loss_1150,first_loss_1200,first_loss_1250,first_loss_1300,first_loss_1350,first_loss_1400,first_loss_1450,never_failed,final_pass
+assignment,away35,2642,14,16,11,13,3,7,0,2,3,0,0,0,2573,2573
+assignment,clearance,3024,4,0,2,0,0,0,0,0,0,0,0,0,3018,3018
+assignment,delay100,2890,247,122,64,37,12,8,4,5,3,6,0,2,2380,2380
+assignment,left35,2545,62,21,14,0,0,6,0,2,2,0,0,2,2436,2436
+assignment,right35,2556,50,20,7,13,5,12,4,1,3,0,0,0,2441,2441
+assignment,short65,2814,203,69,40,46,8,21,17,2,0,2,4,0,2402,2402
+assignment,straight,2548,64,42,28,10,6,0,1,7,10,2,0,0,2378,2378
+history_target,away35,1624,6,7,6,6,1,3,0,1,1,0,0,0,1593,1593
+history_target,clearance,1848,2,0,2,0,0,0,0,0,0,0,0,0,1844,1844
+history_target,delay100,1764,137,80,32,23,8,4,2,3,3,2,0,2,1468,1468
+history_target,left35,1561,30,15,8,0,0,3,0,1,1,0,0,1,1502,1502
+history_target,right35,1554,32,11,6,6,3,5,2,1,1,0,0,0,1487,1487
+history_target,short65,1714,106,54,20,24,6,15,9,2,0,1,3,0,1474,1474
+history_target,straight,1556,35,23,16,4,4,0,1,4,5,2,0,0,1462,1462

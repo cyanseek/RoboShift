@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>470 robot pushes fail 200 ms later | RoboShift</title>
+<meta name="description" content="Replay two robot pushes side by side. Compare seven controllers under two clocks and track delayed pointers on 30 annotated DAVIS videos. MuJoCo trajectories, code and independent checks."><link rel="canonical" href="https://cyanseek.github.io/RoboShift/pointing/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/pointing/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/pointing/">
+<meta property="og:title" content="470 robot pushes fail 200 ms later | RoboShift"><meta property="og:description" content="Replay two robot pushes side by side. Compare seven controllers under two clocks and track delayed pointers on 30 annotated DAVIS videos. MuJoCo trajectories, code and independent checks.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/pointing/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/pucks-en.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","url":"https://cyanseek.github.io/RoboShift/pointing/","name":"470 robot pushes fail 200 ms later | RoboShift","description":"Replay two robot pushes side by side. Compare seven controllers under two clocks and track delayed pointers on 30 annotated DAVIS videos. MuJoCo trajectories, code and independent checks.","thumbnailUrl":"https://cyanseek.github.io/RoboShift/media/pucks-en.jpg","contentUrl":"https://cyanseek.github.io/RoboShift/media/pucks-en.mp4","duration":"PT12.92S","inLanguage":"en","uploadDate":"2026-12-16"}</script>
+<script defer src="../data/pointing.js"></script><script defer src="../pointing.js"></script>
+<link rel="stylesheet" href="../pointing.css"></head><body data-kind="pointing" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">Camera log</a><a href="../pairs/index.html">Matched pairs</a><a href="../RoboShift.pdf">Paper</a></div>
+<a class="language" href="../zh/pointing/index.html" lang="zh-CN">中文</a>
+<button class="small-button" id="share">Copy link ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> MuJoCo · 3,024 command conditions</div>
+<h1>Watch 0.2 seconds longer.<br><em>470 passes turn into failures.</em></h1>
+<div class="proof">
+<figure><video id="demo" controls playsinline muted loop preload="metadata" poster="../media/pucks-en.jpg"
+  aria-label="Two ways to push the same puck">
+<source media="(max-width: 560px)" src="../media/pucks-en-vertical.mp4" type="video/mp4">
+<source src="../media/pucks-en.mp4" type="video/mp4"></video>
+<figcaption>Two selected runs in slow motion. The dotted circle shows where the white puck would have been without a push.</figcaption>
+</figure>
+<div class="summaryBox">
+<p class="leadtext">Push the yellow puck. If either white puck drifts 25 mm from its no-push position, the attempt fails. Waiting 100 ms to push leaves less time for drift before the first check.</p>
+<table><caption>Strict passes out of 3,024</caption><thead><tr><th>Motion</th><th>850 ms</th><th>1,050 ms</th></tr></thead>
+<tbody><tr><td>Wait 100 ms</td><td>2,890</td><td>2,420</td></tr>
+<tr><td>Straight</td><td>2,548</td><td>2,404</td></tr>
+<tr><td>Plan clearance</td><td>3,024</td><td>3,018</td></tr></tbody></table>
+<p class="quick"><a href="#clock">Change the clock ↓</a><a href="#replay">See the six misses ↓</a>
+<a href="#video">30 video sequences ↓</a></p>
+<p class="sources"><a href="../media/pucks-en.mp4">Landscape</a> · <a href="../media/pucks-en-vertical.mp4">Portrait</a> ·
+<a href="https://github.com/cyanseek/RoboShift/tree/main/results/pointing">Records</a> · <a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/pointing">Code</a></p>
+</div></div>
+<section class="pt" id="clock">
+<div class="eyebrow"><b></b> Exploratory analysis · 7 controllers</div>
+<h2>When does the clock start?</h2>
+<p class="leadtext">At 850 ms from command receipt, waiting beats a straight push by 342 passes. At 200 ms after each controller first contacts the target, waiting trails by 32. Waiting also changes where the pucks meet.</p>
+<div class="pTools" hidden id="clockTools">
+<label>Start<select id="clockMode"><option value="dispatch">Command receipt</option><option value="contact">First target contact</option></select></label>
+<label>Check after<select id="offset"></select></label>
+<label>Count each<select id="weight"><option value="assignment">Command condition</option>
+<option value="history_target">History and target once</option></select></label>
+<button class="testTime" data-time="dispatch/850">850 ms</button><button class="testTime" data-time="dispatch/1050">1,050 ms</button>
+<button class="testTime" data-time="contact/200">200 ms after contact</button></div>
+<p class="clockOutcome" id="takeaway" aria-live="polite">Waiting passes 342 more cases than pushing straight.</p>
+<div class="scrollboard"><table id="timeGrid"><thead><tr><th>Motion</th><th>Strict passes</th><th>Gains</th><th>Losses</th></tr></thead><tbody><tr data-name="straight"><th scope="row">Straight</th><td>2,548 / 3,024</td><td>0</td><td>0</td></tr>
+<tr data-name="left35"><th scope="row">Left 35°</th><td>2,545 / 3,024</td><td>263</td><td>266</td></tr>
+<tr data-name="right35"><th scope="row">Right 35°</th><td>2,556 / 3,024</td><td>342</td><td>334</td></tr>
+<tr data-name="delay100"><th scope="row">Wait 100 ms</th><td>2,890 / 3,024</td><td>362</td><td>20</td></tr>
+<tr data-name="short65"><th scope="row">Shorter stroke</th><td>2,814 / 3,024</td><td>266</td><td>0</td></tr>
+<tr data-name="away35"><th scope="row">Turn away</th><td>2,642 / 3,024</td><td>384</td><td>290</td></tr>
+<tr data-name="clearance"><th scope="row">Plan clearance</th><td>3,024 / 3,024</td><td>476</td><td>0</td></tr>
+</tbody></table></div>
+<p class="sources">Gains and losses compare each rule with a straight push from the same start. Keeping nine timing records yields 3,024 assignments. Counting each history and target once gives 1,848. Both views reuse starting states.</p>
+<details><summary>What counts as a pass?</summary>
+<p>The three pucks slide freely. A twin starts from the same state with no push. The tip must impart at least 0.0005 N·s to the target and less to each neighbor. The target must advance at least 25 mm farther than its twin, and both neighbors must stay within 25 mm of theirs, strictly below the limit. The last position command is held after 850 ms. Contact starts on the first 2 ms simulation step reaching the target impulse threshold. No contact by 850 ms means failure.</p>
+<p>The motion and clock comparisons followed the fixed target-tracking tests. The clearance controller estimates the space available for 54 combinations of angle, stroke and launch time. All pushes use simulation.</p></details>
+</section>
+<section class="pt" id="replay">
+<div class="eyebrow"><b></b> 5 records · Trajectory replay</div>
+<h2>Can the right target still lead to a bad push?</h2>
+<p class="leadtext">The six late failures under clearance come from two physical starts. Two sampling intervals produce four histories. Some are used by two commands. The first replay is a contrast. The next four cover all six late failures.</p>
+<div class="pTools" id="replayTools" hidden>
+<label>History<select id="history"><option value="697">#697 · 50 ms</option><option value="752">#752 · 50 ms</option><option value="780">#780 · 250 ms</option><option value="1372">#1372 · 50 ms</option><option value="1400">#1400 · 250 ms</option></select></label>
+<label class="seek">Time since receipt <input type="range" id="step" min="0" max="1050" step="10" value="1050"></label>
+<output id="ms" for="step">1,050 ms</output>
+<button id="run">Play</button><button class="jump" data-ms="850">850 ms</button><button class="jump" data-ms="1050">1,050 ms</button>
+</div>
+<div id="twins" hidden><figure data-key="straight"><strong>Straight</strong><canvas width="480" height="540" aria-label="Straight"></canvas><figcaption></figcaption></figure>
+<figure data-key="delay100"><strong>Wait 100 ms</strong><canvas width="480" height="540" aria-label="Wait 100 ms"></canvas><figcaption></figcaption></figure>
+<figure data-key="clearance"><strong>Plan clearance</strong><canvas width="480" height="540" aria-label="Plan clearance"></canvas><figcaption></figcaption></figure>
+</div>
+<p class="sources" id="historyNote"></p>
+<p class="sources">Top view sampled every 10 ms. Outlines show the undriven positions. Verdicts use 850 and 1,050 ms. <a href="../data/puck-paths.json">JSON ↓</a></p>
+<details><summary>Inspect all five records</summary>
+<div class="scrollboard"><table><thead><tr><th>History</th><th>Motion</th><th>850 ms</th><th>1,050 ms</th><th>Weight</th></tr></thead><tbody><tr><td>#697</td><td>Straight</td><td>27.3 mm</td><td>96.4 mm</td><td>1</td></tr>
+<tr><td>#697</td><td>Wait 100 ms</td><td>0.0 mm</td><td>91.9 mm</td><td>1</td></tr>
+<tr><td>#697</td><td>Plan clearance</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#752</td><td>Straight</td><td>38.5 mm</td><td>131.8 mm</td><td>2</td></tr>
+<tr><td>#752</td><td>Wait 100 ms</td><td>0.0 mm</td><td>88.6 mm</td><td>2</td></tr>
+<tr><td>#752</td><td>Plan clearance</td><td>15.3 mm</td><td>58.5 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>Straight</td><td>38.6 mm</td><td>131.9 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>Wait 100 ms</td><td>0.0 mm</td><td>88.6 mm</td><td>2</td></tr>
+<tr><td>#780</td><td>Plan clearance</td><td>15.4 mm</td><td>58.9 mm</td><td>2</td></tr>
+<tr><td>#1372</td><td>Straight</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1372</td><td>Wait 100 ms</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#1372</td><td>Plan clearance</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>Straight</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>Wait 100 ms</td><td>0.0 mm</td><td>0.0 mm</td><td>1</td></tr>
+<tr><td>#1400</td><td>Plan clearance</td><td>3.6 mm</td><td>32.6 mm</td><td>1</td></tr>
+</tbody></table></div></details>
+</section>
+<section class="pt" id="video">
+<div class="eyebrow"><b></b> DAVIS 2017 · Frozen test</div>
+<h2>Which object did the user point at?</h2>
+<p class="leadtext">A user says “push this” while watching a delayed feed. Starting the velocity tracker on the displayed frame fixes 143 selections and breaks 31 across 2,858 scripted points on 30 videos.</p>
+<div class="pTools" hidden id="vTools">
+<label>Videos<select id="cohort"><option value="holdout">All 30</option><option value="sensitivity">Exclude three</option></select></label>
+<label>Display delay<select id="lag"><option value="6">250 ms</option><option value="0">0 ms</option></select></label>
+<label>At receipt<select id="subset"><option value="all">All starts</option><option value="visible">Visible target</option>
+<option value="multi">Visible with distractors</option></select></label>
+</div>
+<p class="clockOutcome" id="vOutput" aria-live="polite">Averaging clips equally, velocity tracking rises from 90.90% to 94.58%, a gain of 3.67 points.</p>
+<div class="scrollboard"><table id="videoGrid"><thead><tr><th>Tracker</th><th>Correct</th><th>Clip mean</th></tr></thead><tbody><tr data-name="latest"><th scope="row">Nearest at receipt</th><td>2,277 / 2,858</td><td>82.42%</td></tr>
+<tr data-name="gesture-nearest"><th scope="row">Gesture · nearest</th><td>2,558 / 2,858</td><td>91.02%</td></tr>
+<tr data-name="gesture-velocity"><th scope="row">Gesture · velocity</th><td>2,551 / 2,858</td><td>90.90%</td></tr>
+<tr data-name="displayed-nearest"><th scope="row">Display · nearest</th><td>2,672 / 2,858</td><td>95.04%</td></tr>
+<tr data-name="displayed-velocity"><th scope="row">Display · velocity</th><td>2,663 / 2,858</td><td>94.58%</td></tr>
+</tbody></table></div>
+<p class="sources">Under the primary settings, nearest updates from the displayed frame lead at 95.04%, above the preselected velocity rule. Compared with starting velocity tracking at the gesture, 12 clips improve, one declines and 17 tie.</p>
+<details><summary>Why preselect velocity updates?</summary>
+<p>On 504 development cases where gesture and display coincide, both velocity trackers score 484. A fixed tie order picks gesture time. Two more ordinary cases leave them tied. One pair changes only which frame was displayed, selecting display time. We published the choice before the held-out tests.</p>
+<p>We use anonymous visible box centers from DAVIS validation annotations at a controlled 24 fps. A scripted point is received 18 frames after display. The gesture occurs at frame 6 or 0. The primary score includes 48 invisible endpoints as unsuccessful. The sensitivity view omits two known shared-source videos and a film sequence. The test uses ideal detections and no human gestures.</p>
+</details>
+</section>
+<section class="pt" id="limits">
+<h2>Where does the improvement stop?</h2>
+<p class="leadtext">On the 3,024 simulated assignments with display delay and final callbacks, both velocity trackers choose correctly every time. With a straight stroke both pass just 2,548 times. Motion and the evaluation deadline change the outcome.</p>
+<p>Nine cue delays come from one Windows synthesized Mandarin recording. Targets, gestures and push directions are scripted. This study does not run an AI model, a real robot or an official product. The three-puck scene is separate from the delivery workbench.</p>
+<p class="quick"><a href="https://github.com/cyanseek/RoboShift/tree/c469b68e265ab90456c280cd8906536adc2f1ed9/experiments/pointing">Frozen protocol ↗</a>
+<a href="https://davischallenge.org/davis2017/code.html">DAVIS annotations ↗</a>
+<a href="../data/pointing-clocks.csv">All clocks ↓</a><a href="../data/pointing-video.csv">Video results ↓</a>
+<a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/pointing">Reproduce ↗</a>
+<a href="../watch/voice/index.html">Windows voice demo →</a></p>
+</section>
+
+<aside class="readnext"><a href="../index.html">← Back to the lab</a><a href="../RoboShift.pdf">Technical report ↗</a>
+<a href="../budget/index.html">Cost of verification →</a></aside>
+</main></body></html>

@@ -27,7 +27,7 @@ def clean(s):
 
 out=[r"\begingroup\small\begin{thebibliography}{99}\setlength{\itemsep}{4.0pt}\setlength{\parskip}{0pt}"]
 for k in used:
-    if used.index(k)==24:
+    if used.index(k) in (18, 35):
         out.append(r"\newpage")
     d=entries[k]
     names=d["author"].split(" and ")

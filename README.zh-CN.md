@@ -4,7 +4,7 @@
 
 **机器人说已经发货了。货呢？**
 
-一套配送机器人评测。把电脑接单、机械臂操作和移动机器人配送交给同一个助手。看它签字的时候，收货台上到底有没有货。
+开源具身智能体评测。让同一个助手在一班内处理电脑工单、操作机械臂、调度移动机器人配送。看它签字的时候，收货台上到底有没有货。
 
 [**直接看回放**](https://cyanseek.github.io/RoboShift/zh/) · [工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 种交接](https://cyanseek.github.io/RoboShift/zh/#operator) · [技术报告](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [English](README.md)
 
@@ -12,7 +12,7 @@
 
 [22 秒看完一单](https://cyanseek.github.io/RoboShift/zh/watch/shift/) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/zh/watch/camera/) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/zh/watch/voice/)
 
-[GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [签收证据与回访](https://cyanseek.github.io/RoboShift/zh/budget/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
+[GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [签收证据与回访](https://cyanseek.github.io/RoboShift/zh/budget/) · [再看 0.2 秒](https://cyanseek.github.io/RoboShift/zh/pointing/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
 
 </div>
 
@@ -63,6 +63,14 @@ python -m roboshift desk --open --lang zh
 ## 只把货换个位置，会怎么选？
 
 在单独的交接实验里，Qwen2.5-VL-7B 看相机原图，128 次初始决策答对了 64 次。它的所有首次选择都能用一条只查审批的规则复现。只改变物品位置时，64 对场景都该换动作，模型一次也没换。去掉重复输入后仍有 16 对。[对比原图和选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [核对 5,880 项选择](experiments/EVIDENCE.md) · [物品压线时怎么办](experiments/BORDER.md)
+
+## 早看 0.2 秒，判定能差多少？
+
+[**13 秒看两种推法**](https://cyanseek.github.io/RoboShift/zh/pointing/) · [对比七种策略](https://cyanseek.github.io/RoboShift/zh/pointing/#clock) · [代码与记录](experiments/pointing/README.zh-CN.md)
+
+另一项 MuJoCo 实验要求只推黄盘，白盘偏移达到 25 毫米就算失败。晚 100 毫秒出手，在第 850 毫秒能通过 3,024 条条件中的 2,890 条。再看 200 毫秒，其中 **470 条变成失败**。若改成首次接触目标后各看 200 毫秒，晚出手比直推少通过 32 条。不同指令时序复用了相同的物理起点。
+
+[30 段 DAVIS 视频标注](https://cyanseek.github.io/RoboShift/zh/pointing/#video)中，把速度跟踪的起点从手势时刻换成屏幕上实际显示的画面，改对 143 次、改错 31 次。指点由程序生成。换到仿真主测试，两种跟踪器都选对了所有目标。
 
 ## 让自己的助手来接班
 

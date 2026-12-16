@@ -13,3 +13,6 @@
 /arm/panda/manifest.json text eol=lf
 # Preserve the original receiver archive exactly as listed in FILES.sha256.
 /receiver/** -text whitespace=cr-at-eol,-blank-at-eof
+
+*.jpg binary
+/experiments/pointing/speech/sample/* -text whitespace=cr-at-eol,-blank-at-eof
