@@ -16,7 +16,7 @@ jobs:
           - os: ubuntu-latest
             python: "3.10"
             exe: ./.venv/bin/python
-            gl: egl
+            gl: osmesa
           - os: windows-latest
             python: "3.13"
             exe: ./.venv/Scripts/python.exe
@@ -40,6 +40,38 @@ jobs:
       - name: Install pinned packages
         run: >-
           ${{ matrix.exe }} -m pip install --only-binary=:all: -r requirements.txt
+      - name: Install Mesa offscreen rendering
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libosmesa6 libgl1 libgl1-mesa-dri
+      - name: Load software OpenGL in this virtual environment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dest = Join-Path $env:RUNNER_TEMP "mesa"
+          $pkg = Join-Path $env:RUNNER_TEMP "mesa.7z"
+          Invoke-WebRequest "https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z" -OutFile $pkg
+          if ((Get-FileHash -LiteralPath $pkg).Hash -ne "64e84cf13d67dd354640bf443ed0445e6a83afd06a5729f0750b3744d633b3f1") {
+            throw "Unexpected checksum for the Mesa distribution"
+          }
+          7z x $pkg "-o$dest" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Cannot extract Mesa" }
+          $dll = Get-ChildItem -LiteralPath $dest -Recurse -File -Filter opengl32.dll |
+            Where-Object { $_.Directory.Name -eq "x64" } | Select-Object -First 1
+          if (-not $dll) { throw "No x64 OpenGL runtime" }
+          "CI_MESA_DIR=$($dll.DirectoryName)" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          "GALLIUM_DRIVER=llvmpipe" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+          @'
+          import ctypes
+          import os
+          directory = os.environ["CI_MESA_DIR"]
+          mesa_path = os.add_dll_directory(directory)
+          mesa_gl = ctypes.WinDLL(os.path.join(directory, "opengl32.dll"))
+          '@ | Set-Content .venv/Lib/site-packages/sitecustomize.py -Encoding utf8
+      - name: Check the renderer
+        run: ${{ matrix.exe }} -B -c "from mujoco.rendering.classic.renderer import Renderer"
       - name: Check the installed desk
         run: ${{ matrix.exe }} -B bootstrap.py --check --no-open
       - name: Run one physical shift
