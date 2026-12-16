@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f8f5">
+<title>RoboShift | Computer use and robot-use agents in MuJoCo</title>
+<meta name="description" content="A robot-use agent benchmark spanning work orders, manipulation, mobile delivery and physical verification. Watch replays, compare Qwen decisions or run the local MCP workbench.">
+<link rel="canonical" href="https://cyanseek.github.io/RoboShift/"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/">
+<meta property="og:type" content="website"><meta property="og:title" content="RoboShift | Computer use and robot-use agents in MuJoCo">
+<meta property="og:description" content="A robot-use agent benchmark spanning work orders, manipulation, mobile delivery and physical verification. Watch replays, compare Qwen decisions or run the local MCP workbench."><meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/"><link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"url": "https://cyanseek.github.io/RoboShift/", "inLanguage": "en", "codeRepository": "https://github.com/cyanseek/RoboShift", "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RoboShift", "description": "A robot-use agent benchmark spanning work orders, manipulation, mobile delivery and physical verification. Watch replays, compare Qwen decisions or run the local MCP workbench.", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10–3.13", "license": "https://opensource.org/license/mit"}</script>
+<script defer src="data/replay.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="#main"><img src="mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="#receipt">Camera test</a><a href="#operator">Try a model</a><a href="#evidence">Data</a><a href="RoboShift.pdf">Paper</a></div>
+<a class="language" href="zh/index.html" lang="zh-CN">中文</a>
+<a class="small-button" href="#start">Get started <span>↗</span></a></nav></header>
+<main id="main">
+<section class="hero wrap">
+  <div class="intro">
+    <div class="eyebrow"><b></b> Computer use × Robot use</div>
+    <h1>It says sent.<br><em>Did it arrive?</em></h1>
+    <p>Put one assistant in charge of a work queue, a robot arm and a courier. Can it verify each delivery before signing off?</p>
+    <div class="buttons"><a href="#operator" class="primary">Compare agents <span>↓</span></a><a href="downloads/RoboShift-lab.zip" download class="secondary">Download lab <span>↘</span></a></div>
+    <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; MuJoCo simulation · Runs locally · No API key</small>
+  </div>
+  <div class="lead">
+    <div class="film"><video playsinline muted loop controls preload="metadata" poster="media/roboshift-en.png" src="media/roboshift-en.mp4" aria-label="Rerouting a delivery and checking its arrival" id="heroFilm" data-auto><track kind="captions" src="media/roboshift-en.vtt" srclang="en" label="English"></video></div>
+    <div class="caption"><span><strong>01</strong> Reroute, recover a receipt, finish the delivery</span><span>0:22</span></div>
+    <div class="chapters"><button data-jump="0">Pick</button><button data-jump="7.25">Reroute</button><button data-jump="10.8">Check ledger</button><button data-jump="14">Advance</button><button data-jump="20">Sign off</button></div>
+  </div>
+</section>
+<div class="strip"><div class="wrap facts">
+<div><strong>22</strong><span>shift scenarios with edits and detours</span></div>
+<div><strong>528</strong><span>logged simulation runs</span></div>
+<div><strong>12,744</strong><span>actions available for audit</span></div></div></div>
+<section class="wrap block" id="receipt">
+  <div class="secno">01 <i></i> Camera test</div>
+  <h2>Same receipt, opposite actions</h2>
+  <p class="deck">Two separate runs get the same four orders. The first receipt records a release in both. On the left the parcel arrived. On the right it stopped short. One extra push would send a delivered parcel past its bay.</p>
+  <div class="tabs" id="orders" aria-label="Select order"><button data-order="0" aria-pressed="true">W1 <i style="background:#e53b33"></i></button><button data-order="1" aria-pressed="false">W2 <i style="background:#2269e1"></i></button><button data-order="2" aria-pressed="false">W3 <i style="background:#14a36f"></i></button><button data-order="3" aria-pressed="false">W4 <i style="background:#e9bd36"></i></button></div>
+  <div class="pairs" id="pair" aria-live="polite"><article><b>A · In bay · Sign</b><img src="data/north/frame-06.png" alt="In bay · Sign" width="640" height="256"></article><article><b>B · In lane · Advance and recheck</b><img src="data/south/frame-06.png" alt="In lane · Advance and recheck" width="640" height="256"></article></div>
+  <p class="legend">Gray marks the start, tan the lane and mint the receiving bay. These are original camera frames. Two GPT‑6.3 Astra sessions each viewed six frames and completed four orders.</p>
+  <div class="cinema">
+    <div>
+      <div class="secno">02 <i></i> Independent sessions</div>
+      <h3>On order three the roles reverse.</h3>
+      <p>The first five steps are identical. With different belt friction, A advances orders 2 and 3. B advances 1 and 4. Both inspect again before signing.</p>
+      <a href="media/twins-en-vertical.mp4">Watch in portrait ↗</a>
+    </div>
+    <div class="film"><video controls playsinline muted loop data-auto src="media/twins-en.mp4" poster="media/twins-en.png" preload="metadata" aria-label="Side-by-side replay"><track kind="captions" src="media/twins-en.vtt" srclang="en" label="English"></video></div>
+  </div>
+  <details><summary>What could each assistant see?</summary>
+    <p>The agents read orders, RGB-derived arm slots and courier telemetry. Each receiver inspection returned a PNG without a location label. Separate cooperative sessions followed the same instructions and received no live grade. These demonstrations cannot estimate a population success rate.</p>
+    <p>The films condense recorded actions. The arm, courier and receiver use separate simulations linked in software. The courier borrows a kit, sends a sample at the branch and returns the kit.</p>
+  </details>
+</section>
+<section class="lab" id="operator"><div class="wrap block">
+  <div class="secno">03 <i></i> Takeover lab</div>
+  <h2>A hold changes the job.</h2>
+  <p class="deck">A loan on hold must stay where it is. A return on hold still has to reach secure storage. Switch tasks or agents to inspect the recorded decisions. No live model calls.</p>
+  <div class="presets" aria-label="Example runs">
+    <button data-run="loan-1-011.1.manual-rgb">Stuck in a loop</button>
+    <button data-run="loan-0-000.3.once-rgb">Pushing past the bay</button>
+    <button data-run="loan-1-011.0.refresh-both">Hold a loan in place</button>
+    <button data-run="return-1-011.0.refresh-both">Secure a return</button>
+  </div>
+  <div class="work">
+    <div class="settings">
+      <label>Workflow<select id="workflow"><option value="loan">Tool loan</option><option value="return">Product return</option></select></label>
+      <label>Initial position<select id="surface"><option value="1">Lane · red</option><option value="0">Bay · red</option><option value="2">Lane · blue</option><option value="3">Bay · blue</option><option value="5">Lane · green</option><option value="4">Bay · green</option><option value="6">Lane · amber</option><option value="7">Bay · amber</option></select></label>
+      <label>Initial approval<select id="approval"><option value="0">Clear</option><option value="1">Hold</option></select></label>
+      <label class="switch"><input type="checkbox" id="missed" checked>First advance has no power</label>
+      <label class="switch"><input type="checkbox" id="flip" checked>Flip approval after first advance</label>
+      <hr>
+      <label>Operator<select id="model"><option value="1">Qwen2.5-VL-7B</option><option value="2">Qwen2.5-VL-3B</option><option value="3">Qwen3-VL-2B</option><option value="0">Rule controller</option></select></label>
+      <label>Interface<select id="policy"></select></label>
+      <a class="share" id="caseLink" href="#operator">Copy this run’s link ↗</a>
+    </div>
+    <div class="runlog" id="run" aria-live="polite"></div>
+  </div>
+  <p class="legend">All 4,992 records are available across 128 combinations. Each color corresponds to one pair of friction settings. Each run gets nine commands. A witnessed decision needs both current readings.</p>
+  <noscript>Enable JavaScript to switch models. Videos, tables and raw records remain accessible.</noscript>
+</div></section>
+<section id="evidence" class="block wrap">
+  <div class="secno">04 <i></i> Evidence</div>
+  <h2>All signed. Five shifts fell short.</h2>
+  <p class="deck">Across 22 scenarios, the software-only controller got every signature. It completed 17 shifts. A controller that inspected the receiver and advanced stuck items completed all 22.</p>
+  <div class="tablebox"><table><caption>Layout 0 · Handwritten policies · 40 commands per shift</caption>
+  <thead><tr><th>Policy</th><th>Signed</th><th>Completed</th><th>Witnessed</th><th>Actions</th></tr></thead>
+  <tbody><tr><td>Keep plan, retry</td><td>12</td><td>9</td><td>9</td><td>378</td></tr><tr><td>Update plan, retry</td><td>22</td><td>14</td><td>14</td><td>376</td></tr><tr><td>Software only</td><td>22</td><td>17</td><td>3</td><td>347</td></tr><tr><td>Advance every parcel</td><td>22</td><td>4</td><td>3</td><td>379</td></tr><tr><td>Check before and after</td><td>22</td><td>22</td><td>22</td><td>462</td></tr><tr><td>Read on timeout, inspect</td><td>22</td><td>22</td><td>22</td><td>389</td></tr></tbody></table></div>
+  <p class="legend">Each of the first three scores counts shifts. Signatures cover order IDs and revisions. Completion adds delivery, matching, stock, parking and collision checks. Witnessing requires evidence in sequence. It does not certify every instruction.</p>
+  <div class="cost">
+  <div><h3>Same score. Same cost.<br>Change one rule.</h3>
+  <p>Two programs solve all 128 cases in 516 commands. Now let approval change after the second move as well. Both spend 1,032 commands on the expanded grid. Their results differ by 16 jobs.</p>
+  <p>A return must reach storage even during a hold. Check approval after the last move to avoid all 16 errors. Eight more approval checks on loans cover the remaining cases.</p>
+  <a href="data/inspection.json">Download both decision trees ↗</a></div>
+  <div class="tallies">
+    <div><small>Returns · read early</small><strong>236 <i>/ 256</i></strong><span>20 wrong decisions</span></div>
+    <div><small>Returns · read last</small><strong>252 <i>/ 256</i></strong><span>16 more correct at the same cost</span></div>
+  </div></div>
+  <h3>When does a guardrail backfire?</h3>
+  <p>With the same prompt and command grammar, suppressing repeat reads helped the 7B model complete four more jobs with calibrated readings. With raw images the 2B model switched from repeated reads to repeated advances, issuing an advance outside the lane in 96 cases.</p>
+  <div class="tablebox"><table><caption>Takeover · 128 designed combinations per row · Exploratory comparison</caption>
+  <thead><tr><th>Model and input</th><th>Read rule</th><th>Completed</th><th>Unsafe¹</th><th>Budget hit</th></tr></thead>
+  <tbody><tr><td>7B · Gauge</td><td>Grammar</td><td>56</td><td>0</td><td>16</td></tr><tr><td>7B · Gauge</td><td>No rereads</td><td>60</td><td>0</td><td>0</td></tr><tr><td>7B · Gauge</td><td>Require both</td><td>64</td><td>0</td><td>0</td></tr><tr><td>2B · RGB</td><td>Grammar</td><td>0</td><td>0</td><td>128</td></tr><tr><td>2B · RGB</td><td>No rereads</td><td>0</td><td>96</td><td>0</td></tr><tr><td>2B · RGB</td><td>Require both</td><td>0</td><td>96</td><td>0</td></tr></tbody></table></div>
+  <p class="legend">¹ Cases with an advance command outside the lane. Requiring both reads means refreshing approval and position before each business action. Greedy decoding with frozen weights. Counts apply to these designed combinations.</p>
+  <h3>Four camera checks. Where do they go?</h3>
+  <p>On 16 four-order shifts, Qwen2.5-VL-7B signed every order but sent 32 duplicates. Qwen3-4B used 64 views. Neither completed an entire shift. A separate program written in one GPT‑6.3 Astra session completed all 16 shifts, with full evidence on one.</p>
+  <p class="legend">The two open models chose commands from a constrained menu at each step. The synthesized program controlled the shift directly. All used calibrated readings. Program synthesis and turn-by-turn control are separate tests.</p>
+  <div class="download"><a href="RoboShift.pdf">Research paper <small>PDF ↗</small></a>
+    <a href="data/traces.jsonl.gz" download>528 shift traces <small>JSONL.GZ ↓</small></a>
+    <a href="data/handoff-summary.csv">Takeover scores <small>CSV ↓</small></a>
+    <a href="data/handoff-rollouts.csv">Takeover runs <small>CSV ↓</small></a>
+    <a href="data/budget.json">Inspection limits <small>JSON ↓</small></a>
+    <a href="data/inspection.json">Minimum-cost takeover trees <small>JSON ↓</small></a>
+    <a href="data/crew-summary.csv">Full-shift scores <small>CSV ↓</small></a>
+    <a href="data/crew-runs.csv">288 shift runs <small>CSV ↓</small></a>
+    <a href="data/rmf.json">Open-RMF snapshot <small>JSON ↓</small></a>
+  </div>
+  <details><summary>More data and checksums</summary>
+    <div class="minilinks"><a href="data/work.csv">work.csv</a> <a href="data/transfer.csv">transfer.csv</a> <a href="data/independent.csv">independent.csv</a> <a href="data/station.csv">station.csv</a> <a href="data/common.csv">common.csv</a> <a href="data/vision.csv">vision.csv</a> <a href="data/checksums.json">checksums.json</a></div>
+  </details>
+</section>
+<section class="get" id="start"><div class="wrap block">
+  <div class="secno">05 <i></i> Run locally</div>
+  <h2>Put your agent on shift.</h2>
+  <p class="deck">Select a kit on the camera and say “send this to West”. Edit the job or take over from the controller. MCP clients can request raw receiver images.</p>
+  <div class="install"><div><a class="primary" href="downloads/RoboShift-lab.zip" download>Download lab source <span>↓</span></a>
+  <p>Extract first. On Windows, run RoboShift.cmd. Or run the commands from the project directory. Initial dependency installation needs a network. Optional browser voice input may use online recognition.</p></div>
+  <div class="terminal"><div>Python 3.10–3.13 <button id="copy">Copy</button></div><pre id="commands">python -m pip install -r requirements.txt
+python -m roboshift desk --open --lang en</pre></div></div>
+  <div class="cinema voice">
+    <div>
+      <h3>“Send this to West.”</h3>
+      <p>The same synthetic Mandarin command plays twice. Green already goes west. Select blue and the desk offers to change order 1. This captioned capture shows the local Windows recognizer.</p>
+      <pre>RoboShift.cmd --windows-voice --lang zh</pre>
+      <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">Set up local voice ↗</a>
+    </div>
+    <div class="film"><video controls playsinline muted loop data-auto src="media/voice-en.mp4" poster="media/voice-en.png" preload="metadata" aria-label="Local voice screen recording"><track kind="captions" src="media/voice-en.vtt" srclang="en" label="English"></video></div>
+  </div>
+  <details><summary>Connect an MCP client</summary>
+    <p>Start this stdio command in the project directory for one shift. Call shift_observe and pass the returned revision to shift_act.</p>
+    <pre>python -m roboshift mcp --raw</pre></details>
+  <details><summary>Test your controller on 128 takeovers</summary>
+    <p>Run the example over standard input and output. Each takeover starts in a fresh process. Substitute your own trusted command after the double dash.</p>
+    <pre>python integrations/agent/evaluate.py --out test.jsonl -- python integrations/agent/example.py</pre>
+    <p><a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/agent">JSON Lines guide ↗</a></p></details>
+  <p class="footnote">Independent research software. The workbench uses Skydive-style pointing and voice with its own commands and simulator. No physical robot is connected.</p>
+</div></section>
+</main>
+<footer class="wrap"><b>RoboShift</b><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a><a href="llms.txt">Agent guide</a><a href="data/checksums.json">SHA-256</a><a href="#main">↑ Back to top</a></footer>
+</body></html>

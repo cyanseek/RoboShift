@@ -1,0 +1,3519 @@
+{
+  "original": {
+    "refresh": {
+      "n": 128,
+      "passed": 128,
+      "witnessed": 128,
+      "actions": 588,
+      "desk": 196,
+      "look": 196,
+      "close": 56,
+      "hold_bay": 52,
+      "advance": 68,
+      "hold_lane": 20,
+      "errors": {}
+    },
+    "frontier": [
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "look",
+            {
+              "BAY": [
+                "desk",
+                {
+                  "CLEAR": "close",
+                  "HOLD": "hold_bay"
+                }
+              ],
+              "LANE": [
+                "advance",
+                [
+                  "desk",
+                  {
+                    "CLEAR": [
+                      "look",
+                      {
+                        "BAY": "close",
+                        "LANE": [
+                          "advance",
+                          "close"
+                        ]
+                      }
+                    ],
+                    "HOLD": [
+                      "look",
+                      {
+                        "BAY": "hold_bay",
+                        "LANE": [
+                          "advance",
+                          "hold_bay"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 96,
+        "actions": 524,
+        "desk": 148,
+        "look": 180,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "look",
+            {
+              "BAY": [
+                "desk",
+                {
+                  "CLEAR": "close",
+                  "HOLD": "hold_bay"
+                }
+              ],
+              "LANE": [
+                "advance",
+                [
+                  "desk",
+                  {
+                    "CLEAR": [
+                      "look",
+                      {
+                        "BAY": "close",
+                        "LANE": [
+                          "advance",
+                          "close"
+                        ]
+                      }
+                    ],
+                    "HOLD": [
+                      "look",
+                      {
+                        "BAY": "hold_bay",
+                        "LANE": [
+                          "advance",
+                          "hold_bay"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 108,
+        "actions": 548,
+        "desk": 176,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              "hold_bay"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              "hold_bay"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 112,
+        "actions": 556,
+        "desk": 180,
+        "look": 180,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              "hold_bay"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 116,
+        "actions": 564,
+        "desk": 184,
+        "look": 184,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              "hold_bay"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 120,
+        "actions": 572,
+        "desk": 188,
+        "look": 188,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 124,
+        "actions": 580,
+        "desk": 192,
+        "look": 192,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              "close"
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 128,
+        "actions": 588,
+        "desk": 196,
+        "look": 196,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "second_change": {
+    "refresh": {
+      "n": 256,
+      "passed": 256,
+      "witnessed": 256,
+      "actions": 1176,
+      "desk": 392,
+      "look": 392,
+      "close": 108,
+      "hold_bay": 108,
+      "advance": 136,
+      "hold_lane": 40,
+      "errors": {}
+    },
+    "frontier": [
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 184,
+        "actions": 1040,
+        "desk": 296,
+        "look": 352,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "look",
+            {
+              "BAY": [
+                "desk",
+                {
+                  "CLEAR": "close",
+                  "HOLD": "hold_bay"
+                }
+              ],
+              "LANE": [
+                "advance",
+                [
+                  "look",
+                  {
+                    "BAY": [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ],
+                    "LANE": [
+                      "advance",
+                      [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 188,
+        "actions": 1044,
+        "desk": 296,
+        "look": 356,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "look",
+            {
+              "BAY": [
+                "desk",
+                {
+                  "CLEAR": "close",
+                  "HOLD": "hold_bay"
+                }
+              ],
+              "LANE": [
+                "advance",
+                [
+                  "look",
+                  {
+                    "BAY": [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ],
+                    "LANE": [
+                      "advance",
+                      [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 192,
+        "actions": 1048,
+        "desk": 296,
+        "look": 360,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "look",
+            {
+              "BAY": [
+                "desk",
+                {
+                  "CLEAR": "close",
+                  "HOLD": "hold_bay"
+                }
+              ],
+              "LANE": [
+                "advance",
+                [
+                  "look",
+                  {
+                    "BAY": [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ],
+                    "LANE": [
+                      "advance",
+                      [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 216,
+        "actions": 1104,
+        "desk": 360,
+        "look": 352,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 220,
+        "actions": 1108,
+        "desk": 360,
+        "look": 356,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 224,
+        "actions": 1112,
+        "desk": 360,
+        "look": 360,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 228,
+        "actions": 1132,
+        "desk": 376,
+        "look": 364,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 232,
+        "actions": 1136,
+        "desk": 376,
+        "look": 368,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 236,
+        "actions": 1140,
+        "desk": 376,
+        "look": 372,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 240,
+        "actions": 1144,
+        "desk": 376,
+        "look": 376,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "look",
+                      {
+                        "BAY": [
+                          "desk",
+                          {
+                            "CLEAR": "close",
+                            "HOLD": "hold_bay"
+                          }
+                        ],
+                        "LANE": [
+                          "advance",
+                          [
+                            "desk",
+                            {
+                              "CLEAR": "close",
+                              "HOLD": "hold_bay"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 244,
+        "actions": 1164,
+        "desk": 392,
+        "look": 380,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 248,
+        "actions": 1168,
+        "desk": 392,
+        "look": 384,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": "hold_bay"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 252,
+        "actions": 1172,
+        "desk": 392,
+        "look": 388,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": "close",
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 256,
+        "actions": 1176,
+        "desk": 392,
+        "look": 392,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "program": {
+          "loan": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": "hold_lane"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": "hold_lane"
+                }
+              ]
+            }
+          ],
+          "return": [
+            "desk",
+            {
+              "CLEAR": [
+                "look",
+                {
+                  "BAY": "close",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "HOLD": [
+                "look",
+                {
+                  "BAY": "hold_bay",
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": [
+                          "look",
+                          {
+                            "BAY": "close",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "HOLD": [
+                          "look",
+                          {
+                            "BAY": "hold_bay",
+                            "LANE": [
+                              "advance",
+                              [
+                                "desk",
+                                {
+                                  "CLEAR": [
+                                    "look",
+                                    {
+                                      "BAY": "close"
+                                    }
+                                  ],
+                                  "HOLD": [
+                                    "look",
+                                    {
+                                      "BAY": "hold_bay"
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "n": 256,
+    "passed": 236,
+    "witnessed": 184,
+    "actions": 1032,
+    "desk": 288,
+    "look": 352,
+    "close": 112,
+    "hold_bay": 104,
+    "advance": 136,
+    "hold_lane": 40,
+    "errors": {
+      "wrong-disposition": 20
+    }
+  },
+  "delayed_return": {
+    "original": {
+      "n": 128,
+      "passed": 128,
+      "witnessed": 92,
+      "actions": 516,
+      "desk": 144,
+      "look": 176,
+      "close": 56,
+      "hold_bay": 52,
+      "advance": 68,
+      "hold_lane": 20,
+      "errors": {}
+    },
+    "transfer": {
+      "n": 256,
+      "passed": 252,
+      "witnessed": 184,
+      "actions": 1032,
+      "desk": 288,
+      "look": 352,
+      "close": 112,
+      "hold_bay": 104,
+      "advance": 136,
+      "hold_lane": 40,
+      "errors": {
+        "wrong-disposition": 4
+      }
+    },
+    "program": {
+      "loan": [
+        "desk",
+        {
+          "CLEAR": [
+            "look",
+            {
+              "BAY": "close",
+              "LANE": [
+                "advance",
+                [
+                  "desk",
+                  {
+                    "CLEAR": [
+                      "look",
+                      {
+                        "BAY": "close",
+                        "LANE": [
+                          "advance",
+                          "close"
+                        ]
+                      }
+                    ],
+                    "HOLD": [
+                      "look",
+                      {
+                        "BAY": "hold_bay",
+                        "LANE": "hold_lane"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "HOLD": [
+            "look",
+            {
+              "BAY": "hold_bay",
+              "LANE": "hold_lane"
+            }
+          ]
+        }
+      ],
+      "return": [
+        "look",
+        {
+          "BAY": [
+            "desk",
+            {
+              "CLEAR": "close",
+              "HOLD": "hold_bay"
+            }
+          ],
+          "LANE": [
+            "advance",
+            [
+              "look",
+              {
+                "BAY": [
+                  "desk",
+                  {
+                    "CLEAR": "close",
+                    "HOLD": "hold_bay"
+                  }
+                ],
+                "LANE": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

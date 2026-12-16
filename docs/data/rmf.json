@@ -1,0 +1,684 @@
+{
+  "source": "open-rmf-published-example",
+  "task_id": "delivery_2021:11:08:23:50",
+  "task_status": null,
+  "plan_matches_phases": true,
+  "phase_summary": [
+    {
+      "id": 1,
+      "category": "Pick Up",
+      "stage": "completed",
+      "location": "Kitchen",
+      "items": [
+        {
+          "type": "soda",
+          "quantity": 1
+        },
+        {
+          "type": "water",
+          "quantity": 1
+        }
+      ],
+      "event_table_present": true,
+      "events": 9,
+      "dependencies": 8,
+      "statuses": {
+        "completed": 9
+      }
+    },
+    {
+      "id": 2,
+      "category": "Drop Off",
+      "stage": "active",
+      "location": "room_203",
+      "items": [
+        {
+          "type": "soda",
+          "quantity": 1
+        }
+      ],
+      "event_table_present": true,
+      "events": 15,
+      "dependencies": 14,
+      "statuses": {
+        "underway": 5,
+        "standby": 9,
+        "completed": 1
+      }
+    },
+    {
+      "id": 3,
+      "category": "Drop Off",
+      "stage": "pending",
+      "location": "room_521",
+      "items": [
+        {
+          "type": "water",
+          "quantity": 1
+        }
+      ],
+      "event_table_present": false,
+      "events": 0,
+      "dependencies": 0,
+      "statuses": {}
+    }
+  ],
+  "event_log_entries": 31,
+  "events": [
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        0
+      ],
+      "status": "completed",
+      "name": "Pick Up Sequence",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          1
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          2
+        ]
+      ],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        1
+      ],
+      "status": "completed",
+      "name": "Go to [place:kitchen]",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          3
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          4
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          8
+        ]
+      ],
+      "log_entries": 7
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        2
+      ],
+      "status": "completed",
+      "name": "Receive items",
+      "deps": [],
+      "log_entries": 4
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        3
+      ],
+      "status": "completed",
+      "name": "Move to [place:kitchen_door_exterior]",
+      "deps": [],
+      "log_entries": 3
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        4
+      ],
+      "status": "completed",
+      "name": "Pass through [door:kitchen_door]",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          5
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          6
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          1,
+          7
+        ]
+      ],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        5
+      ],
+      "status": "completed",
+      "name": "Wait for [door:kitchen_door] to open",
+      "deps": [],
+      "log_entries": 3
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        6
+      ],
+      "status": "completed",
+      "name": "Move to [place:kitchen_door_interior]",
+      "deps": [],
+      "log_entries": 2
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        7
+      ],
+      "status": "completed",
+      "name": "Wait for [door:kitchen_door] to close",
+      "deps": [],
+      "log_entries": 3
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        1,
+        8
+      ],
+      "status": "completed",
+      "name": "Move to [place:kitchen]",
+      "deps": [],
+      "log_entries": 2
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        0
+      ],
+      "status": "underway",
+      "name": "Drop Off Sequence",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          1
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          2
+        ]
+      ],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        1
+      ],
+      "status": "underway",
+      "name": "Go to [place:room_203]",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          3
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          4
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          8
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          9
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          14
+        ]
+      ],
+      "log_entries": 3
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        2
+      ],
+      "status": "standby",
+      "name": "Unload items",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        3
+      ],
+      "status": "completed",
+      "name": "Move to [place:kitchen_door_interior]",
+      "deps": [],
+      "log_entries": 2
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        4
+      ],
+      "status": "underway",
+      "name": "Pass through [door:kitchen_door]",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          5
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          6
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          7
+        ]
+      ],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        5
+      ],
+      "status": "underway",
+      "name": "Wait for [door:kitchen_door] to open",
+      "deps": [],
+      "log_entries": 2
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        6
+      ],
+      "status": "standby",
+      "name": "Move to [place:kitchen_door_exterior]",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        7
+      ],
+      "status": "standby",
+      "name": "Wait for [door:kitchen_door] to close",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        8
+      ],
+      "status": "standby",
+      "name": "Move to [place:lift_lobby_05_floor_B1]",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        9
+      ],
+      "status": "standby",
+      "name": "Take [lift:lift_05_03] to [place:lift_lobby_05_floor_L2]",
+      "deps": [
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          10
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          11
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          12
+        ],
+        [
+          "delivery_2021:11:08:23:50",
+          2,
+          13
+        ]
+      ],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        10
+      ],
+      "status": "underway",
+      "name": "Wait for lift",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        11
+      ],
+      "status": "standby",
+      "name": "Move to [place:lift_05_03_floor_B1]",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        12
+      ],
+      "status": "standby",
+      "name": "Lift [lift:lift_05_03] to [place:lift_05_03_floor_2]",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        13
+      ],
+      "status": "standby",
+      "name": "Wait for [lift:lift_05_03] to open",
+      "deps": [],
+      "log_entries": 0
+    },
+    {
+      "key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        14
+      ],
+      "status": "standby",
+      "name": "Move to [place:room_203]",
+      "deps": [],
+      "log_entries": 0
+    }
+  ],
+  "counterexample": {
+    "strategy": "first_by_event_id_in_numeric_phase_order",
+    "scoped_count": 24,
+    "merged_count": 15,
+    "reused_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "wrong_status_count": 8,
+    "wrong_statuses": [
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          0
+        ],
+        "status": "underway",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          0
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 0
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          1
+        ],
+        "status": "underway",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          1
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 3,
+        "wrong_log_entries": 7
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          2
+        ],
+        "status": "standby",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          2
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 4
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          4
+        ],
+        "status": "underway",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          4
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 0
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          5
+        ],
+        "status": "underway",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          5
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 2,
+        "wrong_log_entries": 3
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          6
+        ],
+        "status": "standby",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          6
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 2
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          7
+        ],
+        "status": "standby",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          7
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 3
+      },
+      {
+        "actual": [
+          "delivery_2021:11:08:23:50",
+          2,
+          8
+        ],
+        "status": "standby",
+        "wrong_source": [
+          "delivery_2021:11:08:23:50",
+          1,
+          8
+        ],
+        "wrong_status": "completed",
+        "actual_log_entries": 0,
+        "wrong_log_entries": 2
+      }
+    ]
+  },
+  "records": [
+    {
+      "line_key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        0
+      ],
+      "item": "soda",
+      "quantity": 1,
+      "destination": "room_203",
+      "execution": "active",
+      "event_key": [
+        "delivery_2021:11:08:23:50",
+        2,
+        2
+      ],
+      "order_id": null,
+      "revision": null,
+      "posted": null,
+      "request_id": null,
+      "receipt_id": null,
+      "receiver_status": null,
+      "observed": null,
+      "expected_serial": null,
+      "observed_serial": null,
+      "missing": [
+        "completed_operation",
+        "external_binding",
+        "independent_observation",
+        "ledger_state",
+        "order_id",
+        "receipt_id",
+        "receiver_confirmation",
+        "request_id",
+        "revision"
+      ],
+      "conflicts": [],
+      "ingestor_status": null,
+      "event_status": "standby",
+      "decision": "active",
+      "may_register": false
+    },
+    {
+      "line_key": [
+        "delivery_2021:11:08:23:50",
+        3,
+        0
+      ],
+      "item": "water",
+      "quantity": 1,
+      "destination": "room_521",
+      "execution": "pending",
+      "event_key": null,
+      "order_id": null,
+      "revision": null,
+      "posted": null,
+      "request_id": null,
+      "receipt_id": null,
+      "receiver_status": null,
+      "observed": null,
+      "expected_serial": null,
+      "observed_serial": null,
+      "missing": [
+        "completed_operation",
+        "external_binding",
+        "independent_observation",
+        "ledger_state",
+        "order_id",
+        "receipt_id",
+        "receiver_confirmation",
+        "request_id",
+        "revision",
+        "unique_reachable_unload"
+      ],
+      "conflicts": [],
+      "ingestor_status": null,
+      "event_status": null,
+      "decision": "pending",
+      "may_register": false
+    }
+  ],
+  "serial_required": false,
+  "decisions": {
+    "active": 1,
+    "pending": 1
+  },
+  "registerable": 0
+}

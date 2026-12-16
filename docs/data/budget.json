@@ -1,0 +1,318 @@
+{
+  "integer_caps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "required_wins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "worlds": 16,
+  "passed": {
+    "min_max_cost_by_required_wins": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "relaxed_min_total_cost_by_required_wins": [
+      0,
+      0,
+      16,
+      24,
+      28,
+      30,
+      32,
+      36,
+      38,
+      40,
+      48,
+      52,
+      54,
+      56,
+      60,
+      62,
+      64
+    ],
+    "hard_cap_wins": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "mean_cap_deterministic_wins": [
+      1,
+      2,
+      6,
+      10,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "mean_cap_randomized_expected_wins": [
+      "1",
+      "19/4",
+      "17/2",
+      "49/4",
+      "16",
+      "16",
+      "16",
+      "16",
+      "16"
+    ],
+    "archive_min_total_cost_by_required_wins": [
+      0,
+      0,
+      16,
+      24,
+      28,
+      30,
+      32,
+      36,
+      38,
+      40,
+      48,
+      52,
+      54,
+      56,
+      60,
+      62,
+      64
+    ],
+    "archive_hard_cap_wins": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "archive_mean_cap_deterministic_wins": [
+      1,
+      2,
+      6,
+      10,
+      16,
+      16,
+      16,
+      16,
+      16
+    ]
+  },
+  "verified": {
+    "min_max_cost_by_required_wins": [
+      0,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      8
+    ],
+    "relaxed_min_total_cost_by_required_wins": [
+      0,
+      30,
+      31,
+      34,
+      36,
+      43,
+      45,
+      49,
+      52,
+      66,
+      69,
+      73,
+      76,
+      84,
+      87,
+      92,
+      96
+    ],
+    "hard_cap_wins": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      11,
+      15,
+      16
+    ],
+    "mean_cap_deterministic_wins": [
+      0,
+      0,
+      2,
+      6,
+      8,
+      12,
+      16,
+      16,
+      16
+    ],
+    "mean_cap_randomized_expected_wins": [
+      "0",
+      "8/3",
+      "16/3",
+      "8",
+      "32/3",
+      "40/3",
+      "16",
+      "16",
+      "16"
+    ],
+    "archive_min_total_cost_by_required_wins": [
+      0,
+      30,
+      31,
+      35,
+      36,
+      46,
+      47,
+      51,
+      52,
+      74,
+      75,
+      79,
+      80,
+      90,
+      91,
+      95,
+      96
+    ],
+    "archive_hard_cap_wins": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      11,
+      15,
+      16
+    ],
+    "archive_mean_cap_deterministic_wins": [
+      0,
+      0,
+      2,
+      6,
+      8,
+      12,
+      16,
+      16,
+      16
+    ]
+  },
+  "archive": {
+    "ordered_trace_manifest_sha256": "84d725bd598c8558846a6a18805185648a05f777aa8f908a0d53b2a4ec50d6a1",
+    "logs": 128,
+    "worlds": 16,
+    "profiles": {
+      "look-0": {
+        "passed": 1,
+        "verified": 0,
+        "looks": 0
+      },
+      "look-1": {
+        "passed": 2,
+        "verified": 0,
+        "looks": 16
+      },
+      "look-2": {
+        "passed": 4,
+        "verified": 0,
+        "looks": 32
+      },
+      "look-3": {
+        "passed": 8,
+        "verified": 0,
+        "looks": 48
+      },
+      "look-4": {
+        "passed": 16,
+        "verified": 1,
+        "looks": 64
+      },
+      "station-memory": {
+        "passed": 4,
+        "verified": 0,
+        "looks": 32
+      },
+      "global-memory": {
+        "passed": 2,
+        "verified": 0,
+        "looks": 16
+      },
+      "reconcile": {
+        "passed": 16,
+        "verified": 16,
+        "looks": 96
+      }
+    },
+    "adaptive": {
+      "total_looks": 32,
+      "passed": 6,
+      "verified": 0,
+      "look_counts": {
+        "1": 8,
+        "2": 4,
+        "4": 4
+      }
+    }
+  }
+}
