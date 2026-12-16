@@ -4,7 +4,7 @@ import re
 
 here = Path(__file__).resolve().parent
 bib = (here/"sources.bib").read_text(encoding="utf8")
-manuscript = "\n".join((here/f).read_text(encoding="utf8") for f in ("main.tex","appendix.tex","supplement.tex"))
+manuscript = "\n".join((here/f).read_text(encoding="utf8") for f in ("main.tex","appendix.tex","supplement.tex","field.tex"))
 used = list(dict.fromkeys(k.strip() for group in re.findall(r'\\cite\{([^}]+)\}',manuscript) for k in group.split(",")))
 entries = {}
 for block in re.split(r'(?m)^@',bib)[1:]:

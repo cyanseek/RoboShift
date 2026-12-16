@@ -13,3 +13,9 @@ The [pointing test](https://github.com/cyanseek/RoboShift/blob/main/results/poin
 The delivery examples use simulated data. Open-RMF reports label the published snapshot and synthetic continuation separately. The optional speech adapter uses installed Windows components. Its videos show synthesized test input and the actual desk interface. The distribution does not include a speech engine, voices or a recording of a person.
 
 Python packages, FFmpeg, fonts, model weights and external desktop applications are not bundled. Model identifiers describe the configurations tested. Check the corresponding model cards before obtaining weights. No organization named here is represented as an endorser of this project.
+
+## Real-robot comparisons
+
+[The Open Track](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K/tree/92ce78c1e34068547a8a7759736671081373316b/open-track) is part of RoboColosseum-25K by the RoboColosseum team. The dataset card specifies [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). We computed an aggregate histogram of human preference and progress, with ties and unmatched rows retained. See [the paper](https://arxiv.org/abs/2611.02497).
+
+[StationeryBench](https://openai.robocurve.org/stationerybench/) was reported by Zihan Jack Zhang, Sravanthi Machcha, Sabrina Zou, Tzu Kit Chan and Jay Chooi at Robocurve. We counted progress by task, system and termination code. The recordings and transcripts are links to the publisher. We do not redistribute individual recordings, upstream tables or controller prompts. The [methods](experiments/field/) describe the transformations and source checksums.

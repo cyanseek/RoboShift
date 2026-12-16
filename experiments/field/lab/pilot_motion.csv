@@ -1,0 +1,13 @@
+﻿slot,task,candidate,target,setup,status
+M01,B01,molmo,A,base,planned_not_run
+M02,B01,molmo,A,stress,planned_not_run
+M03,B01,molmo,B,base,planned_not_run
+M04,B01,molmo,B,stress,planned_not_run
+M05,B01,groot,A,base,planned_not_run
+M06,B01,groot,A,stress,planned_not_run
+M07,B01,groot,B,base,planned_not_run
+M08,B01,groot,B,stress,planned_not_run
+M09,B01,pi05,A,base,planned_not_run
+M10,B01,pi05,A,stress,planned_not_run
+M11,B01,pi05,B,base,planned_not_run
+M12,B01,pi05,B,stress,planned_not_run

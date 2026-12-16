@@ -10,7 +10,7 @@ A robot delivery benchmark for computer use and robot use agents. One assistant 
 
 [![An order changes destination, the station times out and a second camera check confirms delivery](docs/media/roboshift-en.gif)](https://cyanseek.github.io/RoboShift/watch/shift/)
 
-[22-second replay](https://cyanseek.github.io/RoboShift/watch/shift/) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/watch/camera/) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/watch/voice/)
+[Two orders, three parcels](https://cyanseek.github.io/RoboShift/field/) · [22-second replay](https://cyanseek.github.io/RoboShift/watch/shift/) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/watch/camera/) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/watch/voice/)
 
 [48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Proof of delivery](https://cyanseek.github.io/RoboShift/budget/) · [Watch a push fail late](https://cyanseek.github.io/RoboShift/pointing/) · [Bring your own agent](integrations/shifts/)
 
@@ -32,6 +32,21 @@ python -m roboshift desk --open --lang en
 Choose **One step** or start the controller. Change an order while the courier is out. The local workbench lets you take over, inspect a station and review the result. No model weights, API key or hardware required.
 
 **Point and speak.** On Windows with the appropriate desktop language pack, start `python -m roboshift desk --windows-voice --open --lang zh`. Select a kit and try the built-in Mandarin audio. [OpenSkydive for Windows](https://github.com/cyanseek/OpenSkydive-Windows) supplies the local speech code. Speech produces a draft. The [Windows option](integrations/windows_voice/README.md) stays local. Ordinary browser speech may use an online service.
+
+## Two orders, three parcels
+
+[Watch both timeouts in 12 seconds](https://cyanseek.github.io/RoboShift/field/) · [Compare query timing](https://cyanseek.github.io/RoboShift/field/#timing) · [Reproduce the results](experiments/field/)
+
+A station can lose a request or just its reply. In 22 tasks across two layouts, a scripted agent finished **28 of 44** shifts with evidence when it checked the log at closeout. Checking at the first timeout brought that to **42 of 44**. Both policies used 24 log reads. The earlier check changed the next actions and cut duplicate releases from 16 to two. The same seven tasks improved in both layouts.
+
+Run both cases with standard Python. To help an LLM check a delivery, start MCP with `--review`. Call `shift_review` after each timeout before retrying and before finishing. In raw mode the reviewer cannot confirm arrival from pixels.
+
+```sh
+python -m examples.closeout
+python -m roboshift mcp --review --mode logic
+```
+
+[Four original recordings](https://cyanseek.github.io/RoboShift/field/#clips) and [RoboColosseum pair counts](https://cyanseek.github.io/RoboShift/field/#pairs) from other labs show why a stop label, a preference and a full score can disagree. The [20 handover cards](experiments/field/KIT.md) are ready for a separate hardware study.
 
 ## Compare two actual camera calls
 

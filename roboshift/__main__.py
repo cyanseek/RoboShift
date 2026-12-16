@@ -40,6 +40,7 @@ def cli():
     demo.add_argument("--quiet", action="store_true")
     mcp = task("mcp", "Serve one shift over MCP stdio")
     mcp.add_argument("--raw", action="store_true", help="Return receiver PNGs instead of calibrated labels")
+    mcp.add_argument("--review", action="store_true", help="Offer a read-only review before finish")
     for cmd in (mcp, demo):
         cmd.add_argument("--pattern", choices=("independent", "station", "common"))
         cmd.add_argument("--world", type=int, default=0)
@@ -115,7 +116,7 @@ def cli():
     with Shift(case, args.mode) as shift:
         if args.operation == "mcp":
             from .mcp import serve
-            serve(shift, args.out, raw=args.raw)
+            serve(shift, args.out, raw=args.raw, review=args.review)
             return 0
         if args.operation == "play":
             print(BRIEF)

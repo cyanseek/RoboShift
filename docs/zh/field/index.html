@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>机器人签了两单，发了三件 · RoboShift</title>
+<meta name="description" content="重放两次配送超时，核对 528 个仿真班次。查看 StationeryBench 真机原片和 RoboColosseum 对决的完成率。"><link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/field/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/field/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/field/">
+<meta property="og:title" content="机器人签了两单，发了三件 · RoboShift"><meta property="og:description" content="重放两次配送超时，核对 528 个仿真班次。查看 StationeryBench 真机原片和 RoboColosseum 对决的完成率。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/field/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/closeout-zh.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","url":"https://cyanseek.github.io/RoboShift/zh/field/","name":"机器人签了两单，发了三件 · RoboShift","description":"重放两次配送超时，核对 528 个仿真班次。查看 StationeryBench 真机原片和 RoboColosseum 对决的完成率。","thumbnailUrl":"https://cyanseek.github.io/RoboShift/media/closeout-zh.jpg","contentUrl":"https://cyanseek.github.io/RoboShift/media/closeout-zh.mp4","duration":"PT12S","inLanguage":"zh-CN","uploadDate":"2026-12-17"}</script>
+<script defer src="../../data/field.js"></script><script defer src="../../field.js"></script>
+<link rel="stylesheet" href="../../field.css"></head><body data-kind="field" data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">查签收</a><a href="../pairs/index.html">换条件</a><a href="../../RoboShift.pdf">论文</a></div>
+<a class="language" href="../../field/index.html" lang="en">English</a>
+<button class="small-button" id="share">复制链接 ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> 交班前核对 · MuJoCo 仿真</div>
+<div class="opening">
+<div class="captionblock">
+<h1>签了两单，<br><em>发了三件。</em></h1>
+<p>两班的发货请求都超时了。甲班的请求没送到。乙班的货已经发出，只丢了回信。两边都重试，只有乙班多发。</p>
+<p class="result">在 528 次仿真中，只看逐单证据还会误放 <b>22</b> 班。对 34 班各查一次账，找出全部 22 班，另 12 班可结单。</p>
+<div class="jumplinks"><a href="#timing">早查还是晚查 ↓</a><a href="#review">复算 528 班 ↓</a><a href="#clips">真机原片 ↓</a></div>
+</div>
+<figure class="movie">
+<video id="demo" width="1280" height="880" controls playsinline muted preload="metadata" aria-label="机器人签了两单，发了三件 · RoboShift" poster="../../media/closeout-zh.jpg" src="../../media/closeout-zh.mp4">
+<track kind="captions" srclang="zh-CN" label="中文" src="../../media/closeout-zh.vtt"></video>
+<div id="jumps" hidden><button data-time="0">取件</button><button data-time="3">超时</button><button data-time="6.5">查账</button><a href="../../media/closeout-zh.mp4">下载 12 秒视频 ↗</a></div>
+<figcaption>实跑节选，按记录重排画面。两班都在第 4 步超时，第 5 步重发。第 20 步，乙班查到未关联的 R1。</figcaption>
+</figure></div>
+<section class="evidence" id="timing">
+<div class="eyebrow">01 · 查询次数相同</div>
+<h2>一次查账，用在什么时候？</h2>
+<p>22 种任务，各换一次布局。20 班没有超时，另外 24 班各查一次。首次超时之前和当步，两套方案的操作和回报完全相同。</p>
+<div class="compare when"><article><h3>交班前再查</h3><strong>28 / 44</strong><span>完成且留证 · 查 24 次</span><div><i style="width:63.6364%"></i></div></article><article><h3>首次超时就查</h3><strong>42 / 44</strong><span>完成且留证 · 查 24 次</span><div><i style="width:95.4545%"></i></div></article></div>
+<p>两个布局改善的是同 7 种任务。提前查账后，重复发货从 16 次降至 2 次，重复扫码从 2 次降至 0 次。后续检查从 66 次增到 72 次，补推从 2 次增到 8 次。</p>
+<p class="muted">早查只花一次，第二次超时就无法再查。剩下两次重复发货都发生在第二次超时后。每次超时都查要读 28 次，44 班全部完成。这是规则程序在设计场景中的表现。</p>
+<div class="jumplinks"><a href="../../data/field-timing.csv">逐班配对</a><a href="../../data/field-timing_totals.csv">动作和查询次数</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/timing.py">复算脚本 ↗</a></div>
+</section>
+<section class="evidence" id="review">
+<div class="eyebrow">02 · 交班前核对</div>
+<h2>结束前，助手能看出什么？</h2>
+<p>核对只用最后一条 finish 指令前可见的操作回报。选择验收条件，查看哪些班次被放行、哪些被暂缓。查账只能发现多发，没法收回已发出的货。</p>
+<div class="filters" id="controls" hidden>
+<label>验收条件<select id="target"><option value="verified">完成且签单时有证据</option><option value="passed">只看是否完成</option></select></label>
+<label>样本<select id="part"><option value="all">全部记录</option><option value="unique">整条记录去重</option><option value="work">原布局</option><option value="transfer">换布局</option><option value="independent">独立条件</option><option value="station">按站点共享</option><option value="common">全班共享</option></select></label></div>
+<p id="population" class="focusline" aria-live="polite">528 班中 215 班完成且签单时证据齐全。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="核对规则">
+<table><thead><tr><th>放行条件</th><th>放行</th><th>误放</th><th>达标被暂缓</th><th>额外查账</th></tr></thead>
+<tbody><tr data-rule="desk"><th scope="row">签单齐全</th><td>464</td><td>249</td><td>0</td><td>0</td></tr>
+<tr data-rule="linked"><th scope="row">逐单匹配回执</th><td>464</td><td>249</td><td>0</td><td>0</td></tr>
+<tr data-rule="witness"><th scope="row">逐单核对到货证据</th><td>237</td><td>22</td><td>0</td><td>0</td></tr>
+<tr data-rule="ledger"><th scope="row">超时未核对就暂缓</th><td>203</td><td>0</td><td>12</td><td>0</td></tr>
+<tr data-rule="readback"><th scope="row">必要时查一次账</th><td>215</td><td>0</td><td>0</td><td>34</td></tr>
+<tr data-rule="serial"><th scope="row">假定原始回执连续编号</th><td>215</td><td>0</td><td>0</td><td>0</td></tr>
+<tr data-rule="renumbered"><th scope="row">重编号后仍查缺号</th><td>237</td><td>22</td><td>0</td><td>0</td></tr>
+<tr data-rule="masked"><th scope="row">保守核对，遮去相机读数</th><td>40</td><td>0</td><td>175</td><td>0</td></tr>
+</tbody></table></div>
+<p class="muted">前两条规则在这批记录里结果一样。连续编号法依赖每班从 R1 开始的原始序号。把可见回执从头编号就会掩盖漏项。最后一行只遮去相机读数，未让视觉模型重看图片。</p>
+<div class="twonotes"><div><h3>两段相同的记录也可能有不同结果</h3>
+<p>按完整指令和公开观察分组，270 组中 27 组既有通过也有失败。在这 528 行上，只据这些记录强制二选一，无论用什么确定性规则，至少错 45 行。</p></div>
+<div><h3>查账结果如何验证？</h3>
+<p>34 次重放只在结束前多读了一次，先前每一步、仿真物体状态和原评分均不变。档案里有重复轨迹，去重后为 402 条，含 24 次查账。</p></div></div>
+<div class="runbox"><code>python -m examples.closeout</code><a href="https://github.com/cyanseek/RoboShift/tree/main/examples/closeout.py">看两个班次的代码 ↗</a></div>
+<div class="jumplinks"><a href="../../data/field-decisions.csv">逐班明细</a><a href="../../data/field-rules.csv">规则汇总</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/field/">34 份重放</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/README.zh-CN.md">复现方法</a></div>
+</section>
+<section id="clips" class="evidence">
+<div class="eyebrow">03 · 公开真机记录 · StationeryBench</div>
+<h2>说了 done，就拿到满分吗？</h2>
+<p>在 100 次 GPT-6 Astra 双臂操作中，15 次以 done 结束。其中 6 次满分，9 次部分完成。拔笔帽第 8 次的终止标签为 give_up，人工评分为 100 分。点开相同任务的原片和逐步记录，直接对照。</p>
+<div class="sourcecards"><article><h3>拔笔帽 · #6</h3><code>done</code><strong>50<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_be6867a0.mp4" aria-label="拔笔帽 · #6 · 原片">▶ 原片</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_be6867a0.html" aria-label="拔笔帽 · #6 · 记录">记录 ↗</a></article>
+<article><h3>拔笔帽 · #8</h3><code>give_up</code><strong>100<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_51f90935.mp4" aria-label="拔笔帽 · #8 · 原片">▶ 原片</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_51f90935.html" aria-label="拔笔帽 · #8 · 记录">记录 ↗</a></article>
+<article><h3>拔笔帽 · #10</h3><code>done</code><strong>100<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_ee404b15.mp4" aria-label="拔笔帽 · #10 · 原片">▶ 原片</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_ee404b15.html" aria-label="拔笔帽 · #10 · 记录">记录 ↗</a></article>
+<article><h3>往碗里倒回形针 · #1</h3><code>done</code><strong>75<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-6_61649666.mp4" aria-label="往碗里倒回形针 · #1 · 原片">▶ 原片</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-6_61649666.html" aria-label="往碗里倒回形针 · #1 · 记录">记录 ↗</a></article>
+</div>
+<p class="muted">分数和终止标签来自 Robocurve。完整评分细则没有全部写进任务提示，评分者也知道模型身份。终止原因与得分回答了不同问题。原片由发布者托管。</p>
+<div class="jumplinks"><a href="https://openai.robocurve.org/stationerybench/">查看全部 200 次真机试验 ↗</a><a href="../../data/field-stops.csv">两种模型的终止数据</a></div>
+</section>
+<section id="pairs" class="evidence">
+<div class="eyebrow">04 · 公开真机对决 · RoboColosseum-25K</div>
+<h2>赢了对手，任务就完成了吗？</h2>
+<p>同一批人评。两种筛选方式。两边的分子完全一样，区别在于是否保留双方都没完成的对决。</p>
+<div class="filters" id="robots" hidden><label>机器人<select id="robot"><option value="all">三种机器人</option><option value="franka">Franka</option><option value="bimanual-yam">双臂 YAM</option><option value="so101">SO-101</option></select></label></div>
+<div class="compare" aria-live="polite">
+<article id="decided"><h3>全部分出胜负的对决</h3><strong>16.49%</strong><span>1,497 / 9,078</span><div><i style="width:16.4904%"></i></div></article><article id="any_full"><h3>其中至少一方满分</h3><strong>99.93%</strong><span>1,497 / 1,498</span><div><i style="width:99.9332%"></i></div></article>
+</div>
+<p class="focusline" id="neither">7,580 对双方都没完成。仅一方满分的 1,470 对里，满分方赢了 1,469 对。</p>
+<p class="muted">只算有胜负、两条记录能互相对应的对决。满分指进度 100。限定至少一方满分属于事后筛选，并非事先知道哪个机器人会完成。</p>
+<div class="jumplinks"><a href="https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K/tree/92ce78c1e34068547a8a7759736671081373316b/open-track">原始数据 ↗</a><a href="../../data/field-pairs.csv">配对计数</a><a href="https://arxiv.org/abs/2611.02497">原论文 ↗</a></div>
+</section>
+<section class="evidence">
+<h2>用自己的设备测</h2>
+<p>20 份交班任务卡，先记录设备再判读动作。我们还没在实机上执行这套方案。以上两组公开真机记录各自独立，均未运行 RoboShift 的关单检查。</p>
+<div class="jumplinks"><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/KIT.zh-CN.md">查看准备步骤 ↗</a><a href="../../downloads/RoboShift-lab.zip">下载仿真工作台 ↘</a></div>
+</section>
+
+<aside class="readnext"><a href="../index.html">← 回到工作台</a><a href="../../RoboShift.pdf">技术报告 ↗</a>
+<a href="../pointing/index.html">再看 0.2 秒 →</a></aside>
+</main></body></html>

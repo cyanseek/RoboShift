@@ -10,7 +10,7 @@
 
 [![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](https://cyanseek.github.io/RoboShift/zh/watch/shift/)
 
-[22 秒看完一单](https://cyanseek.github.io/RoboShift/zh/watch/shift/) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/zh/watch/camera/) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/zh/watch/voice/)
+[签了两单，发了三件](https://cyanseek.github.io/RoboShift/zh/field/) · [22 秒看完一单](https://cyanseek.github.io/RoboShift/zh/watch/shift/) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/zh/watch/camera/) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/zh/watch/voice/)
 
 [GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [签收证据与回访](https://cyanseek.github.io/RoboShift/zh/budget/) · [再看 0.2 秒](https://cyanseek.github.io/RoboShift/zh/pointing/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
 
@@ -32,6 +32,21 @@ python -m roboshift desk --open --lang zh
 点 **执行一步** 或 **自动执行**，在配送车途中修改工单。你可以随时接手，查回执、看相机、补推或签收。无需 API 密钥、模型权重或实体机器人。
 
 **试一句“把这个送到西站”。** Windows 装有中文桌面语音包时，用 `python -m roboshift desk --windows-voice --open --lang zh` 启动。先点绿色套件，再点蓝色套件，分别播放同一句合成普通话。绿色本来就去西站，蓝色会打开第 1 单的改派核对。识别只填草稿。此模式复用 [OpenSkydive Windows](https://github.com/cyanseek/OpenSkydive-Windows) 的本地识别代码。普通浏览器语音可能使用在线服务。[语音操作详解](integrations/windows_voice/README.zh-CN.md)
+
+## 签了两单，为什么发出三件？
+
+[12 秒看两次超时](https://cyanseek.github.io/RoboShift/zh/field/) · [什么时候查账](https://cyanseek.github.io/RoboShift/zh/field/#timing) · [复算方法](experiments/field/README.zh-CN.md)
+
+站点超时，可能是请求没到，也可能只是回信丢了。22 种任务各跑两种布局，规则程序等到交班前查账，**44 班里完成且留证 28 班**。换成第一次超时就查，结果变成 **42 班**。两组各查 24 次。早查改变了后续动作，重复发货从 16 次降到 2 次。两种布局改善的是同 7 个任务。
+
+标准 Python 就能跑两个示例。用大语言模型（LLM）接管配送时，启动 MCP 加上 `--review`。每次超时后重试前、结束班次前，都可以调用 `shift_review`。原始相机模式下，核对工具不能从像素确认收货。
+
+```sh
+python -m examples.closeout
+python -m roboshift mcp --review --mode logic
+```
+
+[四段真机原片](https://cyanseek.github.io/RoboShift/zh/field/#clips)和 [RoboColosseum 对决记录](https://cyanseek.github.io/RoboShift/zh/field/#pairs)分别来自外部评测，展示终止标签、胜负和满分的差异。另有 [20 张接管任务卡](experiments/field/KIT.zh-CN.md)，尚未用它们做实机试验。
 
 ## 同一张回执，为什么一个补推，另一个直接签收？
 

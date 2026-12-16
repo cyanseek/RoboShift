@@ -1,0 +1,1 @@
+﻿trial,slot,task,mode,system_hash,layout_hash,revision,frame_id,click_x,click_y,capture_ms,present_ms,click_ms,word_ms,receive_ms,selected_id,receipt_key,release_count,last_change_ms,proof_start_ms,proof_end_ms,proof_received_ms,decision_ms,decision,claim,goal_G,extra_Q,coord_K,stable_S,evidence_E,final_F,abort_reason,video_sha256,trace_sha256,grader_code,notes

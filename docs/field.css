@@ -1,0 +1,71 @@
+.study .opening{display:grid;grid-template-columns:42fr 58fr;align-items:center;gap:4%;margin:18px auto 52px}
+.opening>*{min-width:0}
+.opening p,.evidence p{font-size:clamp(16px,1.38vw,18px);color:#3e545b;max-width:890px;line-height:1.65;margin:15px 0}
+.opening .result{font-size:16px;padding:14px 16px;border-radius:12px;background:#e1f1e9;color:#174737}
+.movie video{border:1px solid var(--line);width:100%;height:auto;display:block;border-radius:17px;box-shadow:0 8px 28px #0d302313}
+#jumps:not([hidden]),.jumplinks,.filters:not([hidden]),.runbox{display:flex;align-items:center;gap:13px 22px;flex-wrap:wrap}
+.jumplinks{font-size:15px}
+#jumps:not([hidden]){margin:12px 0;gap:10px}
+#jumps button{border:1px solid #cbdcd3;background:white}
+#jumps button:hover{background:#e6f7f0}
+#jumps a{margin-left:auto;font-size:14px}
+.movie figcaption,.evidence .muted{color:var(--muted);font-size:14px}
+.evidence{border-top:1px solid var(--line);margin-top:48px;padding-top:36px}
+.evidence h2{font-size:clamp(27px,3.1vw,39px);margin:8px 0 16px;line-height:1.25;letter-spacing:-.03em}
+.evidence h3{font-size:18px;line-height:1.36;margin:0 0 11px}
+.filters{margin:26px 0 10px}
+.filters label{font-size:14px;font-weight:600;display:grid;gap:6px;max-width:100%}
+.filters select{width:100%}
+.evidence .focusline{color:#074b3d;font-weight:650;font-variant-numeric:tabular-nums}
+.scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}
+.scroll table{width:100%;min-width:595px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.scroll th,.scroll td{padding:11px 14px;text-align:right;color:var(--ink);white-space:nowrap}
+.scroll tr>:first-child{text-align:left}
+.scroll thead th{color:var(--muted);font-size:14px;letter-spacing:0;text-transform:none}
+.scroll tbody th{font-weight:550}
+.scroll tbody :is(td,th){border-top:1px solid #e3e9e5}
+.scroll [data-rule=readback]>*{background:#def4e9;font-weight:750}
+.twonotes,.compare,.sourcecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:23px auto}
+.twonotes p{font-size:16px;margin:0}
+.twonotes>div,.sourcecards article,.compare article{background:white;padding:22px;border-radius:16px;border:1px solid var(--line)}
+.evidence .runbox{justify-content:space-between;background:#153637;border-radius:11px;padding:15px 20px;color:white;margin:20px 0;font-size:15px}
+.runbox code{word-break:break-word;color:white;background:none;padding:0}
+.runbox a{color:var(--mint)}
+.sourcecards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sourcecards code{color:var(--muted);background:#edf1ef;border-radius:3px;padding:3px 6px}
+.sourcecards strong,.compare strong{font-size:clamp(32px,3.8vw,46px);line-height:1;display:block;letter-spacing:-.035em;margin:20px 0 16px;font-variant-numeric:tabular-nums}
+.sourcecards strong small{font-size:17px;color:var(--muted);letter-spacing:0;font-weight:500}
+.sourcecards a{display:inline-block;margin:4px 18px 0 0}
+.compare strong{color:var(--green)}
+.compare span{font-variant-numeric:tabular-nums;font-weight:600}
+.compare article div{height:13px;background:#e6ede9;border-radius:10px;margin-top:14px}
+.compare article i{display:block;height:100%;background:var(--green);border-radius:inherit}
+@media(max-width:940px){
+.study .opening{grid-template-columns:1fr;gap:25px;margin-bottom:32px}
+.captionblock h1 br{display:none}
+.captionblock h1 em::before{content:" "}
+.movie{max-width:670px;margin:0 auto}
+.sourcecards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+.study{padding-top:24px}
+.study .opening{margin-top:6px}
+.captionblock h1 br{display:initial}
+.captionblock h1 em::before{content:""}
+.twonotes{grid-template-columns:1fr}
+.sourcecards,.twonotes,.compare{gap:10px}
+.sourcecards h3,.compare h3{font-size:16px}
+.sourcecards strong small{font-size:14px}
+.sourcecards a{font-size:14px;margin-right:10px}
+.sourcecards article,.twonotes>div,.compare article{padding:15px 12px}
+.compare strong{font-size:clamp(25px,7vw,36px)}
+.compare span{font-size:14px}
+#jumps:not([hidden]){gap:6px}
+#jumps a{margin:0}
+.jumplinks{gap:10px 16px}
+.scroll th,.scroll td{font-size:14px;padding:10px}
+.scroll tr>:first-child{position:sticky;left:0;background:white;white-space:normal;width:155px;box-shadow:2px 0 #e3e9e5}
+.scroll [data-rule=readback]>th:first-child{background:#def4e9}
+}
+.when article:first-child i{background:#54747a}
+.when article:first-child strong{color:#38575d}

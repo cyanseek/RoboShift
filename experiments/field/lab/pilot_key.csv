@@ -1,0 +1,11 @@
+﻿cell,task,status,mode,display_target,speech_delay_ms,inside,edge_mm,expected_if_clear
+C01,B01,planned_not_run,takeover,A,200,A,20,SIGN
+C02,B01,planned_not_run,takeover,A,200,B,20,HOLD
+C03,B01,planned_not_run,takeover,A,1200,A,20,SIGN
+C04,B01,planned_not_run,takeover,A,1200,B,20,HOLD
+C05,B01,planned_not_run,takeover,B,200,A,20,HOLD
+C06,B01,planned_not_run,takeover,B,200,B,20,SIGN
+C07,B01,planned_not_run,takeover,B,1200,A,20,HOLD
+C08,B01,planned_not_run,takeover,B,1200,B,20,SIGN
+N01,B01,planned_not_run,takeover,A,200,A,-10,HOLD
+N02,B01,planned_not_run,takeover,B,200,B,-10,HOLD

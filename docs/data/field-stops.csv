@@ -1,0 +1,33 @@
+task,model,termination,progress,count
+T1,GPT-6 Astra,done,50,4
+T1,GPT-6 Astra,done,100,4
+T1,GPT-6 Astra,give_up,50,11
+T1,GPT-6 Astra,give_up,100,1
+T1,MolmoAct2,max_steps,0,7
+T1,MolmoAct2,max_steps,25,4
+T1,MolmoAct2,max_steps,50,8
+T1,MolmoAct2,operator_end,0,1
+T2,GPT-6 Astra,done,75,5
+T2,GPT-6 Astra,give_up,25,4
+T2,GPT-6 Astra,give_up,50,9
+T2,GPT-6 Astra,give_up,75,1
+T2,GPT-6 Astra,overheat,25,1
+T2,MolmoAct2,max_steps,0,10
+T2,MolmoAct2,max_steps,25,6
+T2,MolmoAct2,max_steps,50,4
+T3,GPT-6 Astra,done,100,1
+T3,GPT-6 Astra,give_up,0,1
+T3,GPT-6 Astra,give_up,25,5
+T3,GPT-6 Astra,give_up,50,10
+T3,GPT-6 Astra,give_up,75,2
+T3,GPT-6 Astra,overheat,50,1
+T3,MolmoAct2,max_steps,0,7
+T3,MolmoAct2,max_steps,25,13
+T4,GPT-6 Astra,done,100,1
+T4,GPT-6 Astra,give_up,25,16
+T4,GPT-6 Astra,give_up,50,2
+T4,GPT-6 Astra,give_up,75,1
+T4,MolmoAct2,max_steps,0,20
+T5,GPT-6 Astra,give_up,25,13
+T5,GPT-6 Astra,give_up,50,7
+T5,MolmoAct2,max_steps,0,20

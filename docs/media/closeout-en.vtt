@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Two shifts with two orders each. The arm picks the kit. The courier heads east.
+
+00:00:03.000 --> 00:00:04.667
+Both time out and retry. A sees R1 and B sees R2.
+
+00:00:04.667 --> 00:00:06.500
+Both follow-up inspections confirm the retry arrived.
+
+00:00:06.500 --> 00:00:09.000
+The log shows two releases in A and three in B. B has an unused receipt R1.
+
+00:00:09.000 --> 00:00:12.000
+The first request in B took effect. Check the log before retrying.

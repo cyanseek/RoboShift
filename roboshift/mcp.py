@@ -28,6 +28,12 @@ TOOLS = [
 ]
 
 
+REVIEW = _tool("shift_review", "Check after each timeout before any retry, and before finish. "
+               "No action or score. "
+               "If read_receipts, call shift_act with receipts and this revision, then review again. "
+               "In raw mode the review cannot read inspection pixels.")
+
+
 def camera(shift, view):
     from PIL import Image
     if shift.mode != "physics":
@@ -63,11 +69,14 @@ def reply_for(shift, obs, raw, *, instructions=False):
     return [render(result)] + attachments
 
 
-def call(shift, name, args, path=None, *, raw=False):
+def call(shift, name, args, path=None, *, raw=False, review=False):
     if not isinstance(args, dict):
         raise ValueError("arguments must be an object")
     if name == "shift_observe" and not args:
         return reply_for(shift, shift.observe(), raw, instructions=True)
+    if review and name == "shift_review" and not args:
+        from .closeout import advise
+        return [render(advise(shift.history, shift.observe(), raw=raw))]
     if name == "shift_camera" and set(args) == {"view"} and args["view"] in ("arm", "courier"):
         b64 = base64.b64encode(camera(shift, args["view"])).decode("ascii")
         return [dict(type="image", mimeType="image/jpeg", data=b64)]
@@ -82,7 +91,8 @@ def call(shift, name, args, path=None, *, raw=False):
 
 
 class Server:
-    def __init__(self, shift, path=None, raw=False):
+    def __init__(self, shift, path=None, raw=False, review=False):
+        self.review = review
         self.raw = raw
         self.shift = shift
         self.path = path
@@ -107,10 +117,11 @@ class Server:
         elif self.phase != "ready":
             r["error"] = dict(code=-32600, message="Initialize first")
         elif name == "tools/list":
-            r["result"] = {"tools": TOOLS}
+            r["result"] = {"tools": TOOLS + [REVIEW] if self.review else TOOLS}
         elif name == "tools/call":
             try:
-                reply = call(self.shift, params["name"], params.get("arguments", {}), self.path, raw=self.raw)
+                reply = call(self.shift, params["name"], params.get("arguments", {}), self.path,
+                             raw=self.raw, review=self.review)
                 r["result"] = {"content": reply, "isError": False}
             except (ValueError, TypeError, KeyError):
                 r["result"] = {"content": [render("Check arguments or shift status.")], "isError": True}
@@ -119,8 +130,8 @@ class Server:
         return r
 
 
-def serve(shift, path=None, raw=False):
-    server = Server(shift, path, raw)
+def serve(shift, path=None, raw=False, review=False):
+    server = Server(shift, path, raw, review)
     for line in sys.stdin.buffer:
         try:
             reply = server.respond(json.loads(line))

@@ -1,0 +1,96 @@
+\newpage
+\section{What can a reviewer tell before the shift ends?}\label{app:review}
+
+Suppose the desk has two signatures, each with its own receipt and a view of the requested parcel in its bay. A third parcel may have gone out after a lost reply. A reviewer needs to consider transactions absent from the signatures. We designed the following rules after seeing the original results. They use the ordered responses up to the command preceding \texttt{finish}. The evaluator separately reads the hidden state at termination.
+
+\head{Information limit.}
+Take the 528 archived controller and task combinations, including repetitions. Let $h$ be the complete public history of commands, expected revisions and observations before and after each command up to this boundary. Exclude scenario identifiers, policy names, hidden facts and scores. For target $Y$ let $n_y(h)$ count the rows with history $h$ and label $y$. Any deterministic binary verdict based only on $h$ makes at least
+\[
+             E_Y=\sum_h \min\{n_0(h),n_1(h)\}
+\]
+errors on these rows. It gives one verdict per history, so at least the minority in each class must be wrong. Assigning each class its majority label attains the bound on this archive.
+
+\tab{tab:ambiguity}{\textbf{Equal histories with conflicting verdicts.} $P$ requires completion. $W$ also requires evidence at signing. Opaque receipts preserve identity by assigning names in order of first occurrence in the canonical history. The Rows column counts members of mixed classes.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Identifiers & Target & Classes & Mixed & Rows & $E_Y$\\
+\midrule
+Original & $P$ &270&27&148&45\\
+Original & $W$ &270&0&0&0\\
+Opaque & $P$ &266&31&168&53\\
+Opaque & $W$ &266&4&20&8\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Two concrete collisions.}
+On \texttt{dispatch-00} and \texttt{slip-00}, the software controller signs twice without inspecting. Both histories show releases at steps 4 and 12. Two parcels arrive in the first case and one in the second. Both fail $W$. On \texttt{lost-before-00} and \texttt{lost-after-00}, the retry controller receives the first visible receipt at step 5. Its identifier is R1 in one case and R2 in the other. A step-4 release went unreported in the latter. Renaming hides this difference, although each receipt still links to the correct inspection and signature.
+
+\head{Rules using only responses.}
+The desk has all current signatures in 464 rows. Requiring a unique matching receipt seen before each signature leaves all 464. Of these, 160 fail $P$ and 89 more fail $W$. Require a view of arrival after the last movement and before signing, plus a prior view of a stall before each recovery. This leaves 237, including 22 failures with extra transactions. We then check for unused receipts, correct inventory, an empty cart at the dock, zero collisions and a journal read after the last timeout. This clears 203 rows, all with $W=1$. Hiding the structured inspection labels reduces this count to 40. No image classifier runs in this control.
+
+\head{One more observation.}
+In 34 rows only a journal check is missing. We replay the prefix in MuJoCo and insert one \texttt{receipts} call before finishing. Twelve clear and 22 show unused receipts. All prior steps and all physical outcomes match the originals. The resulting 215 clearances coincide with $W$. Collapsing identical records gives 402 shifts, 24 queries and eight new clearances. We make no minimality claim for the query count.
+
+An alternative exploits consecutive commit numbers starting at one and requires evidence of a commit or journal check covering the last timeout. It clears the same 215, but clears 237 under renaming. Both approaches depend on synchronous writes. A timed-out write that commits after a later read can escape even a complete journal snapshot.
+
+\newpage
+\section{When should the agent spend its journal read?}\label{app:timing}
+
+Moving the same check earlier can prevent an extra shipment. Take the controller that refreshes orders and retries ambiguous writes. Give it one journal read on each shift with a timeout. In one condition it checks just before finishing. In the other it checks immediately after the first timeout, then returns control to the same policy. The inputs and outputs through the first timeout match exactly, including the timeout response. Twenty shifts have no timeout. Their entire traces match under all four policies.
+
+\fig{fig:timing}{timing}{\textbf{The same 22 tasks in two layouts.} Each column represents a template run twice. Both runs agree in every cell. Group labels compare the middle two rows on verified completion ($W$). A dash marks a verified shift that the reviewer holds because an unresolved write remains possible. Totals count shifts.}
+
+\tab{tab:timing}{\textbf{Equal reads and different consequences.} Commands include journal reads and termination. Releases and scans count excess transactions relative to current orders. Each policy has $P=W$ on these shifts. Ready uses the conservative rule of Appendix~\ref{app:review}.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Check time & Reads & Commands & Releases & Scans & $W$ & Ready\\
+\midrule
+None &0&752&16&2&28&20\\
+Before finish &24&776&16&2&28&28\\
+First timeout &24&772&2&0&42&40\\
+Every timeout &28&778&0&0&44&44\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Which decisions change?}
+The early read shows 16 committed writes. The next action is an inspection in 14 and a signature for a scan in two. In the other eight shifts the write never committed and the controller retries. Moving the read earlier gains seven templates in both layouts and loses none. Downstream work changes too. Inspections rise from 66 to 72 and recovery commands from two to eight. Ten shifts take one fewer command, six take one more and 28 have the same length.
+
+\head{Why four more reads matter.}
+Two templates time out twice. On \texttt{two-stops}, the second write commits before its reply is lost. Retrying creates a duplicate in each layout. On \texttt{mixed}, the second request never commits. Retrying completes the job but leaves the reviewer unable to rule out duplication. Only the first pair benefits in $W$ from the four extra queries.
+
+\head{Reconstruction.}
+The late condition reuses the matched interventions in Appendix~\ref{app:review}. We checked the first-timeout controller on each recorded observation. Forty runs match the every-timeout traces step for step. Four require fresh simulation. The 176 rows use 96 distinct record digests. Layouts remap colors and sites. This exploratory comparison holds for these templates, failure schedules and controller. Use \texttt{python -m experiments.field.timing} to rebuild the table. The \href{https://cyanseek.github.io/RoboShift/field/}{paired replay} shows why waiting costs a parcel.
+
+\newpage
+\section{What do scores from physical trials establish?}\label{app:field}
+
+Two public releases let us compare different signals observed in real robot trials. We use the reported labels and retain their original units. Neither release tests our simulator or reviewer.
+
+\head{Which robot did better, and did either finish?}
+We recompute open-track counts for the public snapshot of RoboColosseum-25K~\cite{nguyen2026colosseum,colosseum25k}. The snapshot covers a different set of trials from the paper. Require reciprocal opponent IDs within a platform, opposite sides, different policies, and agreement on instruction, scene, site, evaluator and preference. These checks cannot establish identical physical resets. Of 23,996 records, 22,756 form pairs. Of 11,378 pairs, 2,300 tie.
+
+\tab{tab:winner}{\textbf{Who received full progress in a decided pair?} Each entry counts pairs. The last two columns share the same numerator, the number of full-score winners. The first rate conditions on at least one full score. The second includes every decided pair.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Platform & Winner only & Loser only & Both & Neither & Any full & All decided\\
+\midrule
+Franka &708&1&6&3,394&714/715&714/4,109\\
+Bimanual YAM &665&0&16&3,512&681/681&681/4,193\\
+SO-101 &96&0&6&674&102/102&102/776\\
+\midrule
+All &1,469&1&28&7,580&1,497/1,498&1,497/9,078\\
+\bottomrule
+\end{tabular*}\par}
+
+Where exactly one policy finishes, it wins 1,469 of 1,470 comparisons. Yet only 16.49\% of all decided pairs have a full-score winner. Conditioning on any full score removes 7,580 pairs, raising that fraction to 99.93\%. Preference and progress come from the same evaluation. The published success flag coincides exactly with progress 100, so conditioning on progress cannot independently validate a completion detector.
+
+Among tied pairs, zero, one and two policies finish in 2,232, five and 63 pairs respectively. Another 1,240 records lack a counterpart. If each unmatched non-tie represents a separate contest, 475 observed winners include 113 full scores and 481 winners have unknown scores. This bounds the count of full-score winners between 1,610 and 2,091 out of 10,034.
+
+\head{What does a stop label mean?}
+StationeryBench reports 200 bimanual trials over five tasks~\cite{zhang2026stationery}. Of 100 GPT-6 Astra trials with Inspect Robots, 15 carry \texttt{done}. Six earn 100 points. Four marker trials earn 50 and five pouring trials earn 75. A seventh full score, marker trial eight, carries \texttt{give\_up}. A label alone cannot tell us why execution stopped. MolmoAct2 has 99 \texttt{max\_steps} and one \texttt{operator\_end}. Interfaces, budgets and some equipment differ. Graders knew which system ran, and instructions omitted some scoring conditions.
+
+\head{Reading the evidence.}
+Suppose a coordinator advances a work queue whenever a signal fires. Relative preference always picks one side of a decided match, even when neither side finished. A stop code can omit a successful run or include a partial one. The \href{https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_be6867a0.html}{50-point} and \href{https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_ee404b15.html}{100-point} marker trials both carry \texttt{done}. A queue that requires full progress needs a separate check. Neither set of published records identifies the effect of changing when a robot requests that check.
+
+\head{Reproduction and future work.}
+The \texttt{experiments.field.recount} module checks the released histograms offline, or rebuilds them from four source files with pinned digests. For a prospective test we provide 20 bilingual task cards, ten staged handovers, a separate 12-slot motion plan and blind review forms. We have collected no hardware results with this kit.

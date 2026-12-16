@@ -19,6 +19,10 @@ For a demonstration, open the [replay](https://cyanseek.github.io/RoboShift/) or
 
 Call `shift_observe` for the task rules. Send `shift_act` one `command` and its observed integer `revision`. A stale action spends a step. `shift_camera` shows the arm or courier. The receiver requires an on-site inspection. Read the latest order after an edit. A release receipt verifies that a parcel left the station. Check the receiver before signing. If asked to measure an unaided policy, provide only the specified public interface and brief. Keep the evaluator, case IDs, reference actions and scores out of its context.
 
+## Reviewing a timeout
+
+After a timeout, read the journal before retrying. To test the reviewer, use `python -m examples.closeout` or start MCP with `--review` and call `shift_review` before retrying and before finishing. Report this assistance. In raw mode the reviewer sees no inspection labels. Compare [early and late reads](https://cyanseek.github.io/RoboShift/field/#timing) separately from the 528 pre-finish reviews. A ready signal describes the public record. Only the terminal audit can grade a completed job.
+
 ## Delayed pointing
 
 For the separate [pointing and pushing task](https://cyanseek.github.io/RoboShift/pointing/), name the clock, delay, controller and counting unit. Use `python -B -S -m experiments.pointing.verify_motion` to check the simulator records and `python -B -S -m experiments.pointing.check_tables` to audit video aggregates. The data include scripted points, synthetic speech timing and simulation. Report target selection separately from physical execution.

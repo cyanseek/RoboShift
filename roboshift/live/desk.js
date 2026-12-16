@@ -329,6 +329,36 @@
     html('receiver',hint+content);
   }
 
+  function closeoutReason(r) {
+    const reasons = {
+      no_actions:t('本班尚未开始。','No actions yet.'),
+      signatures:t('还有工单缺签，或签单与当前版本不符。','Check for missing, repeated or outdated signatures.'),
+      receipt_link:t('签单与当时可见的回执不符。','A signature lacks a matching receipt at signing.'),
+      arrival_evidence:t('签单时缺少收货或补推依据。','Missing arrival or recovery evidence at signing.'),
+      unused_receipt:t('有未关联的回执，请核对是否多发。','An unused receipt may mean a duplicate release.'),
+      inventory:t('套件还没有全部放对。','Check the final kit locations.'),
+      parking:t('请让空车停回车库。','Park the empty cart at dock.'),
+      collision:t('本班有碰撞记录。','A collision was recorded.'),
+      journal:r.remaining < 2
+        ?t('超时未核对，步数不足以查账后结束。','An unresolved timeout remains. No time to read and finish.')
+        :t('曾经超时，查一次回执，确认有没有多发。','A request timed out. Read the log to check for duplicates.')
+    };
+    const refs=[...new Set([...r.unused,...r.unconfirmed])];
+    return r.decision==='ready'
+      ?t('当前记录齐全，结束后核验实际结果。','The record is complete. Finish to check the physical outcome.')
+      :r.blockers.map(k=>reasons[k]).join(' ')+(refs.length?' · '+refs.join(', '):'');
+  }
+
+  function renderReview() {
+    const r=packet.review;
+    const el=$('review');
+    el.hidden=!r || r.revision!==state().revision || !r.rules.desk || state().ended;
+    if (el.hidden) return;
+    el.dataset.verdict=r.decision;
+    html('review','<b>'+t('交班前核对','Before finishing')+'</b><span>'+e(closeoutReason(r))+'</span>'+
+      (r.decision==='read_receipts'?action('receipts',t('查回执 · 1 步','Read log · 1 step'),'primary'):''));
+  }
+
   function renderHistory() {
     const rows = history().slice().reverse();
     html('eventsHeading',t('操作记录','Activity')+' · '+rows.length+
@@ -350,7 +380,7 @@
     renderTop();
     document.querySelector('.workspace').dataset.panel=panel;
     if (!state()) return;
-    renderOrders(); renderRack(); renderCart(); renderHistory();
+    renderOrders(); renderRack(); renderCart(); renderReview(); renderHistory();
   }
 
 
@@ -570,9 +600,11 @@
     if (op==='finish') {
       const open=s.orders.filter(o=>!o.cancelled&&!signed(o.code)).length;
       return dialog(t('结束当前班次？','Finish this shift?'),
+        (packet.review?'<p><b>'+e(closeoutReason(packet.review))+'</b></p>':'')+
         '<p>'+t('未签工单 ','Open orders ')+open+' · '+t('剩余步数 ','Remaining actions ')+s.remaining+'</p><p>'+
         t('结束后将核验本班结果，本轮无法继续操作。','The shift will be graded and no further actions will be possible.')+'</p>'+
-        buttons(t('结束并核验','Finish & grade'),open?'warning':'primary'),send);
+        buttons(t('结束并核验','Finish & grade'),open || packet.review?.decision==='hold' ||
+          packet.review?.decision==='read_receipts'?'warning':'primary'),send);
     }
     if (op==='move' && (!colors.includes(s.slots[a]) || s.slots[b]!==null || lockedSlot(a) || lockedSlot(b)))
       return bad('请选择有套件的格位和未预留的空位。','Choose an occupied source and a free destination.');

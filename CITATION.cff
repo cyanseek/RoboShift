@@ -3,8 +3,8 @@ message: "Please cite the software version and task family used."
 title: "RoboShift"
 authors:
   - name: "RoboShift contributors"
-version: 0.3.0
-date-released: 2026-12-16
+version: 0.4.0
+date-released: 2026-12-17
 repository-code: "https://github.com/cyanseek/RoboShift"
 url: "https://cyanseek.github.io/RoboShift/"
 license: MIT

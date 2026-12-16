@@ -1,4 +1,7 @@
 *{box-sizing:border-box}
+#review:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:var(--pale);color:var(--amber);padding:10px 16px;border-radius:11px;margin-bottom:12px}
+#review[data-verdict=ready]{background:var(--tint);color:var(--primary)}
+#review span{flex:1 1 17rem;overflow-wrap:anywhere}
 :root{--ink:#182c35;--muted:#62727d;--line:#dbe2e3;--canvas:#f1f4f4;--primary:#076c5d;--dark:#123b36;--tint:#e4f3ee;--amber:#9a4d07;--pale:#fff3dd;--bad:#a13835;--shadow:0 1px 2px #173a380a}
 body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 "Inter","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ol,dl{margin:0}button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer;touch-action:manipulation}

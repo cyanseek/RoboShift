@@ -24,6 +24,12 @@ The launcher opens the desk in the default browser and chooses Chinese for a Chi
 
 默认打开本机工作台，中文系统使用中文，其他语言使用英文。`--no-open` 仅打印本机地址，`--mode logic` 跳过物理依赖，`--check` 只检查环境，`--yes` 允许无人值守安装。其他参数原样转交 `python -m roboshift desk`。默认不启用语音。
 
+## Two orders, three parcels · 签两单，发三件
+
+Run `python -m examples.closeout` from the extracted folder. It uses two local MCP sessions and standard Python. Use `python -m roboshift mcp --review --mode logic` to offer a read-only `shift_review` tool to an assistant. Check for a prior release before retrying.
+
+在解压目录运行 `python -m examples.closeout`，只需标准 Python。可用 `python -m roboshift mcp --review --mode logic` 为助手提供只读的 `shift_review` 工具。超时后先查账，再决定是否重发。
+
 ## Verify a shift · 验收一个班次
 
 From the project root, use the interpreter that passed `--check`. For a local `.venv` its path is `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on Linux and macOS. Run and replay on the same system. Floating-point results may differ across platforms.

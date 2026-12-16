@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import webbrowser
 
 from .env import BRIEF, Shift, canonical
+from .closeout import advise
 from .operators import Operator
 from .mcp import camera
 from .scenarios import suite
@@ -70,6 +71,8 @@ class Workbench:
             p["motion"] = self.preview.view
         if s.ended:
             p["score"] = s.evidence()["score"]
+        else:
+            p["review"] = advise(s.history, p["state"])
         return p
 
     def image(self, view):

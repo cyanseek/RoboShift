@@ -339,6 +339,58 @@ def clock_comparison():
     c.save()
 
 
+def timing():
+    """Keep both members of a layout pair in the same cell."""
+    with (DATA/"field"/"timing.csv").open(encoding="utf8", newline="") as fp:
+        rows=list(csv.DictReader(fp))
+    orders=("retry", "late", "early", "every")
+    cases={}
+    for r in rows:
+        key=(r["case"].rsplit("-",1)[0],r["method"])
+        obs=(int(r["first_timeout"])>0, int(r["verified"]), int(r["ready"]))
+        assert obs[1] >= obs[2] and r["verified"] == r["passed"]
+        assert cases.setdefault(key,obs)==obs
+    def group(case):
+        if not cases[case,"early"][0]:
+            return 0
+        if cases[case,"late"][1]:
+            return 1
+        return 2 if cases[case,"early"][1] else 3
+    names=sorted({name for name,_ in cases}, key=lambda n:(group(n),-cases[n,"early"][2],n))
+    assert len(rows)==176 and [sum(group(n)==i for n in names) for i in range(4)]==[10,4,7,1]
+    begin("timing",113)
+    def cell(x,y,passed,ready):
+        if not passed:
+            box(x,y,10,10,"#fce5db",1)
+            line(x+2.5,y+2.5,x+7.5,y+7.5,RED,1.1)
+            line(x+7.5,y+2.5,x+2.5,y+7.5,RED,1.1)
+        elif not ready:
+            box(x,y,10,10,"#ddeafb",1)
+            line(x+2,y+5,x+8,y+5,BLUE,1.6)
+        else:
+            box(x,y,10,10,TEAL,1)
+    xs=[72+11.4*i+3.3*group(n) for i,n in enumerate(names)]
+    for i,label in enumerate(("No timeout","Both pass","Early only","Neither")):
+        pos=[x for x,n in zip(xs,names) if group(n)==i]
+        line(pos[0],16,pos[-1]+10,16,TEAL if i==2 else SUB,1.2)
+        text((pos[0]+pos[-1]+10)/2,10.5,label,7.7,TEAL if i==2 else INK,True,1)
+    text(0,10.5,"Journal check",8,INK,True)
+    text(374,10.5,"W / Ready",8,INK,True,1)
+    for j,(method,label) in enumerate(zip(orders,("None","Before finish","First timeout","Every timeout"))):
+        y=22+17*j
+        text(0,y+8,label,8,TEAL if j==2 else INK,True)
+        for x,name in zip(xs,names):
+            cell(x,y,*cases[name,method][1:])
+        a,b=(sum(int(r[z]) for r in rows if r["method"]==method) for z in ("verified","ready"))
+        text(374,y+8,f"{a} / {b}",8.2,TEAL if j==2 else INK,True,1)
+    line(0,90,396,90)
+    for x,a,b,t in ((0,1,1,"Verified and ready"),(114,1,0,"Verified but held"),(218,0,0,"Failed audit")):
+        cell(x,98,a,b)
+        text(x+14,106,t,7.8,INK,True)
+    text(396,106,"1 cell = 2 shifts",7.8,SUB,True,2)
+    c.save()
+
+
 if __name__=="__main__":
     shift()
     budget()
@@ -347,3 +399,4 @@ if __name__=="__main__":
     paired_decisions()
     boundary()
     clock_comparison()
+    timing()

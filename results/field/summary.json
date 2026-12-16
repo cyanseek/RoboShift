@@ -1,0 +1,493 @@
+{
+  "revision": "92ce78c1e34068547a8a7759736671081373316b",
+  "source_sha256": {
+    "franka": "f8a6ebb0798a4137eabb730997a3ec04d6ca502f6f186c8f09efccca326e3b81",
+    "bimanual-yam": "1ae484f39f13813c103cf6ccf56d7bba1536f27695832a5be69b00ac61eedc57",
+    "so101": "24bccfa5fb45f449111bdd7f423f04e063d4c99666613560234f9229dd26d307",
+    "stationery.html": "3706482671ef0abc2e77de89c536038e12a626490aa7b47e52bb01244a02496d"
+  },
+  "open_track": [
+    {
+      "robot": "all",
+      "rows": 23996,
+      "pairs": 11378,
+      "decided": 9078,
+      "any_full": 1498,
+      "winner_full": 1497,
+      "cells": {
+        "both": 28,
+        "winner_only": 1469,
+        "loser_only": 1,
+        "neither": 7580
+      },
+      "ties": [
+        2232,
+        5,
+        63
+      ],
+      "unpaired": 1240,
+      "single_by_verdict": {
+        "win": [
+          362,
+          113
+        ],
+        "loss": [
+          477,
+          4
+        ],
+        "tie": [
+          278,
+          6
+        ]
+      },
+      "with_missing": {
+        "min_full": 1610,
+        "max_full": 2091,
+        "decided": 10034
+      },
+      "lower_progress": 31,
+      "equal_progress": 138,
+      "gaps": [
+        {
+          "min_gap": 0,
+          "decided": 9047,
+          "winner_full": 1497
+        },
+        {
+          "min_gap": 25,
+          "decided": 4595,
+          "winner_full": 1425
+        },
+        {
+          "min_gap": 50,
+          "decided": 2525,
+          "winner_full": 1339
+        },
+        {
+          "min_gap": 75,
+          "decided": 1284,
+          "winner_full": 1062
+        },
+        {
+          "min_gap": 90,
+          "decided": 699,
+          "winner_full": 671
+        },
+        {
+          "min_gap": 100,
+          "decided": 315,
+          "winner_full": 315
+        }
+      ]
+    },
+    {
+      "robot": "franka",
+      "rows": 10907,
+      "pairs": 4991,
+      "decided": 4109,
+      "any_full": 715,
+      "winner_full": 714,
+      "cells": {
+        "both": 6,
+        "winner_only": 708,
+        "loser_only": 1,
+        "neither": 3394
+      },
+      "ties": [
+        870,
+        1,
+        11
+      ],
+      "unpaired": 925,
+      "single_by_verdict": {
+        "win": [
+          301,
+          107
+        ],
+        "loss": [
+          318,
+          3
+        ],
+        "tie": [
+          190,
+          6
+        ]
+      },
+      "with_missing": {
+        "min_full": 821,
+        "max_full": 1142,
+        "decided": 4838
+      },
+      "lower_progress": 15,
+      "equal_progress": 45,
+      "gaps": [
+        {
+          "min_gap": 0,
+          "decided": 4094,
+          "winner_full": 714
+        },
+        {
+          "min_gap": 25,
+          "decided": 1977,
+          "winner_full": 682
+        },
+        {
+          "min_gap": 50,
+          "decided": 1124,
+          "winner_full": 652
+        },
+        {
+          "min_gap": 75,
+          "decided": 553,
+          "winner_full": 491
+        },
+        {
+          "min_gap": 90,
+          "decided": 251,
+          "winner_full": 249
+        },
+        {
+          "min_gap": 100,
+          "decided": 83,
+          "winner_full": 83
+        }
+      ]
+    },
+    {
+      "robot": "bimanual-yam",
+      "rows": 10535,
+      "pairs": 5163,
+      "decided": 4193,
+      "any_full": 681,
+      "winner_full": 681,
+      "cells": {
+        "both": 16,
+        "winner_only": 665,
+        "loser_only": 0,
+        "neither": 3512
+      },
+      "ties": [
+        932,
+        2,
+        36
+      ],
+      "unpaired": 209,
+      "single_by_verdict": {
+        "win": [
+          51,
+          5
+        ],
+        "loss": [
+          96,
+          0
+        ],
+        "tie": [
+          57,
+          0
+        ]
+      },
+      "with_missing": {
+        "min_full": 686,
+        "max_full": 782,
+        "decided": 4345
+      },
+      "lower_progress": 15,
+      "equal_progress": 72,
+      "gaps": [
+        {
+          "min_gap": 0,
+          "decided": 4178,
+          "winner_full": 681
+        },
+        {
+          "min_gap": 25,
+          "decided": 2223,
+          "winner_full": 648
+        },
+        {
+          "min_gap": 50,
+          "decided": 1174,
+          "winner_full": 597
+        },
+        {
+          "min_gap": 75,
+          "decided": 612,
+          "winner_full": 489
+        },
+        {
+          "min_gap": 90,
+          "decided": 377,
+          "winner_full": 359
+        },
+        {
+          "min_gap": 100,
+          "decided": 193,
+          "winner_full": 193
+        }
+      ]
+    },
+    {
+      "robot": "so101",
+      "rows": 2554,
+      "pairs": 1224,
+      "decided": 776,
+      "any_full": 102,
+      "winner_full": 102,
+      "cells": {
+        "both": 6,
+        "winner_only": 96,
+        "loser_only": 0,
+        "neither": 674
+      },
+      "ties": [
+        430,
+        2,
+        16
+      ],
+      "unpaired": 106,
+      "single_by_verdict": {
+        "win": [
+          10,
+          1
+        ],
+        "loss": [
+          63,
+          1
+        ],
+        "tie": [
+          31,
+          0
+        ]
+      },
+      "with_missing": {
+        "min_full": 103,
+        "max_full": 167,
+        "decided": 851
+      },
+      "lower_progress": 1,
+      "equal_progress": 21,
+      "gaps": [
+        {
+          "min_gap": 0,
+          "decided": 775,
+          "winner_full": 102
+        },
+        {
+          "min_gap": 25,
+          "decided": 395,
+          "winner_full": 95
+        },
+        {
+          "min_gap": 50,
+          "decided": 227,
+          "winner_full": 90
+        },
+        {
+          "min_gap": 75,
+          "decided": 119,
+          "winner_full": 82
+        },
+        {
+          "min_gap": 90,
+          "decided": 71,
+          "winner_full": 63
+        },
+        {
+          "min_gap": 100,
+          "decided": 39,
+          "winner_full": 39
+        }
+      ]
+    }
+  ],
+  "stationery": [
+    {
+      "model": "GPT-6 Astra",
+      "task": "all",
+      "n": 100,
+      "full": 7,
+      "done": 15,
+      "done_full": 6,
+      "other_full": 1,
+      "terminations": {
+        "done": 15,
+        "give_up": 83,
+        "overheat": 2
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "task": "T1",
+      "n": 20,
+      "full": 5,
+      "done": 8,
+      "done_full": 4,
+      "other_full": 1,
+      "terminations": {
+        "done": 8,
+        "give_up": 12
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "task": "T2",
+      "n": 20,
+      "full": 0,
+      "done": 5,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "done": 5,
+        "give_up": 14,
+        "overheat": 1
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "task": "T3",
+      "n": 20,
+      "full": 1,
+      "done": 1,
+      "done_full": 1,
+      "other_full": 0,
+      "terminations": {
+        "done": 1,
+        "give_up": 18,
+        "overheat": 1
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "task": "T4",
+      "n": 20,
+      "full": 1,
+      "done": 1,
+      "done_full": 1,
+      "other_full": 0,
+      "terminations": {
+        "done": 1,
+        "give_up": 19
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "task": "T5",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "give_up": 20
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "all",
+      "n": 100,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 99,
+        "operator_end": 1
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "T1",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 19,
+        "operator_end": 1
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "T2",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 20
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "T3",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 20
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "T4",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 20
+      }
+    },
+    {
+      "model": "MolmoAct2",
+      "task": "T5",
+      "n": 20,
+      "full": 0,
+      "done": 0,
+      "done_full": 0,
+      "other_full": 0,
+      "terminations": {
+        "max_steps": 20
+      }
+    }
+  ],
+  "examples": [
+    {
+      "task": "T1",
+      "trial": 6,
+      "points": 50,
+      "termination": "done",
+      "run": "rig-4_be6867a0"
+    },
+    {
+      "task": "T1",
+      "trial": 8,
+      "points": 100,
+      "termination": "give_up",
+      "run": "rig-4_51f90935"
+    },
+    {
+      "task": "T1",
+      "trial": 10,
+      "points": 100,
+      "termination": "done",
+      "run": "rig-4_ee404b15"
+    },
+    {
+      "task": "T2",
+      "trial": 1,
+      "points": 75,
+      "termination": "done",
+      "run": "rig-6_61649666"
+    }
+  ],
+  "histogram_sha256": {
+    "pairs.csv": "fed9eee6dbd4d32d5834fb1e69cea883f54250a64995c0bd427b8538eec85980",
+    "stops.csv": "6defa1fe8992be59399d92630e97898af5c5b13b415f62459fa8f89fff1cc20d"
+  }
+}

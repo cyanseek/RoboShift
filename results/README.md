@@ -4,6 +4,7 @@ Start with the [interactive record](https://cyanseek.github.io/RoboShift/#operat
 
 | Question | File | What the rows count |
 | --- | --- | --- |
+| When should the agent read the log? | [Closeout counts](field/) · [interactive cases](https://cyanseek.github.io/RoboShift/field/) | 528 archived decisions, a 44-shift timing comparison and two external reports kept separate |
 | When does a push count? | [Timing and motion](pointing/) · [interactive comparison](https://cyanseek.github.io/RoboShift/pointing/) | Five target selectors on 30 video clips and seven simulated motions on 3,024 weighted assignments |
 | Did the signatures match the deliveries? | [Work](work/runs.csv) · [second layout](transfer/runs.csv) | Eight policies on 22 shifts per layout |
 | Can the controller tell which parcels stalled? | [Independent](independent/runs.csv) · [by station](station/runs.csv) · [shared](common/runs.csv) | Controlled changes to the receiver, with the public orders held fixed |

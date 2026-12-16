@@ -34,6 +34,10 @@ python -m experiments.border --check
 | [Decision controls](last_move.py) | Check 3,072 rows. The first-choice diagnostic and the third-movement restriction have different endpoints. |
 | [Observation trees](INSPECTION.md) | The cheapest complete policy on the first contract spends 516 commands. Requiring every witness costs 588. |
 
+## Before you retry
+
+[Two signed orders, three parcels](field/) covers pre-finish reviews, first versus last log reads and two separate reanalyses of public real-robot records. Run `python -m examples.closeout` for an offline demo. The [hardware protocol](field/KIT.md) includes task cards and a dual-review worksheet. No hardware results are claimed for this protocol.
+
 ## Additional controls
 
 - [All minimum-cost trees](TIES.md) includes the original-only search and transfer to a second approval change.

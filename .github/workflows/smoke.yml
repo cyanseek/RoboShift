@@ -37,6 +37,15 @@ jobs:
         run: python -B tests/test_bootstrap.py
       - name: Verify the archives using only standard Python
         run: python -S -B -m experiments.check
+      - name: Review receipts, query timing and the hardware reports
+        run: |
+          python -B -S -m examples.closeout
+          python -B -S -m experiments.field.monitor
+          python -B -S -m experiments.field.timing
+          python -B -S -m experiments.field.recount
+          python -B -S -m experiments.field.kit preflight
+          python -B -S -m unittest discover -s tests -p "test_field*.py"
+          python -B -S -m tools.field_page --check
       - name: Recount pointing and robot action tests offline
         run: |
           python -B -S -m unittest experiments.pointing.test_video experiments.pointing.test_verify_motion

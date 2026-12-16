@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Two signed orders, three parcels · RoboShift</title>
+<meta name="description" content="Replay two timeouts and review 528 simulated shifts. Compare StationeryBench videos with human scores and inspect completion rates in RoboColosseum."><link rel="canonical" href="https://cyanseek.github.io/RoboShift/field/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/field/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/field/">
+<meta property="og:title" content="Two signed orders, three parcels · RoboShift"><meta property="og:description" content="Replay two timeouts and review 528 simulated shifts. Compare StationeryBench videos with human scores and inspect completion rates in RoboColosseum.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/field/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/closeout-en.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","url":"https://cyanseek.github.io/RoboShift/field/","name":"Two signed orders, three parcels · RoboShift","description":"Replay two timeouts and review 528 simulated shifts. Compare StationeryBench videos with human scores and inspect completion rates in RoboColosseum.","thumbnailUrl":"https://cyanseek.github.io/RoboShift/media/closeout-en.jpg","contentUrl":"https://cyanseek.github.io/RoboShift/media/closeout-en.mp4","duration":"PT12S","inLanguage":"en","uploadDate":"2026-12-17"}</script>
+<script defer src="../data/field.js"></script><script defer src="../field.js"></script>
+<link rel="stylesheet" href="../field.css"></head><body data-kind="field" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">Camera log</a><a href="../pairs/index.html">Matched pairs</a><a href="../RoboShift.pdf">Paper</a></div>
+<a class="language" href="../zh/field/index.html" lang="zh-CN">中文</a>
+<button class="small-button" id="share">Copy link ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> Proof of delivery · MuJoCo simulation</div>
+<div class="opening">
+<div class="captionblock">
+<h1>Two orders.<br><em>Three parcels.</em></h1>
+<p>Both shifts timed out. In A, the request never made it. In B, the parcel left but the reply was lost. Both retried. Only B sent a duplicate.</p>
+<p class="result">Checking each order would clear <b>22</b> failed shifts in 528 simulations. One log read in each of 34 shifts identified all 22 and cleared the other 12.</p>
+<div class="jumplinks"><a href="#timing">When to check ↓</a><a href="#review">See all 528 shifts ↓</a><a href="#clips">Real robot videos ↓</a></div>
+</div>
+<figure class="movie">
+<video id="demo" width="1280" height="880" controls playsinline muted preload="metadata" aria-label="Two signed orders, three parcels · RoboShift" poster="../media/closeout-en.jpg" src="../media/closeout-en.mp4">
+<track kind="captions" srclang="en" label="English" src="../media/closeout-en.vtt"></video>
+<div id="jumps" hidden><button data-time="0">Pick</button><button data-time="3">Timeout</button><button data-time="6.5">Read log</button><a href="../media/closeout-en.mp4">Download 12 s film ↗</a></div>
+<figcaption>Condensed replay from recorded commands and camera frames. Both time out at step 4 and retry at 5. The extra receipt R1 surfaces in B at step 20.</figcaption>
+</figure></div>
+<section class="evidence" id="timing">
+<div class="eyebrow">01 · Same number of log reads</div>
+<h2>When should the agent spend a read?</h2>
+<p>We tried 22 tasks in two layouts. Twenty shifts ran without a timeout. In the other 24, each policy read once. The commands and observations matched through the first timeout in each pair.</p>
+<div class="compare when"><article><h3>Read at closeout</h3><strong>28 / 44</strong><span>Verified · 24 reads</span><div><i style="width:63.6364%"></i></div></article><article><h3>Read at first timeout</h3><strong>42 / 44</strong><span>Verified · 24 reads</span><div><i style="width:95.4545%"></i></div></article></div>
+<p>The same seven tasks improved in both layouts. Extra releases fell from 16 to two and extra scans from two to zero. The earlier check led to 72 inspections instead of 66, and eight recovery moves instead of two.</p>
+<p class="muted">A one-read allowance leaves the second timeout unresolved. Both remaining duplicate releases followed that second timeout. Reading after every timeout took 28 queries and all 44 shifts passed. These are scripted controllers in designed scenarios.</p>
+<div class="jumplinks"><a href="../data/field-timing.csv">Every pair</a><a href="../data/field-timing_totals.csv">Actions and reads</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/timing.py">Reproduction code ↗</a></div>
+</section>
+<section class="evidence" id="review">
+<div class="eyebrow">02 · Before finishing</div>
+<h2>What can the agent tell before it finishes?</h2>
+<p>The review sees only public action responses before the final finish command. Change the criterion to see what each check accepts or holds. Reading the log can expose an extra release. It cannot undo it.</p>
+<div class="filters" id="controls" hidden>
+<label>Criterion<select id="target"><option value="verified">Completed with evidence</option><option value="passed">Outcome alone</option></select></label>
+<label>Runs<select id="part"><option value="all">All shifts</option><option value="unique">Distinct records</option><option value="work">First layout</option><option value="transfer">Changed layout</option><option value="independent">Independent</option><option value="station">By station</option><option value="common">Common</option></select></label></div>
+<p id="population" class="focusline" aria-live="polite">215 of 528 shifts finished with evidence at signing.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Rules">
+<table><thead><tr><th>Rule</th><th>Accepted</th><th>False accepts</th><th>Eligible held</th><th>Extra reads</th></tr></thead>
+<tbody><tr data-rule="desk"><th scope="row">All orders signed</th><td>464</td><td>249</td><td>0</td><td>0</td></tr>
+<tr data-rule="linked"><th scope="row">Matching receipts</th><td>464</td><td>249</td><td>0</td><td>0</td></tr>
+<tr data-rule="witness"><th scope="row">Check each delivery</th><td>237</td><td>22</td><td>0</td><td>0</td></tr>
+<tr data-rule="ledger"><th scope="row">Hold on unresolved timeout</th><td>203</td><td>0</td><td>12</td><td>0</td></tr>
+<tr data-rule="readback"><th scope="row">Read once if needed</th><td>215</td><td>0</td><td>0</td><td>34</td></tr>
+<tr data-rule="serial"><th scope="row">Trust consecutive IDs</th><td>215</td><td>0</td><td>0</td><td>0</td></tr>
+<tr data-rule="renumbered"><th scope="row">Trust IDs after renaming</th><td>237</td><td>22</td><td>0</td><td>0</td></tr>
+<tr data-rule="masked"><th scope="row">Hold rule without camera labels</th><td>40</td><td>0</td><td>175</td><td>0</td></tr>
+</tbody></table></div>
+<p class="muted">The first two rules tie on this archive. The ID rule requires the original sequence from R1 in each shift. Renaming visible receipts conceals gaps. The final row masks camera labels and makes no call to a vision model.</p>
+<div class="twonotes"><div><h3>Identical histories, different outcomes</h3>
+<p>Grouping full commands and public observations gives 270 histories. In 27 groups, outcomes disagree. Any deterministic yes or no outcome rule on these histories must miss at least 45 of the 528 rows.</p></div>
+<div><h3>How did we verify the extra read?</h3>
+<p>In 34 fresh simulations we added one read before finishing. All earlier steps, physical outcomes and grades matched. After deduplicating complete records, 402 remain with 24 reads.</p></div></div>
+<div class="runbox"><code>python -m examples.closeout</code><a href="https://github.com/cyanseek/RoboShift/tree/main/examples/closeout.py">Run both cases ↗</a></div>
+<div class="jumplinks"><a href="../data/field-decisions.csv">Per-shift CSV</a><a href="../data/field-rules.csv">Rule counts</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/field/">34 replays</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/README.md">Methods</a></div>
+</section>
+<section id="clips" class="evidence">
+<div class="eyebrow">03 · Public robot trials · StationeryBench</div>
+<h2>Does “done” earn full credit?</h2>
+<p>Across 100 GPT-6 Astra trials on a two-arm robot, 15 ended with done. Six earned full credit and nine earned partial credit. Marker trial 8 carries a give_up tag and earned 100. Compare the source videos and logs below.</p>
+<div class="sourcecards"><article><h3>Uncap marker · #6</h3><code>done</code><strong>50<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_be6867a0.mp4" aria-label="Uncap marker · #6 · Video">▶ Video</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_be6867a0.html" aria-label="Uncap marker · #6 · Log">Log ↗</a></article>
+<article><h3>Uncap marker · #8</h3><code>give_up</code><strong>100<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_51f90935.mp4" aria-label="Uncap marker · #8 · Video">▶ Video</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_51f90935.html" aria-label="Uncap marker · #8 · Log">Log ↗</a></article>
+<article><h3>Uncap marker · #10</h3><code>done</code><strong>100<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-4_ee404b15.mp4" aria-label="Uncap marker · #10 · Video">▶ Video</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-4_ee404b15.html" aria-label="Uncap marker · #10 · Log">Log ↗</a></article>
+<article><h3>Pour paper clips · #1</h3><code>done</code><strong>75<small> / 100</small></strong><a href="https://openai.robocurve.org/stationerybench/runs/videos/rig-6_61649666.mp4" aria-label="Pour paper clips · #1 · Video">▶ Video</a><a href="https://openai.robocurve.org/stationerybench/runs/transcripts/rig-6_61649666.html" aria-label="Pour paper clips · #1 · Log">Log ↗</a></article>
+</div>
+<p class="muted">Robocurve reports the stop code and human score. The task prompts omit details of the full rubric, and graders knew the model identity. The two fields answer different questions. The publisher hosts the recordings.</p>
+<div class="jumplinks"><a href="https://openai.robocurve.org/stationerybench/">All 200 source trials ↗</a><a href="../data/field-stops.csv">Stop codes for both models</a></div>
+</section>
+<section id="pairs" class="evidence">
+<div class="eyebrow">04 · Public head-to-head trials · RoboColosseum-25K</div>
+<h2>Did the winner finish the job?</h2>
+<p>One set of judgments and the same number of completed winners. The difference is whether the denominator includes contests where neither robot completed the task.</p>
+<div class="filters" id="robots" hidden><label>Robot<select id="robot"><option value="all">All three robots</option><option value="franka">Franka</option><option value="bimanual-yam">Bimanual YAM</option><option value="so101">SO-101</option></select></label></div>
+<div class="compare" aria-live="polite">
+<article id="decided"><h3>All decisive pairs</h3><strong>16.49%</strong><span>1,497 / 9,078</span><div><i style="width:16.4904%"></i></div></article><article id="any_full"><h3>At least one full score</h3><strong>99.93%</strong><span>1,497 / 1,498</span><div><i style="width:99.9332%"></i></div></article>
+</div>
+<p class="focusline" id="neither">Neither finished in 7,580 pairs. Where only one finished, that robot won 1,469 of 1,470.</p>
+<p class="muted">Only reciprocal pairs with a clear winner enter these rates. Full credit means progress 100. Restricting to pairs with any completion uses the observed outcome. It cannot predict success in advance.</p>
+<div class="jumplinks"><a href="https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K/tree/92ce78c1e34068547a8a7759736671081373316b/open-track">Original data ↗</a><a href="../data/field-pairs.csv">Pair counts</a><a href="https://arxiv.org/abs/2611.02497">Source paper ↗</a></div>
+</section>
+<section class="evidence">
+<h2>Try the handover on your setup</h2>
+<p>The kit includes 20 handover cards, a logging protocol and a checker. We have yet to run this protocol on hardware. The two external datasets above are independent. Neither tested RoboShift’s review.</p>
+<div class="jumplinks"><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/field/KIT.md">Prepare the study ↗</a><a href="../downloads/RoboShift-lab.zip">Download the simulated lab ↘</a></div>
+</section>
+
+<aside class="readnext"><a href="../index.html">← Back to the lab</a><a href="../RoboShift.pdf">Technical report ↗</a>
+<a href="../pointing/index.html">A later camera check →</a></aside>
+</main></body></html>
