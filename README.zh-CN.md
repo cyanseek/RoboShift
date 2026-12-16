@@ -8,9 +8,11 @@
 
 [**直接看回放**](https://cyanseek.github.io/RoboShift/zh/) · [工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 种交接](https://cyanseek.github.io/RoboShift/zh/#operator) · [技术报告](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [English](README.md)
 
-[![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](https://cyanseek.github.io/RoboShift/media/roboshift-zh.mp4)
+[![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](https://cyanseek.github.io/RoboShift/zh/watch/shift/)
 
-[22 秒看完一单](https://cyanseek.github.io/RoboShift/media/roboshift-zh.mp4) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/media/twins-zh.mp4) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/media/voice-zh.mp4)
+[22 秒看完一单](https://cyanseek.github.io/RoboShift/zh/watch/shift/) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/zh/watch/camera/) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/zh/watch/voice/)
+
+[GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
 
 </div>
 
@@ -42,11 +44,19 @@ python -m roboshift desk --open --lang zh
 
 两边各用 43 个动作完成 4 单。只有主动检查收货台时才返回原图，其他传感器提供结构化读数。两次合作式测试供查看过程，无法据此推算模型总体成功率。
 
+**要看多少次，签字才有依据？** 三次新的 GPT‑6.3 Astra 会话各连续操作了 16 班，每班 4 单。限看 4 次的会话送齐了 64 单，只有 1 班证据齐全。上限放宽到 8 次的会话平均每班看 6 次，16 班都有完整证据。每种上限只有一次会话，不能排除会话差异。[查看 48 班原图和动作](https://cyanseek.github.io/RoboShift/zh/camera/) · [实验记录](results/operators/series/)
+
 ## 工单全签了，为什么没送成？
 
 在[一个四单班次](https://cyanseek.github.io/RoboShift/zh/#evidence)中，第一件发货时显示超时。Qwen2.5-VL-7B 又发了一次。第二单也发生了同样的事。它把四张工单都签了，现场有六件货。
 
 在同一套 16 种情形下，每班允许看相机四次。模型通过菜单一步一步选操作，签完 16 班，完整交付 0 班。另一位助手根据公开说明一次写成的程序办完了 16 班，只有 1 班拿到了全部凭证。这是两种使用方式的对照，模型输入为文字和标定读数。[查看每一步](results/crew/runs.csv) · [核对数据](experiments/README.md)
+
+强制超时查账后，重复发件从 32 次降到 0 次，但只完成了 1 班。[整班对照](results/isolated/)
+
+## 只把货换个位置，会怎么选？
+
+在单独的交接实验里，Qwen2.5-VL-7B 看相机原图，128 次初始决策答对了 64 次。它的所有首次选择都能用一条只查审批的规则复现。只改变物品位置时，64 对场景都该换动作，模型一次也没换。去掉重复输入后仍有 16 对。[对比原图和选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [核对 5,880 项选择](experiments/EVIDENCE.md) · [物品压线时怎么办](experiments/BORDER.md)
 
 ## 让自己的助手来接班
 
@@ -55,6 +65,8 @@ python -m roboshift desk --open --lang zh
 | 用途 | 入口 |
 | --- | --- |
 | MCP 控制整班 | 用 `python -m roboshift mcp --raw` 启动 stdio，先调用 `shift_observe`，再带当前版本号调用 `shift_act`。[示例](examples/mcp_operator.py) |
+| 控制 16 班 | [完整班次接入](integrations/shifts/README.zh-CN.md)，程序决定每条指令，可以用逻辑或物理仿真验证 |
+| 让智能体找到接口 | [RoboShift 技能说明](skills/roboshift/SKILL.md)，包括运行、检查和报告要求 |
 | 测自己的策略 | [JSON Lines 接入](integrations/agent/README.md)，可选匿名 PNG 或标定读数，覆盖 128 种借出和退货交接条件 |
 | 核对车队记录 | [Open-RMF 公开样例](integrations/rmf/README.zh-CN.md)，区分已取货与已送达 |
 | 一班操作重放 | `python -m roboshift run --task second-shift --out runs/check.json`，然后 `python -m roboshift replay runs/check.json` |

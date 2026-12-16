@@ -8,9 +8,11 @@ One AI agent runs a work queue, a robot arm and a courier. Check every signature
 
 [**Watch now**](https://cyanseek.github.io/RoboShift/) · [Download the lab](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 takeovers](https://cyanseek.github.io/RoboShift/#operator) · [Paper](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [中文](README.zh-CN.md)
 
-[![An order changes destination, the station times out and a second camera check confirms delivery](docs/media/roboshift-en.gif)](https://cyanseek.github.io/RoboShift/media/roboshift-en.mp4)
+[![An order changes destination, the station times out and a second camera check confirms delivery](docs/media/roboshift-en.gif)](https://cyanseek.github.io/RoboShift/watch/shift/)
 
-[22-second replay](https://cyanseek.github.io/RoboShift/media/roboshift-en.mp4) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/media/twins-en.mp4) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/media/voice-en.mp4)
+[22-second replay](https://cyanseek.github.io/RoboShift/watch/shift/) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/watch/camera/) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/watch/voice/)
+
+[48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Bring your own agent](integrations/shifts/)
 
 </div>
 
@@ -42,11 +44,19 @@ Two independent GPT-6.3 Astra sessions received the same first five observations
 
 Each completed four orders in 43 commands. Only a requested receiver inspection returned a raw image. Other sensors were structured. These two cooperative sessions illustrate a test, with no claim about a model's overall success rate.
 
+**How many views does a signature need?** Three new GPT‑6.3 Astra sessions each handled 16 shifts of four orders. The session with four views per shift delivered all 64 parcels but fully documented one shift. The session with a cap of eight used six views on average and documented all 16 shifts. There was one conversation per cap, so session differences could matter. [See all 48 shifts](https://cyanseek.github.io/RoboShift/camera/) · [Protocol](results/operators/series/)
+
 ## Four orders, six parcels
 
 In [one shift](https://cyanseek.github.io/RoboShift/#evidence), the first visit timed out. Qwen2.5-VL-7B sent another parcel. It did the same on the second order. It finished with four signatures and six parcels.
 
 With four inspections available per shift, the model signed all 16 shifts and completed **0 of 16**. A program written from the public brief completed **16 of 16**, with full documentation in just **1 of 16**. The model chose commands from a menu with calibrated text readings. The program used structured observations. [See the commands](results/crew/runs.csv) or [check the data](experiments/README.md).
+
+Forcing a journal check on timeout cut duplicates from 32 to zero. The model then completed just **one** shift. [Inspect the controls](results/isolated/).
+
+## Move the parcel. Does the decision change?
+
+In a separate takeover test, Qwen2.5-VL-7B got 64 of 128 initial RGB decisions right. A rule that only reads approval reproduced all 128 choices. In 64 pairs where the location changed and a different action was required, the model never switched. There were 16 distinct input pairs. [See the images side by side](https://cyanseek.github.io/RoboShift/pairs/) · [Audit 5,880 decisions](experiments/EVIDENCE.md) · [What happens at the boundary?](experiments/BORDER.md)
 
 ## Connect an agent
 
@@ -55,6 +65,8 @@ RoboShift is a robot use agent (RUA) benchmark for computer use and package deli
 | Task | Entry point |
 | --- | --- |
 | Operate a shift through MCP | `python -m roboshift mcp --raw` over stdio. Use `shift_observe`, then `shift_act` with the current revision. [Python example](examples/mcp_operator.py) |
+| Control 16 full shifts | [Evaluate a JSON Lines agent](integrations/shifts/). Select every command in logic mode or MuJoCo physics. |
+| Guide an agent | [RoboShift skill](skills/roboshift/SKILL.md) for running, checking and reporting a shift. |
 | Run the 128 takeover cases | [Bring a JSON Lines policy](integrations/agent/README.md). It receives a calibrated gauge or anonymous PNGs. |
 | Inspect a fleet record | [Open-RMF example](integrations/rmf/README.md). Distinguish pickup from delivery in a published task snapshot. |
 | Reproduce a shift | `python -m roboshift run --task second-shift --out runs/check.json` then `python -m roboshift replay runs/check.json` |

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>GPT‑6.3 Astra in 48 simulated delivery shifts · RoboShift</title>
+<meta name="description" content="Compare 2, 4 or 8 camera views per shift. Inspect all 2,048 commands and original receiver images from three product sessions."><link rel="canonical" href="https://cyanseek.github.io/RoboShift/camera/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/camera/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/camera/">
+<meta property="og:title" content="GPT‑6.3 Astra in 48 simulated delivery shifts · RoboShift"><meta property="og:description" content="Compare 2, 4 or 8 camera views per shift. Inspect all 2,048 commands and original receiver images from three product sessions.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/camera/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/twins-en.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","url":"https://cyanseek.github.io/RoboShift/camera/","name":"GPT‑6.3 Astra in 48 simulated delivery shifts · RoboShift","description":"Compare 2, 4 or 8 camera views per shift. Inspect all 2,048 commands and original receiver images from three product sessions.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/camera-runs.csv"}}</script>
+<script defer src="../data/camera.js"></script><script defer src="../study.js"></script>
+</head><body data-kind="camera" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">Camera log</a><a href="../pairs/index.html">Matched pairs</a><a href="../RoboShift.pdf">Paper</a></div>
+<a class="language" href="../zh/camera/index.html" lang="zh-CN">中文</a>
+<button class="small-button" id="share">Copy link ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> GPT‑6.3 Astra · 48 MuJoCo shifts</div>
+<h1>Delivered. <em>Can you prove it?</em></h1>
+<p class="leadtext">With four camera views per shift, the assistant delivered all 64 parcels. Only one of 16 shifts had complete evidence. With a cap of eight, it used six views on average and documented all 16 shifts.</p>
+<div class="toolbar" id="tools" hidden></div>
+<div id="replay" aria-live="polite"></div>
+<noscript><p>Shift 1, order 4. With two views, it signed for a parcel still in the lane. With four, it advanced it without rechecking. With eight, it confirmed arrival.</p></noscript>
+<p class="hint">Open any frame to see the original PNG. Tan marks the lane, mint the bay. Position captions are added here for the reader.</p>
+<details id="actions"><summary>Inspect every command in this shift</summary><div id="commands"></div></details>
+<section class="method"><h2>Three sessions, three camera limits</h2>
+<div class="over"><table><thead><tr><th>Cap</th><th>Signed</th><th>Delivered</th><th>Documented</th><th>Views</th><th>Commands</th></tr></thead><tbody><tr><td>2</td><td>16/16</td><td>4/16</td><td>0/16</td><td>32</td><td>640</td></tr><tr><td>4</td><td>16/16</td><td>16/16</td><td>1/16</td><td>64</td><td>688</td></tr><tr><td>8</td><td>16/16</td><td>16/16</td><td>16/16</td><td>96</td><td>720</td></tr></tbody></table></div>
+<p>Three separate product sessions each handled the same sequence of 16 shifts, one per combination of four binary arrival states. The simulator reset between shifts. The conversation continued within each session. Each camera request ended the command batch. Evidence requires a receipt check, a lane view before any push and a bay view after the last motion, all before signing.</p>
+<p>These are recorded cooperative sessions. With one conversation per limit, the effect of the limit cannot be separated from other differences between sessions.</p>
+<div class="downloads"><a href="../data/camera-runs.csv">48 runs ↓</a><a href="../data/camera-summary.csv">Summary ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/operators/series/">Records and verification ↗</a><a href="../watch/camera/index.html">Watch two other shifts →</a></div></section>
+
+<aside class="readnext"><a href="../index.html">← Back to the lab</a><a href="../RoboShift.pdf">Technical report ↗</a>
+<a href="../pairs/index.html">Test the models →</a></aside>
+</main></body></html>

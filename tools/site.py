@@ -23,7 +23,7 @@ TEMPLATE = """<!doctype html>
 <body>
 <a class="skip" href="#main">{{跳到主要内容|Skip to content}}</a>
 <header><nav class="wrap"><a class="logo" href="#main"><img src="@ROOTmark.svg" width="35" height="35" alt="">RoboShift</a>
-<div class="links"><a href="#receipt">{{两次实跑|Camera test}}</a><a href="#operator">{{换个助手|Try a model}}</a><a href="#evidence">{{数据|Data}}</a><a href="@ROOTRoboShift.pdf">{{论文|Paper}}</a></div>
+<div class="links"><a href="camera/index.html">{{48 班实测|48 shifts}}</a><a href="pairs/index.html">{{配对测评|Matched pairs}}</a><a href="#operator">{{换个助手|Try a model}}</a><a href="#evidence">{{数据|Data}}</a><a href="@ROOTRoboShift.pdf">{{论文|Paper}}</a></div>
 <a class="language" href="{{../index.html|zh/index.html}}" lang="{{en|zh-CN}}">{{English|中文}}</a>
 <a class="small-button" href="#start">{{开始使用|Get started}} <span>↗</span></a></nav></header>
 <main id="main">
@@ -33,12 +33,13 @@ TEMPLATE = """<!doctype html>
     <h1>{{回执到了。<br><em>货呢？</em>|It says sent.<br><em>Did it arrive?</em>}}</h1>
     <p>{{把一班工作交给 AI。它要看工单、指挥机械臂和配送车，还得查清现场发生了什么，才能签收。|Put one assistant in charge of a work queue, a robot arm and a courier. Can it verify each delivery before signing off?}}</p>
     <div class="buttons"><a href="#operator" class="primary">{{看模型怎么做|Compare agents}} <span>↓</span></a><a href="@ROOTdownloads/RoboShift-lab.zip" download class="secondary">{{下载工作台|Download lab}} <span>↘</span></a></div>
+    <div class="fresh"><a href="camera/index.html">{{看 GPT 的 48 班记录|48 shifts with GPT}} →</a><a href="pairs/index.html">{{换位置，Qwen 改动作吗？|Test Qwen on matched pairs}} →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; {{MuJoCo 仿真 · 本地运行 · 无需 API 密钥|MuJoCo simulation · Runs locally · No API key}}</small>
   </div>
   <div class="lead">
     <div class="film"><video playsinline muted loop controls preload="metadata" poster="@ROOTmedia/roboshift-@L.png" src="@ROOTmedia/roboshift-@L.mp4" aria-label="{{改送东站后核验收货|Rerouting a delivery and checking its arrival}}" id="heroFilm" data-auto><track kind="captions" src="@ROOTmedia/roboshift-@L.vtt" srclang="@LANG" label="{{中文|English}}"></video></div>
     <div class="caption"><span><strong>01</strong> {{途中改派、回执超时、补推到位|Reroute, recover a receipt, finish the delivery}}</span><span>0:22</span></div>
-    <div class="chapters"><button data-jump="0">{{抓取|Pick}}</button><button data-jump="7.25">{{改派|Reroute}}</button><button data-jump="10.8">{{查账|Check ledger}}</button><button data-jump="14">{{补推|Advance}}</button><button data-jump="20">{{签收|Sign off}}</button></div>
+    <div class="chapters"><button data-jump="0">{{抓取|Pick}}</button><button data-jump="7.25">{{改派|Reroute}}</button><button data-jump="10.8">{{查账|Check ledger}}</button><button data-jump="14">{{补推|Advance}}</button><button data-jump="20">{{签收|Sign off}}</button><a href="watch/shift/index.html">{{分段分享|Share clip}} ↗</a></div>
   </div>
 </section>
 <div class="strip"><div class="wrap facts">
@@ -57,10 +58,11 @@ TEMPLATE = """<!doctype html>
       <div class="secno">02 <i></i> {{相机盲测|Independent sessions}}</div>
       <h3>{{第三单，换另一边补推。|On order three the roles reverse.}}</h3>
       <p>{{前五步两边看到的信息完全相同。改变输送带摩擦后，A 需要补推第 2、3 单，B 需要补推第 1、4 单。两边都在复查后才签收。|The first five steps are identical. With different belt friction, A advances orders 2 and 3. B advances 1 and 4. Both inspect again before signing.}}</p>
-      <a href="@ROOTmedia/twins-@L-vertical.mp4">{{看竖屏短片|Watch in portrait}} ↗</a>
+      <a href="watch/camera/index.html">{{分段回放|Play by chapter}} ↗</a> &nbsp; <a href="@ROOTmedia/twins-@L-vertical.mp4">{{看竖屏短片|Watch in portrait}} ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="@ROOTmedia/twins-@L.mp4" poster="@ROOTmedia/twins-@L.png" preload="metadata" aria-label="{{两班并排回放|Side-by-side replay}}"><track kind="captions" src="@ROOTmedia/twins-@L.vtt" srclang="@LANG" label="{{中文|English}}"></video></div>
   </div>
+  <p class="studycta"><a href="camera/index.html">{{每班限看 4 次，16 班都送到，只有 1 班留下了完整证据。查看 48 班原图|Four views per shift. All 16 completed, only one fully documented. Inspect 48 shifts}} →</a></p>
   <details><summary>{{助手看到了哪些信息？|What could each assistant see?}}</summary>
     <p>{{助手用工具读取软件工单、机械臂相机提取的格位和配送车传感器。收货台只有主动检查才返回 PNG，不给助手位置标签。独立会话按约定不读取评分器，结束后再验收。两个样例展示操作过程，不能推算总体成功率。|The agents read orders, RGB-derived arm slots and courier telemetry. Each receiver inspection returned a PNG without a location label. Separate cooperative sessions followed the same instructions and received no live grade. These demonstrations cannot estimate a population success rate.}}</p>
     <p>{{两段短片使用动作记录重演并加速。机械臂、车、收货台分场景仿真，通过软件交接。车借走套件，在分站送出一件样品，然后归还套件。|The films condense recorded actions. The arm, courier and receiver use separate simulations linked in software. The courier borrows a kit, sends a sample at the branch and returns the kit.}}</p>
@@ -91,6 +93,7 @@ TEMPLATE = """<!doctype html>
     <div class="runlog" id="run" aria-live="polite"></div>
   </div>
   <p class="legend">{{这里可回放 128 种组合下的全部 4,992 条记录。四种颜色各对应一对摩擦设置。每次最多 9 个操作，先读到许可和位置再行动才算证据齐全。|All 4,992 records are available across 128 combinations. Each color corresponds to one pair of friction settings. Each run gets nine commands. A witnessed decision needs both current readings.}}</p>
+  <p class="studycta"><a href="pairs/index.html">{{只换位置，7B 看原图时在 64 对中没换过一次动作。并排看图和选择|64 pairs called for a change of action. The 7B model on RGB never switched. See the pairs}} →</a></p>
   <noscript>{{启用 JavaScript 可切换模型。视频、表格和原始记录可直接打开。|Enable JavaScript to switch models. Videos, tables and raw records remain accessible.}}</noscript>
 </div></section>
 <section id="evidence" class="block wrap">
@@ -127,6 +130,10 @@ TEMPLATE = """<!doctype html>
     <a href="@ROOTdata/inspection.json">{{交班最少操作与策略|Minimum-cost takeover trees}} <small>JSON ↓</small></a>
     <a href="@ROOTdata/crew-summary.csv">{{整班操作成绩|Full-shift scores}} <small>CSV ↓</small></a>
     <a href="@ROOTdata/crew-runs.csv">{{288 条整班记录|288 shift runs}} <small>CSV ↓</small></a>
+    <a href="camera/index.html">{{GPT 的 48 班|48 shifts with GPT}} <small>{{原图|Frames}} ↗</small></a>
+    <a href="pairs/index.html">{{5,880 次选择|5,880 decisions}} <small>{{配对|Pairs}} ↗</small></a>
+    <a href="@ROOTdata/isolated-summary.csv">{{整班菜单对照|Shift menu controls}} <small>CSV ↓</small></a>
+    <a href="@ROOTdata/border_summary.csv">{{物品越界测试|Boundary cases}} <small>CSV ↓</small></a>
     <a href="@ROOTdata/rmf.json">{{Open-RMF 样例|Open-RMF snapshot}} <small>JSON ↓</small></a>
   </div>
   <details><summary>{{其余数据与校验文件|More data and checksums}}</summary>
@@ -146,7 +153,7 @@ python -m roboshift desk --open --lang @L</pre></div></div>
       <h3>{{“把这个送到西站。”|“Send this to West.”}}</h3>
       <p>{{播放两遍同一句合成普通话。指绿色，系统发现已经发往西站。指蓝色，工作台打开第 1 单，确认后才改派。片中录的是 Windows 本机识别，视频静音配字幕。|The same synthetic Mandarin command plays twice. Green already goes west. Select blue and the desk offers to change order 1. This captioned capture shows the local Windows recognizer.}}</p>
       <pre>RoboShift.cmd --windows-voice --lang zh</pre>
-      <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">{{启用本地语音|Set up local voice}} ↗</a>
+      <a href="watch/voice/index.html">{{分段回放|Play by chapter}} ↗</a> &nbsp; <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">{{启用本地语音|Set up local voice}} ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="@ROOTmedia/voice-@L.mp4" poster="@ROOTmedia/voice-@L.png" preload="metadata" aria-label="{{本地语音原速录屏|Local voice screen recording}}"><track kind="captions" src="@ROOTmedia/voice-@L.vtt" srclang="@LANG" label="{{中文|English}}"></video></div>
   </div>

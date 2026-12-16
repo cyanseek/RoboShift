@@ -4,17 +4,22 @@
 
 - [Start here](https://cyanseek.github.io/RoboShift/): video, raw camera pairs, 4,992 interactive takeover records, data and downloads. No login or quiz.
 - [中文站](https://cyanseek.github.io/RoboShift/zh/): 机器人使用智能体、电脑操作、工单改派、超时重发、语音指点、交接与签收核验。
+- [48 shifts with GPT-6.3 Astra](https://cyanseek.github.io/RoboShift/camera/): Three cooperative product sessions controlling a simulated arm and courier at camera limits of 2, 4 and 8. Each sees raw receiver images. No cross-model leaderboard.
+- [Matched Qwen decisions](https://cyanseek.github.io/RoboShift/pairs/): Change the position, approval, workflow or color. Check the pairs, inspect the 5,880 decisions and see failures when a package straddles the boundary.
+- [Chaptered delivery film](https://cyanseek.github.io/RoboShift/watch/shift/) · [Camera comparison](https://cyanseek.github.io/RoboShift/watch/camera/) · [Windows speech and pointing](https://cyanseek.github.io/RoboShift/watch/voice/). The three films are captioned and silent. The voice test uses synthesized Mandarin.
 - [Code](https://github.com/cyanseek/RoboShift): MIT except for noted third-party assets.
 - [Desktop lab ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip): extract and run RoboShift.cmd on Windows with Python 3.10–3.13 installed.
 - [Technical report](https://cyanseek.github.io/RoboShift/RoboShift.pdf): definitions, exact finite-task bounds, empirical results and limitations.
 - [Run 128 takeovers with a custom policy](https://github.com/cyanseek/RoboShift/tree/main/integrations/agent): JSON Lines over stdio, a new local process for each job, no service credentials.
+- [Run a full shift with a custom agent](https://github.com/cyanseek/RoboShift/tree/main/integrations/shifts): JSON Lines over stdio, 16 work shifts, logic or MuJoCo physics, replay your commands.
+- [RoboShift agent skill](https://github.com/cyanseek/RoboShift/tree/main/skills/roboshift): connect to a local workbench and verify a simulated delivery.
 - [Windows local voice](https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice): pointer plus optional speech input using OpenSkydive for Windows. No hardware control. Default browser speech can use a network service.
 - [Open-RMF](https://github.com/cyanseek/RoboShift/tree/main/integrations/rmf): offline task-state example, separately marked synthetic continuation.
 - [Physical outcomes and signatures](https://cyanseek.github.io/RoboShift/data/work.csv): 22 designed workflows on one layout, eight reference policies. The software-only program signed all shifts but completed 17. The rechecking controller completed all 22.
 - [Full-shift model controls](https://cyanseek.github.io/RoboShift/data/crew-summary.csv): separate menu-based model decisions and an independently written controller.
 - [A loan on hold](https://cyanseek.github.io/RoboShift/?run=loan-1-011.0.refresh-both#operator) and [a return on hold](https://cyanseek.github.io/RoboShift/?run=return-1-011.0.refresh-both#operator): the same initial state requires different decisions.
 - [Takeover scores](https://cyanseek.github.io/RoboShift/data/handoff-summary.csv): 39 conditions on a 128-cell factorial grid reusing 16 measured simulation paths.
-- [Observation trees](https://cyanseek.github.io/RoboShift/data/inspection.json): two equally cheap policies differ after an added approval change.
+- [Observation trees](https://cyanseek.github.io/RoboShift/data/inspection.json): twelve equally cheap policy trees form two groups after an added approval change. See [all ties](https://github.com/cyanseek/RoboShift/blob/main/experiments/TIES.md).
 - [Download history](https://github.com/cyanseek/RoboShift/releases)
 
 ## Commands

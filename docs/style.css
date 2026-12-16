@@ -186,3 +186,10 @@ footer{padding-block:27px;font-size:14px;gap:22px}footer b{margin-right:auto}
 .get pre{white-space:pre-wrap;overflow-wrap:anywhere}.get details p{max-width:760px}
 @media(max-width:840px){.cost{grid-template-columns:1fr;gap:14px}.tallies{grid-template-columns:1fr 1fr}.tallies div{padding:14px}.tallies i{font-size:17px}}
 @media(max-width:490px){.tallies{grid-template-columns:1fr}.tallies div{grid-template-columns:1fr auto;align-items:center}.tallies span{grid-column:1/-1}.tallies small,.tallies span{font-size:13px}.tallies strong{font-size:29px}.presets button{font-size:13px;padding:7px 10px}.presets{gap:6px}.voice pre{font-size:12px}}
+
+.fresh{display:flex;gap:6px 18px;flex-wrap:wrap;margin:16px 0 0;align-items:center;font-size:14px}
+.chapters a{font-size:13px;margin-left:auto}
+.studycta{margin:20px 0 0}
+.lab .studycta a{color:var(--mint)}
+@media(max-width:1100px){.links{gap:14px}nav{gap:15px}.links a{font-size:14px}}
+@media(max-width:610px){.fresh{font-size:13px;gap:4px 12px}.chapters a{font-size:12px}}

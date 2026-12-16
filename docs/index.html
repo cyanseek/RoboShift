@@ -17,7 +17,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap"><a class="logo" href="#main"><img src="mark.svg" width="35" height="35" alt="">RoboShift</a>
-<div class="links"><a href="#receipt">Camera test</a><a href="#operator">Try a model</a><a href="#evidence">Data</a><a href="RoboShift.pdf">Paper</a></div>
+<div class="links"><a href="camera/index.html">48 shifts</a><a href="pairs/index.html">Matched pairs</a><a href="#operator">Try a model</a><a href="#evidence">Data</a><a href="RoboShift.pdf">Paper</a></div>
 <a class="language" href="zh/index.html" lang="zh-CN">中文</a>
 <a class="small-button" href="#start">Get started <span>↗</span></a></nav></header>
 <main id="main">
@@ -27,12 +27,13 @@
     <h1>It says sent.<br><em>Did it arrive?</em></h1>
     <p>Put one assistant in charge of a work queue, a robot arm and a courier. Can it verify each delivery before signing off?</p>
     <div class="buttons"><a href="#operator" class="primary">Compare agents <span>↓</span></a><a href="downloads/RoboShift-lab.zip" download class="secondary">Download lab <span>↘</span></a></div>
+    <div class="fresh"><a href="camera/index.html">48 shifts with GPT →</a><a href="pairs/index.html">Test Qwen on matched pairs →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; MuJoCo simulation · Runs locally · No API key</small>
   </div>
   <div class="lead">
     <div class="film"><video playsinline muted loop controls preload="metadata" poster="media/roboshift-en.png" src="media/roboshift-en.mp4" aria-label="Rerouting a delivery and checking its arrival" id="heroFilm" data-auto><track kind="captions" src="media/roboshift-en.vtt" srclang="en" label="English"></video></div>
     <div class="caption"><span><strong>01</strong> Reroute, recover a receipt, finish the delivery</span><span>0:22</span></div>
-    <div class="chapters"><button data-jump="0">Pick</button><button data-jump="7.25">Reroute</button><button data-jump="10.8">Check ledger</button><button data-jump="14">Advance</button><button data-jump="20">Sign off</button></div>
+    <div class="chapters"><button data-jump="0">Pick</button><button data-jump="7.25">Reroute</button><button data-jump="10.8">Check ledger</button><button data-jump="14">Advance</button><button data-jump="20">Sign off</button><a href="watch/shift/index.html">Share clip ↗</a></div>
   </div>
 </section>
 <div class="strip"><div class="wrap facts">
@@ -51,10 +52,11 @@
       <div class="secno">02 <i></i> Independent sessions</div>
       <h3>On order three the roles reverse.</h3>
       <p>The first five steps are identical. With different belt friction, A advances orders 2 and 3. B advances 1 and 4. Both inspect again before signing.</p>
-      <a href="media/twins-en-vertical.mp4">Watch in portrait ↗</a>
+      <a href="watch/camera/index.html">Play by chapter ↗</a> &nbsp; <a href="media/twins-en-vertical.mp4">Watch in portrait ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="media/twins-en.mp4" poster="media/twins-en.png" preload="metadata" aria-label="Side-by-side replay"><track kind="captions" src="media/twins-en.vtt" srclang="en" label="English"></video></div>
   </div>
+  <p class="studycta"><a href="camera/index.html">Four views per shift. All 16 completed, only one fully documented. Inspect 48 shifts →</a></p>
   <details><summary>What could each assistant see?</summary>
     <p>The agents read orders, RGB-derived arm slots and courier telemetry. Each receiver inspection returned a PNG without a location label. Separate cooperative sessions followed the same instructions and received no live grade. These demonstrations cannot estimate a population success rate.</p>
     <p>The films condense recorded actions. The arm, courier and receiver use separate simulations linked in software. The courier borrows a kit, sends a sample at the branch and returns the kit.</p>
@@ -85,6 +87,7 @@
     <div class="runlog" id="run" aria-live="polite"></div>
   </div>
   <p class="legend">All 4,992 records are available across 128 combinations. Each color corresponds to one pair of friction settings. Each run gets nine commands. A witnessed decision needs both current readings.</p>
+  <p class="studycta"><a href="pairs/index.html">64 pairs called for a change of action. The 7B model on RGB never switched. See the pairs →</a></p>
   <noscript>Enable JavaScript to switch models. Videos, tables and raw records remain accessible.</noscript>
 </div></section>
 <section id="evidence" class="block wrap">
@@ -121,6 +124,10 @@
     <a href="data/inspection.json">Minimum-cost takeover trees <small>JSON ↓</small></a>
     <a href="data/crew-summary.csv">Full-shift scores <small>CSV ↓</small></a>
     <a href="data/crew-runs.csv">288 shift runs <small>CSV ↓</small></a>
+    <a href="camera/index.html">48 shifts with GPT <small>Frames ↗</small></a>
+    <a href="pairs/index.html">5,880 decisions <small>Pairs ↗</small></a>
+    <a href="data/isolated-summary.csv">Shift menu controls <small>CSV ↓</small></a>
+    <a href="data/border_summary.csv">Boundary cases <small>CSV ↓</small></a>
     <a href="data/rmf.json">Open-RMF snapshot <small>JSON ↓</small></a>
   </div>
   <details><summary>More data and checksums</summary>
@@ -140,7 +147,7 @@ python -m roboshift desk --open --lang en</pre></div></div>
       <h3>“Send this to West.”</h3>
       <p>The same synthetic Mandarin command plays twice. Green already goes west. Select blue and the desk offers to change order 1. This captioned capture shows the local Windows recognizer.</p>
       <pre>RoboShift.cmd --windows-voice --lang zh</pre>
-      <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">Set up local voice ↗</a>
+      <a href="watch/voice/index.html">Play by chapter ↗</a> &nbsp; <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">Set up local voice ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="media/voice-en.mp4" poster="media/voice-en.png" preload="metadata" aria-label="Local voice screen recording"><track kind="captions" src="media/voice-en.vtt" srclang="en" label="English"></video></div>
   </div>

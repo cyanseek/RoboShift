@@ -10,6 +10,11 @@ python -m experiments.crew_scores
 python -m experiments.handoff_scores --check
 python -m experiments.last_move --check
 python -m experiments.inspection --check
+python -m experiments.ties --check
+python -m experiments.active_scores
+python -m experiments.evidence --check
+python -m experiments.isolate_scores --check
+python -m experiments.border --check
 ```
 
 | Test | Expected result |
@@ -20,6 +25,14 @@ python -m experiments.inspection --check
 | [Takeovers](handoff_scores.py) | Recreate 39 rows of scores from policies and saved model responses. One policy can pass 92 times under stale assumptions, another 128 times with two fresh readings. |
 | [Decision controls](last_move.py) | Check 3,072 rows. The first-choice diagnostic and the third-movement restriction have different endpoints. |
 | [Observation trees](INSPECTION.md) | The cheapest complete policy on the first contract spends 516 commands. Requiring every witness costs 588. |
+
+## Additional controls
+
+- [All minimum-cost trees](TIES.md) includes the original-only search and transfer to a second approval change.
+- [Camera allowance](../results/operators/series/) checks 48 shifts and 192 requested images. Use `python -m experiments.active_scores --replay` to repeat every command on the original simulator stack.
+- [Matched decisions](EVIDENCE.md) reconstructs the 5,880 model and rule choices, including the post-motion decisions.
+- [Menu interventions](../results/isolated/) checks 256 assignments with forced receipt reconciliation, automation of the fixed route and alternative action menus.
+- [Boundary cases](BORDER.md) checks 1,536 traces including unresolved referrals.
 
 ## Simulate again
 
@@ -34,7 +47,7 @@ python -m experiments.check --replay
 
 The last command replays the twelve recorded assistant shifts and checks camera pixels on the original stack. It does not invoke the assistants again. Different renderer or math libraries can give different bytes. The normal replay of a newly created shift checks the same machine.
 
-To regenerate the original five sets of simulated shifts, run `python -m experiments.study --out runs/study`. Choose `--part work` for just the 22 work scenarios and eight policies. The session plan locks code hashes, versions and order. To repeat the supplemental trajectories with the archived controller decisions, use `python -m experiments.crew_scores --simulate runs/additional`. This reuses exact matches in the primary archive. For the 128-case interface see [bring a policy](../integrations/agent/README.md).
+To regenerate the original five sets of simulated shifts, run `python -m experiments.study --out runs/study`. Choose `--part work` for just the 22 work scenarios and eight policies. The session plan locks code hashes, versions and order. To repeat the supplemental trajectories with the archived controller decisions, use `python -m experiments.crew_scores --simulate runs/additional`. This reuses exact matches in the primary archive. To evaluate a program on 16 four-order shifts, use the [full-shift adapter](../integrations/shifts/). For the 128-case interface see [bring a policy](../integrations/agent/README.md).
 
 ## Model inputs and controls
 

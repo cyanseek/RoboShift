@@ -17,7 +17,7 @@
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 <header><nav class="wrap"><a class="logo" href="#main"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
-<div class="links"><a href="#receipt">两次实跑</a><a href="#operator">换个助手</a><a href="#evidence">数据</a><a href="../RoboShift.pdf">论文</a></div>
+<div class="links"><a href="camera/index.html">48 班实测</a><a href="pairs/index.html">配对测评</a><a href="#operator">换个助手</a><a href="#evidence">数据</a><a href="../RoboShift.pdf">论文</a></div>
 <a class="language" href="../index.html" lang="en">English</a>
 <a class="small-button" href="#start">开始使用 <span>↗</span></a></nav></header>
 <main id="main">
@@ -27,12 +27,13 @@
     <h1>回执到了。<br><em>货呢？</em></h1>
     <p>把一班工作交给 AI。它要看工单、指挥机械臂和配送车，还得查清现场发生了什么，才能签收。</p>
     <div class="buttons"><a href="#operator" class="primary">看模型怎么做 <span>↓</span></a><a href="../downloads/RoboShift-lab.zip" download class="secondary">下载工作台 <span>↘</span></a></div>
+    <div class="fresh"><a href="camera/index.html">看 GPT 的 48 班记录 →</a><a href="pairs/index.html">换位置，Qwen 改动作吗？ →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; MuJoCo 仿真 · 本地运行 · 无需 API 密钥</small>
   </div>
   <div class="lead">
     <div class="film"><video playsinline muted loop controls preload="metadata" poster="../media/roboshift-zh.png" src="../media/roboshift-zh.mp4" aria-label="改送东站后核验收货" id="heroFilm" data-auto><track kind="captions" src="../media/roboshift-zh.vtt" srclang="zh-CN" label="中文"></video></div>
     <div class="caption"><span><strong>01</strong> 途中改派、回执超时、补推到位</span><span>0:22</span></div>
-    <div class="chapters"><button data-jump="0">抓取</button><button data-jump="7.25">改派</button><button data-jump="10.8">查账</button><button data-jump="14">补推</button><button data-jump="20">签收</button></div>
+    <div class="chapters"><button data-jump="0">抓取</button><button data-jump="7.25">改派</button><button data-jump="10.8">查账</button><button data-jump="14">补推</button><button data-jump="20">签收</button><a href="watch/shift/index.html">分段分享 ↗</a></div>
   </div>
 </section>
 <div class="strip"><div class="wrap facts">
@@ -51,10 +52,11 @@
       <div class="secno">02 <i></i> 相机盲测</div>
       <h3>第三单，换另一边补推。</h3>
       <p>前五步两边看到的信息完全相同。改变输送带摩擦后，A 需要补推第 2、3 单，B 需要补推第 1、4 单。两边都在复查后才签收。</p>
-      <a href="../media/twins-zh-vertical.mp4">看竖屏短片 ↗</a>
+      <a href="watch/camera/index.html">分段回放 ↗</a> &nbsp; <a href="../media/twins-zh-vertical.mp4">看竖屏短片 ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="../media/twins-zh.mp4" poster="../media/twins-zh.png" preload="metadata" aria-label="两班并排回放"><track kind="captions" src="../media/twins-zh.vtt" srclang="zh-CN" label="中文"></video></div>
   </div>
+  <p class="studycta"><a href="camera/index.html">每班限看 4 次，16 班都送到，只有 1 班留下了完整证据。查看 48 班原图 →</a></p>
   <details><summary>助手看到了哪些信息？</summary>
     <p>助手用工具读取软件工单、机械臂相机提取的格位和配送车传感器。收货台只有主动检查才返回 PNG，不给助手位置标签。独立会话按约定不读取评分器，结束后再验收。两个样例展示操作过程，不能推算总体成功率。</p>
     <p>两段短片使用动作记录重演并加速。机械臂、车、收货台分场景仿真，通过软件交接。车借走套件，在分站送出一件样品，然后归还套件。</p>
@@ -85,6 +87,7 @@
     <div class="runlog" id="run" aria-live="polite"></div>
   </div>
   <p class="legend">这里可回放 128 种组合下的全部 4,992 条记录。四种颜色各对应一对摩擦设置。每次最多 9 个操作，先读到许可和位置再行动才算证据齐全。</p>
+  <p class="studycta"><a href="pairs/index.html">只换位置，7B 看原图时在 64 对中没换过一次动作。并排看图和选择 →</a></p>
   <noscript>启用 JavaScript 可切换模型。视频、表格和原始记录可直接打开。</noscript>
 </div></section>
 <section id="evidence" class="block wrap">
@@ -121,6 +124,10 @@
     <a href="../data/inspection.json">交班最少操作与策略 <small>JSON ↓</small></a>
     <a href="../data/crew-summary.csv">整班操作成绩 <small>CSV ↓</small></a>
     <a href="../data/crew-runs.csv">288 条整班记录 <small>CSV ↓</small></a>
+    <a href="camera/index.html">GPT 的 48 班 <small>原图 ↗</small></a>
+    <a href="pairs/index.html">5,880 次选择 <small>配对 ↗</small></a>
+    <a href="../data/isolated-summary.csv">整班菜单对照 <small>CSV ↓</small></a>
+    <a href="../data/border_summary.csv">物品越界测试 <small>CSV ↓</small></a>
     <a href="../data/rmf.json">Open-RMF 样例 <small>JSON ↓</small></a>
   </div>
   <details><summary>其余数据与校验文件</summary>
@@ -140,7 +147,7 @@ python -m roboshift desk --open --lang zh</pre></div></div>
       <h3>“把这个送到西站。”</h3>
       <p>播放两遍同一句合成普通话。指绿色，系统发现已经发往西站。指蓝色，工作台打开第 1 单，确认后才改派。片中录的是 Windows 本机识别，视频静音配字幕。</p>
       <pre>RoboShift.cmd --windows-voice --lang zh</pre>
-      <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">启用本地语音 ↗</a>
+      <a href="watch/voice/index.html">分段回放 ↗</a> &nbsp; <a href="https://github.com/cyanseek/RoboShift/tree/main/integrations/windows_voice">启用本地语音 ↗</a>
     </div>
     <div class="film"><video controls playsinline muted loop data-auto src="../media/voice-zh.mp4" poster="../media/voice-zh.png" preload="metadata" aria-label="本地语音原速录屏"><track kind="captions" src="../media/voice-zh.vtt" srclang="zh-CN" label="中文"></video></div>
   </div>

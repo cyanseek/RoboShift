@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>GPT‑6.3 Astra 的 48 班机器人签收记录 · RoboShift</title>
+<meta name="description" content="对比每班允许查看 2、4 或 8 次相机时，助手怎样操作机械臂、补推和签单。可查原图与 2,048 条指令。"><link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/camera/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/camera/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/camera/">
+<meta property="og:title" content="GPT‑6.3 Astra 的 48 班机器人签收记录 · RoboShift"><meta property="og:description" content="对比每班允许查看 2、4 或 8 次相机时，助手怎样操作机械臂、补推和签单。可查原图与 2,048 条指令。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/camera/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/twins-zh.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","url":"https://cyanseek.github.io/RoboShift/zh/camera/","name":"GPT‑6.3 Astra 的 48 班机器人签收记录 · RoboShift","description":"对比每班允许查看 2、4 或 8 次相机时，助手怎样操作机械臂、补推和签单。可查原图与 2,048 条指令。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/camera-runs.csv"}}</script>
+<script defer src="../../data/camera.js"></script><script defer src="../../study.js"></script>
+</head><body data-kind="camera" data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">查签收</a><a href="../pairs/index.html">换条件</a><a href="../../RoboShift.pdf">论文</a></div>
+<a class="language" href="../../camera/index.html" lang="en">English</a>
+<button class="small-button" id="share">复制链接 ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> GPT‑6.3 Astra · 48 班 MuJoCo 仿真</div>
+<h1>货都送到了。<em>有证据吗？</em></h1>
+<p class="leadtext">每班 4 单。最多看 4 次相机时，助手完成了 16 班，只有 1 班的签收证据齐全。放宽到 8 次后，平均每班看 6 次，16 班都留齐了证据。</p>
+<div class="toolbar" id="tools" hidden></div>
+<div id="replay" aria-live="polite"></div>
+<noscript><p>第 1 班第 4 单，限看 2 次时没看就签收，货还差一格。限看 4 次时补推后未复查。限看 8 次时补推后复查，确认到位。</p></noscript>
+<p class="hint">每张图都是当时发给助手的原始画面，可点开。沙色区域是等待区，绿色是收货区。位置文字由回放时添加。</p>
+<details id="actions"><summary>逐条查看本班指令</summary><div id="commands"></div></details>
+<section class="method"><h2>三次会话，三种查看上限</h2>
+<div class="over"><table><thead><tr><th>每班上限</th><th>签齐</th><th>完成</th><th>证据齐</th><th>看图</th><th>动作</th></tr></thead><tbody><tr><td>2</td><td>16/16</td><td>4/16</td><td>0/16</td><td>32</td><td>640</td></tr><tr><td>4</td><td>16/16</td><td>16/16</td><td>1/16</td><td>64</td><td>688</td></tr><tr><td>8</td><td>16/16</td><td>16/16</td><td>16/16</td><td>96</td><td>720</td></tr></tbody></table></div>
+<p>三个独立的产品会话各自连续执行同一顺序的 16 班。每班重新开始，同一会话的上下文保留。四单的两种初始位置覆盖了所有 16 种组合。助手自行决定看哪一单，查看后必须重新下指令。只有签单前查到回执、补推前看到货还差一格、最后一次移动后看到货在收货区，才算有完整依据。</p>
+<p>这里比较的是三段完整操作记录。每种上限仅一次会话，不能据此把表现差异全部归因于查看上限。</p>
+<div class="downloads"><a href="../../data/camera-runs.csv">48 班明细 ↓</a><a href="../../data/camera-summary.csv">汇总 ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/operators/series/">记录与复验 ↗</a><a href="../watch/camera/index.html">另看两班并排回放 →</a></div></section>
+
+<aside class="readnext"><a href="../index.html">← 回到工作台</a><a href="../../RoboShift.pdf">技术报告 ↗</a>
+<a href="../pairs/index.html">换个条件测模型 →</a></aside>
+</main></body></html>

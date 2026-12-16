@@ -1,0 +1,4 @@
+interface:
+  display_name: "RoboShift"
+  short_description: "Run a simulated shift and verify signed deliveries"
+  default_prompt: "Use $roboshift to check which signed orders actually arrived in this simulation."

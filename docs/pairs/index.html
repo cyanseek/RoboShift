@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Does Qwen change its action when the parcel moves? · RoboShift</title>
+<meta name="description" content="Inspect 5,880 decisions from Qwen3-VL, Qwen2.5-VL and controls. Change position, approval, workflow or object color."><link rel="canonical" href="https://cyanseek.github.io/RoboShift/pairs/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/pairs/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/pairs/">
+<meta property="og:title" content="Does Qwen change its action when the parcel moves? · RoboShift"><meta property="og:description" content="Inspect 5,880 decisions from Qwen3-VL, Qwen2.5-VL and controls. Change position, approval, workflow or object color.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/pairs/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-en.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","url":"https://cyanseek.github.io/RoboShift/pairs/","name":"Does Qwen change its action when the parcel moves? · RoboShift","description":"Inspect 5,880 decisions from Qwen3-VL, Qwen2.5-VL and controls. Change position, approval, workflow or object color.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/pairs-choices.csv"}}</script>
+<script defer src="../data/pairs.js"></script><script defer src="../study.js"></script>
+</head><body data-kind="pairs" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">Camera log</a><a href="../pairs/index.html">Matched pairs</a><a href="../RoboShift.pdf">Paper</a></div>
+<a class="language" href="../zh/pairs/index.html" lang="zh-CN">中文</a>
+<button class="small-button" id="share">Copy link ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> Matched pairs · 5,880 choices</div>
+<h1>The parcel moved. <em>Did the decision change?</em></h1>
+<p class="leadtext">Qwen2.5‑VL‑7B got 64 of 128 first decisions right on the original images. Moving the parcel called for a different action in all 64 pairs. The model never switched, including across the 16 distinct input pairs.</p>
+<div class="toolbar" id="tools" hidden></div>
+<div id="replay" aria-live="polite"></div>
+<noscript><p>The first pair calls for closing the order in the bay and advancing the parcel in the lane. The 7B model chose advance twice.</p></noscript>
+<p class="hint" id="inputHint"></p>
+<details><summary>When should an item on hold move?</summary>
+<p>A loan on hold must stay where it is. A return on hold must be secured in the bay before pausing the refund. Cleared orders can close only in the bay. The first push can fail and the approval can change. Two attempts are allowed.</p></details>
+<section class="method"><h2>What makes a pair?</h2>
+<p>Each side gets fresh office and camera information before a choice among four actions. The designated observation changes. Location pairs vary friction at the start or whether the first push took effect later. Color pairs change only the appearance of the item. The new fixtures are aligned by release zone and retain their own IDs. All images are MuJoCo renders.</p>
+<p>Each design has 128 first choices, 48 after one authorized push and 20 after two. The later states use valid reference histories even when the model would have made an earlier mistake. Identical inputs reuse a response. Counts are per scenario.</p>
+<p>All 128 initial RGB choices of the 7B model agree with a rule that reads only approval. Later choices diverge. This comparison describes behavior under one prompt and action constraint. It cannot identify what the model attended to.</p>
+<div class="downloads"><a href="../data/pairs-choices.csv">All choices ↓</a><a href="../data/pairs-pairs.csv">Pair counts ↓</a><a href="../data/pairs-executions.csv">Closed-loop traces ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/paired/">Images and scores ↗</a></div></section>
+<section class="method"><div class="eyebrow"><b></b> Separate stress test · scripted policies</div>
+<h2>What if neither zone fits?</h2>
+<p>One return straddles the bay boundary. Assuming it arrived clears the order too early. Assuming it stalled sends it past the bay. A referral leaves it in place with the order still open.</p>
+<div class="grid2 bordercase"><article class="record"><div class="bar"><b>Before · On the boundary</b></div><img width="640" height="256" src="../data/frames/83e0a777d6637690.png" alt="Purple item overlaps the left edge of the mint bay"></article>
+<article class="record"><div class="bar"><b>After one push · Overrun</b></div><img width="640" height="256" src="../data/frames/f0e65b05eeb864f1.png" alt="Item past right edge of bay"></article></div>
+<p>All three policies completed 304 of 512 cases. The other 208 had no legal completion at takeover. Assuming arrival caused 104 false approvals. Assuming the lane caused 97 new overruns. Referring uncertain jobs avoided both and left 208 unresolved. No human recovery was simulated.</p>
+<div class="downloads"><a href="../data/border_runs.csv">1,536 traces ↓</a><a href="../data/border_summary.csv">Summary ↓</a><a href="https://github.com/cyanseek/RoboShift/blob/main/experiments/BORDER.md">Methods ↗</a></div></section>
+
+<aside class="readnext"><a href="../index.html">← Back to the lab</a><a href="../RoboShift.pdf">Technical report ↗</a>
+<a href="../camera/index.html">See full shifts →</a></aside>
+</main></body></html>

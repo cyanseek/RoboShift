@@ -29,6 +29,9 @@ def items(full):
         if level != b"0" or mode not in (b"100644", b"100755"):
             raise ValueError("Unexpected repository entry")
         name = filename.decode()
+        # The full shift adapter and operator relay use the study modules.
+        if not full and name.startswith(("integrations/shifts/", "examples/relay.py")):
+            continue
         if full or name in RUNTIME or name.startswith(FOLDERS + HANDOFF):
             yield name, digest
 

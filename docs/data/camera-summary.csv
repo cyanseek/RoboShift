@@ -1,0 +1,4 @@
+cap,n,signed,fulfilled,passed,witnessed,requests,views,excess,rejected,moves,actions
+2,16,16,48,4,0,32,32,0,0,16,640
+4,16,16,64,16,1,64,64,0,0,32,688
+8,16,16,64,16,16,96,96,0,0,32,720

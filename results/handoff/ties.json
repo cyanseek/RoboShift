@@ -1,0 +1,2267 @@
+{
+  "minimum": 516,
+  "program_sha256": "0c985cd27032c7a2fe4f990c9b5a244de76b5c7a19749cd9f64042cca95e6d6c",
+  "trees": [
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "desk",
+                {
+                  "CLEAR": [
+                    "look",
+                    {
+                      "BAY": "close",
+                      "LANE": [
+                        "advance",
+                        "close"
+                      ]
+                    }
+                  ],
+                  "HOLD": [
+                    "look",
+                    {
+                      "BAY": "hold_bay",
+                      "LANE": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 252,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 4
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "advance",
+                        "close"
+                      ],
+                      "HOLD": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "desk",
+                {
+                  "CLEAR": [
+                    "look",
+                    {
+                      "BAY": "close",
+                      "LANE": [
+                        "advance",
+                        "close"
+                      ]
+                    }
+                  ],
+                  "HOLD": [
+                    "look",
+                    {
+                      "BAY": "hold_bay",
+                      "LANE": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 252,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 4
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "desk",
+          {
+            "CLEAR": [
+              "look",
+              {
+                "BAY": "close",
+                "LANE": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "HOLD": [
+              "look",
+              {
+                "BAY": "hold_bay",
+                "LANE": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "advance",
+                        "close"
+                      ],
+                      "HOLD": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "desk",
+                {
+                  "CLEAR": [
+                    "look",
+                    {
+                      "BAY": "close",
+                      "LANE": [
+                        "advance",
+                        "close"
+                      ]
+                    }
+                  ],
+                  "HOLD": [
+                    "look",
+                    {
+                      "BAY": "hold_bay",
+                      "LANE": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 252,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 4
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "look",
+                        {
+                          "BAY": "close",
+                          "LANE": [
+                            "advance",
+                            "close"
+                          ]
+                        }
+                      ],
+                      "HOLD": [
+                        "look",
+                        {
+                          "BAY": "hold_bay",
+                          "LANE": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "advance",
+                        "close"
+                      ],
+                      "HOLD": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "desk",
+                {
+                  "CLEAR": [
+                    "look",
+                    {
+                      "BAY": "close",
+                      "LANE": [
+                        "advance",
+                        "close"
+                      ]
+                    }
+                  ],
+                  "HOLD": [
+                    "look",
+                    {
+                      "BAY": "hold_bay",
+                      "LANE": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "advance",
+                    [
+                      "desk",
+                      {
+                        "CLEAR": "close",
+                        "HOLD": "hold_bay"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 252,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 4
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "program": {
+        "loan": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "desk",
+              {
+                "CLEAR": [
+                  "advance",
+                  [
+                    "look",
+                    {
+                      "BAY": [
+                        "desk",
+                        {
+                          "CLEAR": "close",
+                          "HOLD": "hold_bay"
+                        }
+                      ],
+                      "LANE": [
+                        "desk",
+                        {
+                          "CLEAR": [
+                            "advance",
+                            "close"
+                          ],
+                          "HOLD": "hold_lane"
+                        }
+                      ]
+                    }
+                  ]
+                ],
+                "HOLD": "hold_lane"
+              }
+            ]
+          }
+        ],
+        "return": [
+          "look",
+          {
+            "BAY": [
+              "desk",
+              {
+                "CLEAR": "close",
+                "HOLD": "hold_bay"
+              }
+            ],
+            "LANE": [
+              "advance",
+              [
+                "look",
+                {
+                  "BAY": [
+                    "desk",
+                    {
+                      "CLEAR": "close",
+                      "HOLD": "hold_bay"
+                    }
+                  ],
+                  "LANE": [
+                    "desk",
+                    {
+                      "CLEAR": [
+                        "advance",
+                        "close"
+                      ],
+                      "HOLD": [
+                        "advance",
+                        "hold_bay"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "look": 176,
+        "desk": 144,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 236,
+        "witnessed": 184,
+        "actions": 1032,
+        "look": 352,
+        "desk": 288,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 20
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ],
+          "return": [
+            [
+              "return-1-010",
+              true
+            ],
+            [
+              "return-1-011",
+              true
+            ],
+            [
+              "return-1-110",
+              true
+            ],
+            [
+              "return-1-111",
+              true
+            ],
+            [
+              "return-2-010",
+              true
+            ],
+            [
+              "return-2-011",
+              true
+            ],
+            [
+              "return-2-110",
+              true
+            ],
+            [
+              "return-2-111",
+              true
+            ],
+            [
+              "return-5-010",
+              true
+            ],
+            [
+              "return-5-011",
+              true
+            ],
+            [
+              "return-5-110",
+              true
+            ],
+            [
+              "return-5-111",
+              true
+            ],
+            [
+              "return-6-010",
+              true
+            ],
+            [
+              "return-6-011",
+              true
+            ],
+            [
+              "return-6-110",
+              true
+            ],
+            [
+              "return-6-111",
+              true
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "controls": {
+    "delayed": {
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 516,
+        "desk": 144,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 252,
+        "witnessed": 184,
+        "actions": 1032,
+        "desk": 288,
+        "look": 352,
+        "close": 112,
+        "hold_bay": 104,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {
+          "wrong-disposition": 4
+        },
+        "failures": {
+          "loan": [
+            [
+              "loan-1-010",
+              true
+            ],
+            [
+              "loan-2-010",
+              true
+            ],
+            [
+              "loan-5-010",
+              true
+            ],
+            [
+              "loan-6-010",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "delayed_and_refresh_final_loan": {
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 92,
+        "actions": 520,
+        "desk": 148,
+        "look": 176,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 184,
+        "actions": 1040,
+        "desk": 296,
+        "look": 352,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "failures": {}
+      }
+    },
+    "refresh_both": {
+      "original": {
+        "n": 128,
+        "passed": 128,
+        "witnessed": 128,
+        "actions": 588,
+        "desk": 196,
+        "look": 196,
+        "close": 56,
+        "hold_bay": 52,
+        "advance": 68,
+        "hold_lane": 20,
+        "errors": {},
+        "failures": {}
+      },
+      "transfer": {
+        "n": 256,
+        "passed": 256,
+        "witnessed": 256,
+        "actions": 1176,
+        "desk": 392,
+        "look": 392,
+        "close": 108,
+        "hold_bay": 108,
+        "advance": 136,
+        "hold_lane": 40,
+        "errors": {},
+        "failures": {}
+      }
+    }
+  }
+}

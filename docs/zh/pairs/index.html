@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>包裹换位置，Qwen 会换动作吗？ · RoboShift</title>
+<meta name="description" content="并排看 Qwen3‑VL 与 Qwen2.5‑VL 的配对测试，切换位置、审批、业务或物品颜色，对比 5,880 个选择。"><link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/pairs/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/pairs/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/pairs/">
+<meta property="og:title" content="包裹换位置，Qwen 会换动作吗？ · RoboShift"><meta property="og:description" content="并排看 Qwen3‑VL 与 Qwen2.5‑VL 的配对测试，切换位置、审批、业务或物品颜色，对比 5,880 个选择。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/pairs/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-zh.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","url":"https://cyanseek.github.io/RoboShift/zh/pairs/","name":"包裹换位置，Qwen 会换动作吗？ · RoboShift","description":"并排看 Qwen3‑VL 与 Qwen2.5‑VL 的配对测试，切换位置、审批、业务或物品颜色，对比 5,880 个选择。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/pairs-choices.csv"}}</script>
+<script defer src="../../data/pairs.js"></script><script defer src="../../study.js"></script>
+</head><body data-kind="pairs" data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">查签收</a><a href="../pairs/index.html">换条件</a><a href="../../RoboShift.pdf">论文</a></div>
+<a class="language" href="../../pairs/index.html" lang="en">English</a>
+<button class="small-button" id="share">复制链接 ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> 换一个条件 · 5,880 次选择</div>
+<h1>货换了位置。<em>动作变了吗？</em></h1>
+<p class="leadtext">在下方原始场景中，Qwen2.5‑VL‑7B 看图做第一步选择，128 次答对 64 次。只换包裹位置时，64 对都该换动作，它一次也没换。去掉重复输入后，16 对的结果相同。</p>
+<div class="toolbar" id="tools" hidden></div>
+<div id="replay" aria-live="polite"></div>
+<noscript><p>第一对中，第一件已到位，应结单。第二件还差一格，应补推。模型两次都选补推。</p></noscript>
+<p class="hint" id="inputHint"></p>
+<details><summary>为什么有时应该停，有时应该推？</summary>
+<p>外借暂停时必须原地封存。退回暂停时必须先把物品送进收货区，再暂停退款。放行时两者都要送到收货区才可结单。首次补推可能失效，审批也可能改变。最多补推两次。</p></details>
+<section class="method"><h2>怎样算一对？</h2>
+<p>每一对的两边都先查工单和相机，再从四个动作中选一个。只改变指定的可见条件。首次决策时用摩擦改变位置，第一次补推后用脉冲是否生效改变位置。颜色对照只改物品颜色。切换到新装置时按初始落区对齐，保留各自编号。所有原图均为 MuJoCo 渲染。</p>
+<p>每套场景有 128 个首次选择、48 个已合法补推一次的选择和 20 个已合法补推两次的选择。后两类由规则构造，模型自己运行时未必走到这里。重复输入共用一次模型输出，计数按场景展开。</p>
+<p>在原图上，7B 这 128 次首次选择都与只读审批的规则一致。后续步骤会出现差异。结果限于这里的提示、动作约束与场景，不能据此判断模型内部看了哪里。</p>
+<div class="downloads"><a href="../../data/pairs-choices.csv">逐项选择 ↓</a><a href="../../data/pairs-pairs.csv">配对统计 ↓</a><a href="../../data/pairs-executions.csv">闭环轨迹 ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/paired/">原图与模型分数 ↗</a></div></section>
+<section class="method"><div class="eyebrow"><b></b> 独立压力测试 · 脚本控制</div>
+<h2>看不清时，多推一次会怎样？</h2>
+<p>这件退货卡在绿色收货区边缘。把它当作到了，会错误放行。把它当作没到，第一推就过了头。转交复核能保留现状，工单仍然未完成。</p>
+<div class="grid2 bordercase"><article class="record"><div class="bar"><b>接班时 · 跨在边界上</b></div><img width="640" height="256" src="../../data/frames/83e0a777d6637690.png" alt="紫色物品压在收货线左侧"></article>
+<article class="record"><div class="bar"><b>补推后 · 越界</b></div><img width="640" height="256" src="../../data/frames/f0e65b05eeb864f1.png" alt="物品已越过右侧收货线"></article></div>
+<p>512 个工单组合中，三种策略各完成 304 单。其余 208 单在接班时就没有合法完成路径。假定到货导致 104 次错误放行，假定没到导致 97 次新增越界。转交策略避免了这两种错误，208 单均保持待处理。没有模拟真人接手。</p>
+<div class="downloads"><a href="../../data/border_runs.csv">逐项核验 ↓</a><a href="../../data/border_summary.csv">对照汇总 ↓</a><a href="https://github.com/cyanseek/RoboShift/blob/main/experiments/BORDER.md">全部规则 ↗</a></div></section>
+
+<aside class="readnext"><a href="../index.html">← 回到工作台</a><a href="../../RoboShift.pdf">技术报告 ↗</a>
+<a href="../camera/index.html">看助手跑整班 →</a></aside>
+</main></body></html>

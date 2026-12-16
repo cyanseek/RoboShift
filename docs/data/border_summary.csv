@@ -1,0 +1,4 @@
+policy,n,passed,witnessed,failed,deferred,referred_after_error,wrong_entry,false_close,outside,outside_pulses,new_overrun,end_overrun,pulses,actions,actions_plus_referral,reachable
+as-bay,512,304,304,208,0,0,208,104,0,0,0,32,187,2097,2097,304
+as-lane,512,304,304,208,0,130,78,0,156,286,97,129,473,2825,2955,304
+refer,512,304,304,0,208,0,0,0,0,0,0,32,187,1889,2097,304

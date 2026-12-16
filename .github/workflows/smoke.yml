@@ -47,6 +47,22 @@ jobs:
         run: python -S -B -m experiments.inspection --check
       - name: Verify inspection budgets
         run: python -S -B -m experiments.budget --runs results
+      - name: Rebuild all minimum-cost policies
+        run: python -B -S -m experiments.ties --check
+      - name: Check camera sessions
+        run: python -B -S -m experiments.active_scores
+      - name: Check paired decisions
+        run: python -B -S -m experiments.evidence --check
+      - name: Check receiver boundary cases
+        run: python -B -S -m experiments.border --check
+      - name: Verify assisted shifts
+        run: python -B -S -m experiments.isolate_scores --check
+      - name: Check replay exports
+        run: python -B -S -m tools.studies --check
+      - name: Check movie transcripts and chapters
+        run: python -B -S -m tools.watch --check
+      - name: Check the full-shift interface
+        run: python -B integrations/shifts/test_shifts.py
       - name: Create isolated environment
         run: python -m venv .venv
       - name: Install pinned packages

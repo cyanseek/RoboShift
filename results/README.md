@@ -7,6 +7,11 @@ Start with the [interactive record](https://cyanseek.github.io/RoboShift/#operat
 | Did the signatures match the deliveries? | [Work](work/runs.csv) · [second layout](transfer/runs.csv) | Eight policies on 22 shifts per layout |
 | Can the controller tell which parcels stalled? | [Independent](independent/runs.csv) · [by station](station/runs.csv) · [shared](common/runs.csv) | Controlled changes to the receiver, with the public orders held fixed |
 | How many views are needed? | [Budgets](budget.json) | Exact enumeration and checks against the archived observations |
+| Was the final position checked? | [48 shifts](operators/series/) · [replay](https://cyanseek.github.io/RoboShift/camera/) | Three conversations, 16 shifts each, 192 image requests and 2,048 commands |
+| Which changes move the decision? | [5,880 choices](paired/choices.csv) · [300 comparisons](paired/pairs.csv) · [method](../experiments/EVIDENCE.md) | Distinct input counts and scenario counts. Color, position, workflow and approval tests |
+| What happens outside calibration? | [Three scripted controllers](../experiments/BORDER.md) | 512 handoffs per policy, with 208 unrecoverable at takeover |
+| Do duplicate shipments explain the failure? | [Journal, route and menu controls](isolated/) | 256 assignments, including 190 additional physical records |
+| How many optimal trees are there? | [All ties](handoff/ties.json) · [count and transfer](../experiments/TIES.md) | All 12 original optima checked on the second-change grid |
 | What did the assistants see? | [Session A](operators/north/shift.json) · [Session B](operators/south/shift.json) | Two complementary four-order runs, six camera views each |
 | Did the open models finish a whole shift? | [Summary](crew/summary.csv) · [every command](crew/runs.csv) · [program brief](crew/brief.txt) | 288 combinations, including a program written from the public instructions |
 | Can a model read the camera? | [Vision](vision.csv) · [labels and PNG hashes](vision/labels.json) | 48 paired images and 32 stress images |
