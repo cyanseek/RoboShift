@@ -78,6 +78,10 @@ python -m roboshift desk --open --lang zh
 | 一班操作重放 | `python -m roboshift run --task second-shift --out runs/check.json`，然后 `python -m roboshift replay runs/check.json` |
 | 无依赖运行 | `python -m roboshift handoff --case 11 --auto`，使用存档的物理轨迹和 SQLite 工单 |
 
+## 仓储机器人仿真能测到哪一步？
+
+同一个助手在电脑上处理工单，操作机械臂，调度移动机器人配送，最后核验签收。机械臂和底盘分别仿真，软件负责交接，不能用来测同一台移动机械臂一路运货时的滑落。[指点测试](experiments/pointing/)另查一件事，屏幕有延迟时，指着运动物体说“这个”，助手会选中哪一个？
+
 ## 三个分数各自说明什么
 
 * **签完**需要签单数量和版本正确。

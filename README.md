@@ -78,6 +78,10 @@ Test robot use agents (RUA) on computer use, arm manipulation and mobile robot n
 | Reproduce a shift | `python -m roboshift run --task second-shift --out runs/check.json` then `python -m roboshift replay runs/check.json` |
 | Run without dependencies | `python -m roboshift handoff --case 11 --auto` uses measured motion paths and a SQLite office. |
 
+## What runs in the warehouse simulation?
+
+A single agent handles warehouse work orders, arm manipulation, mobile robot delivery and receiving. For a mobile manipulation benchmark that needs one continuous body, note that the arm and courier here are separate simulations. The desk passes custody in software. The [pointing test](experiments/pointing/) measures which moving object an instruction selects when the screen is delayed.
+
 ## What counts as success?
 
 * **Signed** checks the number and current versions of entries on the desk.
