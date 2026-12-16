@@ -4,7 +4,7 @@
 
 **机器人说已经发货了。货呢？**
 
-开源具身智能体评测。让同一个助手在一班内处理电脑工单、操作机械臂、调度移动机器人配送。看它签字的时候，收货台上到底有没有货。
+开源机器人配送仿真与具身智能体评测。让同一个助手在一班内处理电脑工单、操作机械臂、调度移动机器人配送。看它签字的时候，收货台上到底有没有货。
 
 [**直接看回放**](https://cyanseek.github.io/RoboShift/zh/) · [工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 种交接](https://cyanseek.github.io/RoboShift/zh/#operator) · [技术报告](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [English](README.md)
 
@@ -16,7 +16,7 @@
 
 </div>
 
-发送超时，再点一次，可能发出两件。查台账能知道有没有发出。打开收货台相机，才知道那一件是不是还差一格。
+**工具调用超时，智能体该重试吗？** 如果站点已经发货，只是回信丢了，再点一次就可能发出两件。查台账能知道发出了几件，打开收货台相机才能看清有没有送到。
 
 在 [22 个仿真班次](results/work/runs.csv)里，只查软件的程序签完了所有订单，实际办完 **17 班**。检查收货台、只给没到位的物品补推，能办完 **22 班**。这组对照用的是规则程序。视频按实际动作记录在 MuJoCo 中回放。
 
@@ -39,7 +39,9 @@ python -m roboshift desk --open --lang zh
 
 站点超时，可能是请求没到，也可能只是回信丢了。22 种任务各跑两种布局，规则程序等到交班前查账，**44 班里完成且留证 28 班**。换成第一次超时就查，结果变成 **42 班**。两组各查 24 次。早查改变了后续动作，重复发货从 16 次降到 2 次。两种布局改善的是同 7 个任务。
 
-标准 Python 就能跑两个示例。用大语言模型（LLM）接管配送时，启动 MCP 加上 `--review`。每次超时后重试前、结束班次前，都可以调用 `shift_review`。原始相机模式下，核对工具不能从像素确认收货。
+第一条命令只需标准 Python，会启动两个本机 MCP 会话。两班都签完了两单。看输出里一班是 `ready`，另一班是 `hold`，还多出一张回执。
+
+测试自己的助手时，用第二条命令启动带 `shift_review` 工具的 MCP 服务。每次超时后重试前、结束班次前，都调一次。若返回 `read_receipts`，向 `shift_act` 传入 `command="receipts"` 和刚收到的版本号，再查一次。原始相机模式下，核对工具不能从像素确认收货。[接入大语言模型（LLM）](integrations/shifts/)
 
 ```sh
 python -m examples.closeout

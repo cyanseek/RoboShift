@@ -4,7 +4,7 @@
 
 **The robot says “sent”. Did the parcel arrive?**
 
-A robot delivery benchmark for computer use and robot use agents. One assistant handles desktop work orders, a robot arm and a courier in the same shift. Check every signature against the receiving camera.
+A robot delivery simulator and benchmark for computer use and robot use agents. One assistant handles desktop work orders, a robot arm and a courier in the same shift. Check every signature against the receiving camera.
 
 [**Watch now**](https://cyanseek.github.io/RoboShift/) · [Download the lab](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 takeovers](https://cyanseek.github.io/RoboShift/#operator) · [Paper](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [中文](README.zh-CN.md)
 
@@ -16,7 +16,7 @@ A robot delivery benchmark for computer use and robot use agents. One assistant 
 
 </div>
 
-A station times out. Retrying can send a second parcel. Reading the journal confirms what left the station. Only the receiving camera can show that the first parcel stopped short.
+**A tool call times out. Should the agent retry?** If the station sent the parcel and lost the reply, a retry can send a second one. The journal shows what left the station. The receiving camera shows whether it arrived.
 
 In [22 simulated shifts](results/work/runs.csv), a controller that checks only the software signs every order and completes **17 of 22** shifts. A controller that checks the receiver and advances only stalled parcels completes **22 of 22**. These are scripted policies on designed cases. The films replay recorded actions in MuJoCo.
 
@@ -39,7 +39,9 @@ Choose **One step** or start the controller. Change an order while the courier i
 
 A station can lose a request or just its reply. In 22 tasks across two layouts, a scripted agent finished **28 of 44** shifts with evidence when it checked the log at closeout. Checking at the first timeout brought that to **42 of 44**. Both policies used 24 log reads. The earlier check changed the next actions and cut duplicate releases from 16 to two. The same seven tasks improved in both layouts.
 
-Run both cases with standard Python. To help an LLM check a delivery, start MCP with `--review`. Call `shift_review` after each timeout before retrying and before finishing. In raw mode the reviewer cannot confirm arrival from pixels.
+Run both cases with standard Python. The first command starts two local MCP sessions. Both show two signed orders. Look for `ready` in one and `hold` with an extra receipt in the other.
+
+To test your own agent, use the second command to start the MCP server with the `shift_review` tool. Call it after a timeout before you retry and again before you finish. If it returns `read_receipts`, call `shift_act` with `command="receipts"` and the returned revision. Ask for a review again. In raw mode the reviewer cannot confirm arrival from pixels. [Connect an LLM](integrations/shifts/)
 
 ```sh
 python -m examples.closeout
