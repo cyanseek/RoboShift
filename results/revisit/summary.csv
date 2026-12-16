@@ -1,0 +1,5 @@
+split,policy,n,passed,documented,views,recoveries,drives,actions,collisions,mean_views,max_views,max_actions,revisits,distance_m,odometry_m,drive_seconds
+original,immediate,16,16,8,76,32,128,668,0,4.75,7,45,0,1099.49701,1099.49824,1790.72
+original,deferred,16,16,11,80,32,152,696,0,5.0,6,45,12,1294.04753,1294.04884,2102.24
+permuted,immediate,16,16,8,76,32,128,668,0,4.75,7,45,0,1099.20448,1099.20592,1849.6
+permuted,deferred,16,16,11,80,32,152,696,0,5.0,6,45,12,1293.74349,1293.74512,2161.36

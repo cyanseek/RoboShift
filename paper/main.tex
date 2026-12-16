@@ -1,7 +1,7 @@
 \manualtitle
 {\centering\large\bfseries Abstract\par}
 \begingroup\leftskip=18pt\rightskip=18pt
-A station times out after sending a parcel. A journal entry confirms release. Did the parcel arrive? We introduce \name{}, a simulation benchmark coupling a versioned work queue to a robot arm, courier and receiver. A controller that relies on software alone obtains all signatures in 22 shifts but completes only 17. Varying four receivers produces sixteen shifts indistinguishable without inspection. A policy without receiver feedback can complete at most one. A program written from the public task description attains the exact caps on completion at three inspection budgets. An open-weight model signs every order but completes no shift on the same grid. When a second operator takes over, rechecking approval and location raises a rule controller from 92 to 128 successes in 128 cases. Two equally inexpensive policies diverge when approval can change again. We release the simulations, operator interfaces and records for checking both outcomes and the evidence acquired before signing.
+An agent can sign for a parcel that never arrived. It can also inspect the right camera and take the same action wherever the parcel is. We introduce \name{}, a simulated workplace where an operator handles work orders, a robot arm and a courier. We measure completion, evidence available at signing and decisions on matched inputs. We derive the minimum mean number of inspections for joint completion and evidence targets. In a four-parcel example each target alone fits a budget of 32 inspections across 16 shifts. Meeting both requires 33. In a takeover task, twelve decision trees tie on completion, documentation and cost. A second approval change separates them by 16 jobs out of 256. With images, Qwen2.5-VL-7B changes its first action on all 48 approval pairs that require a change but gets both sides right on none. It selects the same action across every matched change of position. We release the simulator, complete decision records and tests for these distinctions.
 \par\endgroup
 
 \section{Introduction}
@@ -11,20 +11,20 @@ The answer matters as agents acquire both computer and robot interfaces. A user 
 
 Consider two receipts with the same contents. On one belt the sample settled in the bay. On the other it stopped one position short. A database lookup cannot distinguish the two. A camera can. Now consider two identical images of an item waiting in a lane. An outgoing loan on hold must remain in place, while an incoming return on hold still needs secure storage. Neither the camera nor the fact that the last operation ran determines the correct disposition.
 
-Existing evaluations have made it possible to study integrated web and physical tasks~\cite{hong2025embodied}, robot work across a day~\cite{deng2026rde}, and continuous correction with environmental checks~\cite{bai2026linkagent}. We focus on a measurement question within that setting. Can a benchmark tell when a particular observation was necessary, and can it distinguish that necessity from a rule requiring documentation?
+Existing evaluations have made it possible to study integrated web and physical tasks~\cite{hong2025embodied}, robot work across a day~\cite{deng2026rde}, and continuous correction with environmental checks~\cite{bai2026linkagent}. That leaves a question of measurement. What does finding a camera call in a successful trace tell us about the decision?
 
-We study both questions by giving an operator a small number of ways to learn what happened. The operator can query a station, inspect a receiver and ask for the current version of an order. Each request uses one action. Failing to ask can lead to duplicate deliveries, missed arrivals or a decision that was appropriate when the previous operator left and is no longer permitted.
+There are three distinct questions. Could a policy have succeeded without the observation? Did the operator collect it before committing to the decision? If we change its content and keep the rest of the input fixed, does the operator choose the right action on both sides? A read can establish the second property even when neither of the others holds.
 
 \newpage
-\fig{fig:shift}{shift}{\textbf{One order from a two-order simulated shift.} Numbers identify selected steps of a recorded run. The outlines mark parcel and bay in this figure only. A scripted edit changes the destination at step 4. The journal rules out a second release. Only the receiver view reveals the shortfall. After one advance and a second inspection, the operator returns the reusable kit and signs. The three scenes exchange custody in software.}
+\fig{fig:shift}{shift}{\textbf{One order from a simulated shift.} Numbers identify steps in \texttt{desk-a/shift-03}. The outlines mark parcel and bay in this figure only. A scripted edit changes the destination at step 4. The journal rules out a second release. Only the receiver view reveals the shortfall. After one advance and a second inspection, the operator returns the reusable kit and signs. The three scenes exchange custody in software.}
 
-We address this question by making the available evidence an experimental variable. We first keep a whole shift intact. One assistant manages an order table, an arm, a courier and a receiving station. The system accepts signed statements even when those statements are wrong. This lets us count cases in which the desk appears complete while the physical work is unfinished. The audit also checks when a receipt or observation became available.
+We vary the available evidence while keeping the rest of a shift intact. One assistant manages an order table, an arm, a courier and a receiving station. The system accepts signed statements even when those statements are wrong. This lets us count cases in which the desk appears complete while the physical work is unfinished. The audit also checks when a receipt or observation became available.
 
 Next, we build sets of shifts for which the same decisions must fail somewhere unless the operator obtains additional information. In four consecutive deliveries, the destinations and release responses remain fixed while each item can stop in one of two places. With at most two inspections per run, the best controller can complete four of the sixteen shifts. With the same number of inspections \emph{on average}, a deterministic controller can complete six. This gap changes how aggregate sensor-use statistics should be read.
 
-Finally, we give an assistant a partially finished job and make the previous operator's note unreliable. The office may reverse approval. A commanded belt move may fail. We vary these events independently, reuse measured physical transitions, and evaluate both handwritten controllers and language models. This gives us separate interventions on physical evidence, permission and the interface used to request them.
+For a partially finished job, an assistant inherits a note from the previous operator. Permission may have changed and the last movement may have failed. We vary these events independently, then present pairs of decisions that differ in one visible condition. The model can fail the pair even when it changes its answer. For example, a rule that always advances a cleared package reacts to approval changes while making a mistake whenever a cleared package has already arrived.
 
-\head{Contributions.} We provide (i) a runnable shift with three levels of evaluation and recorded simulator traces, (ii) an exact inspection-cost calculation with achievable policies on a controlled family of shifts, and (iii) a takeover test that distinguishes unnecessary reads, incorrect actions and stale business decisions. Figure~\ref{fig:shift} shows the trace behind the opening example. All quantitative results below are on simulated or replayed tasks. The task counts describe finite designs.
+\head{Contributions.} We provide an executable test of software and physical commitments, exact joint inspection costs for a family of independent deliveries, and matched decisions with controls that ignore one source. We enumerate every minimum-cost takeover tree on the original task before grouping their behavior on transfer. All counts below describe finite designs in simulation.
 
 
 \tab{tab:questions}{\textbf{What would settle the question?} A successful check concerns only its own part of the job. The last column names a mistake still possible after that check.}
@@ -41,24 +41,24 @@ May the order be closed? & Approval record & The item may still be in the lane.\
 \newpage
 \section{Related work}
 \head{Work on a screen and in a workspace.}
-TheAgentCompany evaluates office tasks using applications and simulated coworkers~\cite{company2025}. REAL studies reproducibility through deterministic replicas of websites~\cite{real2025}. Longer-running simulations expose inventory and coordination failures across decisions~\cite{backlund2025vending,ma2026orgworld}. Embodied Web Agents already interleaves decisions on the web with navigation and physical tasks~\cite{hong2025embodied}. ROSWORLD, TARSphere and ICLWorld study different ways to combine digital interfaces with embodied environments or agents~\cite{ma2026rosworld,xu2026tarsphere,liu2026iclworld}. In our simulated workplace a valid entry can refer to an obsolete instruction, a duplicate operation or an item that never arrived.
+TheAgentCompany evaluates office tasks using applications and simulated coworkers~\cite{company2025}. REAL studies reproducibility through deterministic replicas of websites~\cite{real2025}. Longer-running simulations expose inventory and coordination failures across decisions~\cite{backlund2025vending,ma2026orgworld}. Embodied Web Agents already interleaves decisions on the web with navigation and physical tasks~\cite{hong2025embodied}. ROSWORLD, TARSphere and ICLWorld study different ways to combine digital interfaces with embodied environments or agents~\cite{ma2026rosworld,xu2026tarsphere,liu2026iclworld}. We allow the desk to accept a signature even if the wrong item went out.
 
 \head{Robot use over time.}
-RoboCerebra and RoboDojo evaluate manipulation over different task structures and platforms~\cite{robot2025,chen2026robodojo}. RobotWorld evaluates agents across embodiments~\cite{yang2026robotworld}. Fast-RUA, Robodive and skydive-RUA address the timing of visual interaction and control~\cite{guo2026fastrua,opendcai2026robodive,roboparty2026skydive}. Our actions are serialized skills. The interface allows changes between skills and makes no claim about servo-rate interruption. Robot Daily Exam maintains state across a working day and studies longer-term adaptation~\cite{deng2026rde}. LinkAgent handles evolving requests and cross-checks semantic and environmental evidence~\cite{bai2026linkagent}. MAGMA-Bench includes execution failures and changing tasks~\cite{bernat2026magma}. RoboDeliberator tests how agents combine information gathering and verification~\cite{deliberator}.
+RoboCerebra and RoboDojo evaluate manipulation over different task structures and platforms~\cite{robot2025,chen2026robodojo}. RobotWorld evaluates agents across embodiments~\cite{yang2026robotworld}. Fast-RUA, Robodive and skydive-RUA address the timing of visual interaction and control~\cite{guo2026fastrua,opendcai2026robodive,roboparty2026skydive}. Our operator can revise a request between skills. Robot Daily Exam tracks work across a day~\cite{deng2026rde}. LinkAgent handles evolving requests and cross-checks semantic and environmental evidence~\cite{bai2026linkagent}. MAGMA-Bench includes execution failures and changing tasks~\cite{bernat2026magma}. RoboDeliberator tests how agents combine information gathering and verification~\cite{deliberator}.
 
 \head{Recovery and verification.}
-After a write times out, whether to retry depends on what happened at the destination. LIMBO separates the agent, harness and tool contract, including readback and duplicate effects~\cite{li2026limbo}. Fault-injection studies also examine independent target-side checks and verification before retries~\cite{xu2026idempotency,trofimov2026anomalies,mansoor2026verified}. In physical workflows a second ambiguity remains after a successful journal lookup. An actuator can have run without achieving the requested spatial relation. Industrial integration and robot recovery studies demonstrate the importance of linking workflow state to the physical operation~\cite{mronga2024marlin,kang2026recovery,tang2026mission}. EmbodiedMonitor measures self-assessment during a task~\cite{monitor}. RoboVerify studies takeover after policy failures~\cite{roboverify}. We can keep a release receipt fixed while changing either physical arrival or permission to proceed.
+After a write times out, whether to retry depends on what happened at the destination. LIMBO separates the agent, harness and tool contract, including readback and duplicate effects~\cite{li2026limbo}. Fault-injection studies also examine independent target-side checks and verification before retries~\cite{xu2026idempotency,trofimov2026anomalies,mansoor2026verified}. In physical workflows a second ambiguity remains after a successful journal lookup. An actuator can have run without achieving the requested spatial relation. Industrial integration and recovery studies link workflow state to physical operations~\cite{mronga2024marlin,kang2026recovery,tang2026mission}. EmbodiedMonitor measures self-assessment during a task~\cite{monitor}. RoboVerify studies takeover after policy failures~\cite{roboverify}. VIGIL distinguishes world completion from a correct terminal report~\cite{vigil}. We also check which observations preceded each signature and whether decisions respond correctly to paired changes in their content.
 
 \head{Choosing observations.}
-Planning under uncertainty couples sensing and action~\cite{kaelbling2013belief}. Recent work asks when a robot should query a person or collect another view~\cite{park2026query,barros2026perception}. We enumerate the assignments a policy can cover under two definitions of a read budget. This also separates an observation that resolves uncertainty from one that documents a deterministic consequence.
+Planning under uncertainty couples sensing and action~\cite{kaelbling2013belief}. Recent work asks when a robot should query a person or collect another view~\cite{park2026query,barros2026perception}. Direct sum and product results relate queries to success on repeated problems~\cite{blanc2026direct,blais2025direct}. Our local binary task charges both information and confirmation. The same view can document a movement whose outcome was already determined.
 
 \head{Interpreting a score.}
-Reliability depends on the distribution of failures and the chosen evaluation protocol~\cite{rabanser2026reliability}. Analyses of robot-use evaluations call attention to information available to a controller and the tools provided by its harness~\cite{openrua2026revisiting}. We vary access to raw views and calibrated readings in separate experiments.
+Reliability depends on the distribution of failures and the chosen evaluation protocol~\cite{rabanser2026reliability}. Analyses of robot-use evaluations call attention to information available to a controller and the tools provided by its harness~\cite{openrua2026revisiting}. RUIBench varies action abstractions and interaction formats across manipulation tasks~\cite{ruibench}. Here the same release can lead to two outcomes. We change the requested evidence and isolate effects of the command menu.
 
 \section{A shift with software and physical consequences}
-A shift begins with a set of orders in SQLite. Each order specifies an identifier, revision, kit, destination, issue step and cancellation state. Four colored kits occupy four shelf slots. Two bays provide staging space. The courier starts empty at the dock. A staging order asks the operator to leave the kit in a specified slot and scan it. A service order asks the operator to take a kit to a branch, dispense one sample and restore the kit. These obligations interact. A kit needed for one delivery can occupy a slot needed by a later order.
+A shift begins with a set of orders in SQLite. Each order specifies an identifier, revision, kit, destination, issue step and cancellation state. Four colored kits occupy four shelf slots. Two bays provide staging space. The courier starts empty at the dock. Staging orders require a kit in a specified slot and a scan. Service orders require taking a kit to a branch, dispensing a sample and restoring the kit. One delivery can occupy a slot needed by a later order.
 
-An operator can issue commands through a terminal, a browser or a tool server. In the browser the user can select a kit and dictate a destination. This produces a draft linked to an order revision. Only a confirmed edit changes the database. The experiments below use scheduled edits for repeatability.
+The terminal, browser and tool server share the same commands. In the browser, pointing and speech produce a draft. Only a confirmed edit updates the database. We schedule edits for repeatability.
 
 \newpage
 \subsection{Observation and action boundary}
@@ -104,7 +104,7 @@ Fixed plan, retry &12&9&9&0&35&378\\
 Current plan, retry &22&14&14&0&33&376\\
 Fixed plan, read on timeout &12&12&12&14&39&391\\
 Current plan, stop on timeout &10&10&10&0&16&240\\
-Current plan, software only &22&17&3&14&0&347\\
+Current plan, receipts only &22&17&3&14&0&347\\
 Current plan, advance all &22&4&3&14&0&379\\
 Inspect and query before and after &22&22&22&87&37&462\\
 Inspect and query on timeout &22&22&22&14&37&389\\
@@ -115,14 +115,14 @@ Inspect and query on timeout &22&22&22&14&37&389\\
 Reading the latest plan and retrying blindly raises the signature count from 12 to 22. Eight shifts still fail the outcome check. Across the 22 shifts this policy incurs nine excess services. Looking up releases on a timeout prevents this error for our synchronous journal. A delayed commit would require a different protocol.
 
 \head{The value of the physical observation.}
-The software-only policy honors revisions and reconciles uncertain writes. It obtains the correct service multiset in every shift. Nevertheless, five shifts each end with a sample short of its destination. Applying a belt advance to every release makes matters worse. It pushes 27 samples past their target and only four shifts complete. Reading the receiver and advancing only pending samples completes all 22 shifts. The policy spends 37 inspections and five advances beyond the software-only baseline. Its 42 additional commands account for the entire gap between 347 and 389.
+The receipts-only policy uses arm and cart feedback, honors revisions and reconciles uncertain writes. It skips the receiver. It passes 14 of 19 shifts with deliveries, documenting none. Its three documented shifts involve only staging or handoff. Advancing every release instead pushes 27 samples past their target and only four shifts complete. Inspecting each receiver and advancing only stalled samples completes all 22 shifts. The additional 37 inspections and five advances explain all 42 extra commands.
 
 The largest query count in Table~\ref{tab:work} comes from checking the journal both before an attempt and after a receipt or timeout. It makes 41 pre-action queries and 46 post-action queries. Stripping journal queries from this sequence and from the timeout-only policy gives identical commands for each shift. A comparison against a post-action query alone would save just 32 queries on this path, compared with the observed difference of 73 against the two-sided baseline. The accounting matters because querying a synchronous table is cheap relative to driving a cart.
 
 \section{How many inspections are necessary?}
 The standard suite mixes several kinds of failures. To isolate the role of a receiver view, we keep four orders fixed, alternate East and West, and bind a pair of friction settings to each kit. Let $z_i=1$ denote the setting that stops sample $i$ in the lane, and $z_i=0$ the setting that takes it into the bay. We enumerate all $2^4$ assignments. The release receipts in positions one and three are hidden by post-commit timeouts. A journal check reveals the same information in every assignment given the same actions.
 
-Each operator starts without case labels, timing information or memory from other episodes. A local \texttt{inspect} returns the calibrated zone for one sample. An advance has the same public acknowledgment regardless of the outcome. We bind the settings to kits so visiting in a different order cannot resample an easier condition. The action budget increases to 64 to accommodate all four services.
+The controllers in the budget analysis start each shift without case labels, timing information or cross-shift memory. A local \texttt{inspect} returns the calibrated zone for one sample. An advance has the same public acknowledgment regardless of the outcome. We bind the settings to kits so visiting in a different order cannot resample an easier condition. The action budget increases to 64 to accommodate all four services.
 
 \newpage
 \tab{tab:inspect}{\textbf{Four-service shifts.} A quota policy reads only the first $b$ releases, assumes unobserved arrivals, and assumes any attempted recovery succeeds. The site and shared policies reuse the first observation per branch and across branches, respectively. Totals cover the 16 assignments.}
@@ -146,19 +146,47 @@ Both full initial inspection and confirmation after each recovery achieve 16 out
 \fig{fig:budget}{budget}{\textbf{A hard cap and an average cap buy different coverage.} Each point is the maximum number of successes among 16 assignments for a deterministic controller. The curves use the same four services and count every inspection, including confirmations. Lines connect integer budgets.}
 
 \subsection{Hard budgets and average budgets}
-\head{Proposition 1.} Suppose that the only observation depending on hidden assignment $z\in\{0,1\}^k$ is a local inspection of one coordinate. Each successful shift requires exactly the advance vector $z$. With a hard cap of $b$ inspections, a controller can complete at most $\min(2^k,2^b)$ assignments. If every assignment is equally likely, this bounds the success probability by $\min(1,2^{b-k})$.
+\head{Proposition 1.} Given the public history and next command, only a local inspection can reveal an unseen bit of $z\in\{0,1\}^k$. Completion requires advance vector $z$. For each fixed random tape a controller using at most $b$ inspections completes at most $\min(2^k,2^b)$ assignments. The uniform success probability is at most $\min(1,2^{b-k})$.
 
 \head{Proof.}
-Fix the controller's random bits. After any public history, an inspection of a particular sample has at most two possible responses because its state is a function of one bit and the known action history. All other responses are fixed given that history. A decision tree with at most $b$ binary branches on a path has at most $2^b$ leaves. At each leaf the issued advance vector is fixed and can match at most one assignment. Averaging over the controller's random bits preserves the probability bound. Inspecting the first $b$ samples and assuming arrival elsewhere attains it for $k=4$ in Table~\ref{tab:inspect}. \hfill$\square$
+Fix the controller's random bits. After any public history, an inspection of a particular sample has at most two possible responses because its state is a function of one bit and the known action history. All other responses are fixed given that history. A decision tree with at most $b$ binary branches on a path has at most $2^b$ leaves. At each leaf the issued advance vector is fixed and can match at most one assignment. Averaging over the controller's random bits preserves the probability bound. Inspecting the first $b$ samples and assuming arrival elsewhere attains it for $k=4$ and $b\le4$ in Table~\ref{tab:inspect}. \hfill$\square$
 
 \head{Witnesses.}
 With $j$ pending samples, the audit requires $k$ final inspections and $j$ diagnoses before advancing. Thus at most $\sum_{j=0}^{\min(k,b-k)}{k\choose j}$ assignments can have witnessed completion, with an empty sum for $b<k$. Inspecting every release, confirming every recovery, and stopping at the cap attains the count here. With four inspections a policy can therefore complete sixteen assignments, yet at most one can have all required witnesses.
 
 \newpage
-\head{Average cost.}
-An average allows the controller to spend more inspections on selected branches. At mean two, inspect the first item. Inspect the second only if the first was pending. Inspect the final pair only if both previous items were pending. Guess arrival for all uninspected items. This policy uses $16+8+2\cdot4=32$ inspections and wins $1+1+4=6$ assignments. The hard cap allows four. Appendix~\ref{app:budget} derives the integer optima and checks attainability against recorded public histories. Figure~\ref{fig:budget} shows that all sixteen witnessed completions require eight inspections in the worst case, or six on average. This optimum at mean two is for deterministic policies. If a planner may randomize and the mean also averages over its own coin flip, inspecting everything on half the shifts and nothing otherwise yields 8.5 expected successes. It violates the hard cap of two.
+\subsection{How much does documentation cost if every parcel must arrive?}
+The optima in Figure~\ref{fig:budget} answer separate questions. At mean two, a deterministic policy can complete six assignments. It can also obtain two witnessed completions if that is its only objective. Achieving both would take at least 33 inspections, exceeding the allowance of 32. A reader who interprets both curves as one policy overstates what an operator can achieve.
 
+Suppose $k\ge 1$ independent fair bits determine the required advances. Each first view reveals one bit. No other channel reveals information about an unseen item. A correct advance is reliable. An operator can guess arrival for any unseen item and has enough commands to finish. Under \emph{immediate} confirmation, diagnose and confirm each recovery before the next first view and before signing. Missing a check forfeits only the witness. Under \emph{deferred} confirmation the operator may revisit samples and sign after all first views. Count every inspection, even on failed shifts.
 
+\head{Theorem 2 (joint inspection cost).}
+Require completion and witnessed completion probabilities at least $p$ and $w$, respectively, with $p,w\in[0,1]$. Include the policy's independent random choices in the average. Set $u=2^{-k}$ and $\rho=\max\{w,(p-u)/(1-u)\}$. The least mean number of inspections is
+\[
+                 B_k(p,w)=\rho\,[k+f(w/\rho)]
+\]
+with value zero at $\rho=0$. Here $f(y)$ is the mean confirmation cost of documenting at least a fraction $y$ of assignments on a pass that inspects all items. For immediate confirmation interpolate linearly through $(0,0)$ and $(2^{j-k},j2^{j-k}/2)$ for $j=0,\ldots,k$. Under deferral take the fraction $y$ of strings with fewest ones, splitting ties at the boundary, and sum their Hamming weights divided by $2^k$.
+
+A policy can attain this cost by making a full pass with probability $\rho$ and guessing arrival everywhere otherwise. Why can stopping partway through a shift never improve this mixture? For each pair of rewards for completion and documentation, a backward induction shows that either stopping immediately or reading every remaining item suffices. Appendix~\ref{app:joint} gives the proof. Appendix~\ref{app:integer} gives an integer construction for deterministic operators. It uses $k$ recurrence steps in the immediate case.
+
+\tab{tab:joint}{\textbf{Maximizing documentation under a completion requirement.} Four items, 16 equally likely assignments. Entries count witnessed completions at the specified mean budget, in expectation for a randomized policy. The last column optimizes only documentation.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Policy & Mean budget & Required $P$ & Immediate & Deferred & $W$ alone\\
+\midrule
+Deterministic &2&6&1&1&2\\
+Deterministic &5&16&8&11&12\\
+Randomized &5&16&9.6&11&13.33$\ldots$\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{The value of a return trip.}
+With four parcels and a budget of five on average, checking every release costs 64 of the 80 available inspections. An immediate policy can confirm the last three items only on the branch where the first arrived. This yields eight witnesses at a cost of 76. If all four outcomes are known before deciding whether to revisit, spending the remaining sixteen inspections on the four single-stall and six double-stall assignments documents eleven shifts including the all-arrived case. The model charges views. A route can make deferral expensive or infeasible.
+
+\head{Can the courier do it?}
+For this test we require on-site signatures, unlike Figure~\ref{fig:shift}. Fix the original alternating queue and require all 16 shifts to pass. Immediate confirmation yields eight witnesses at 76 views. Settling open orders on the last routine stop at each site gives ten at 79 views, still with zero extra trips. At 80 views, eleven witnesses require at least six extra trips. A selective schedule achieves this in 1,196.8\,m. Waiting for every reading before deciding when to sign recovered orders takes twelve extra trips and 1,294.0\,m. We verify all four routes in simulation (Appendix~\ref{app:routes}).
+
+\newpage
 \subsection{Can a controller attain the bound on a complete shift?}
 An independent GPT-6.3 Astra session received a description of the public observations, actions, objective and uncertainty in a release. We asked it to write one Python controller for three budgets. It did not see the evaluator, run the shifts or receive any scores. The resulting program must issue every movement, read and signature with its arguments.
 
@@ -189,8 +217,13 @@ The program checks the journal on timeouts and gives priority to the first inspe
 
 The 7B model signs all orders but repeats both timed-out visits in every shift. No inspection budget can undo a duplicate. At cap four the 4B model uses every camera view in the original layout, yet pushes sixteen samples beyond the target. On the permutation it avoids duplicates entirely but still completes no shift. Appendix~\ref{app:crew} gives the interface and physical replay checks.
 
-\head{A failure on a shift with no stalled samples.}
-On the original all-arrived shift at cap two, the 7B model visits East with the first kit and receives a timeout. It immediately visits again and signs the order against the second receipt. At West it repeats the same sequence. It returns all four kits, signs each order against an existing receipt and finishes after 35 commands. There are six parcels for four orders. A controller that resolves the timeouts via the journal can complete this particular shift without using the camera at all.
+\head{Preventing duplicates.}
+At cap four we force a journal check on timeout. The 7B model now makes zero duplicate shipments on both layouts but completes just the all-arrived assignment on each. It issues no recovery. The 4B model still completes none. Automating the route and leaving decisions at the station to the models preserves the duplicate and completion counts. Other totals change. For example, 4B uses 64 views on the original layout, up from 60. Reversing the remaining menu changes the 7B model's recovery count from zero to 16 on the original layout and from zero to 48 on the permutation. It still completes one shift per layout. Appendix~\ref{app:assist} reports all four interventions.
+
+\head{An operator requesting raw images.}
+Three GPT-6.3 Astra conversations handled the same 16 original shifts at caps two, four and eight, one cap per conversation. Camera calls returned raw PNGs. The three sessions completed 4, 16 and 16 shifts, of which 0, 1 and 16 had all required witnesses. Thus the counts match the synthesized program. Each conversation persisted across shifts, unlike the policies in the bound. These cooperative sessions illustrate attainable behavior with another interface. They cannot isolate a causal effect of the cap.
+
+The camera sessions issued 2,048 commands and requested 192 images. On the fourth delivery of shift one all three operators signed. The first had left it short of the bay without looking. The second recovered it, and only the third also verified arrival. Appendix~\ref{app:external} gives the observation and signature times.
 
 \newpage
 \section{What changes when the next operator takes over?}\label{sec:takeover}
@@ -212,7 +245,7 @@ When the controller consults both sources initially but assumes a successful mov
 \head{When to read.}
 We search over policies that know the task family and see only the workflow and requested readings. Subject to completing every case, a minimum-cost tree spends 516 commands. It has witnesses for 92 cases. Requiring all witnesses costs 588 commands. The tree can postpone checking a refund for an incoming return until after moving it. It can also infer that a second advance succeeds and leaves approval unchanged. These two savings have different consequences.
 
-Allowing a second independent approval change doubles the grid. Two trees tied on all original totals now complete 236 and 252 of 256 cases. Delaying the approval query on returns prevents sixteen errors at no extra cost. Four loan decisions still fail. Eight additional reads eliminate those errors. Appendix~\ref{app:plan} proves the transfer limit.
+We enumerate all twelve optimal command trees on the original task. All tie on cost, success and witnesses. A second independent approval change doubles the grid. Eight trees now pass 236 cases and four pass 252. The latter delay checking a return until it is secured. All fail four loans. Eight extra reads restore full completion. Appendix~\ref{app:plan} gives the count and transfer bound.
 
 \section{Model experiments}
 We evaluate open-weight instruction models from the Qwen2.5-VL and Qwen3-VL families~\cite{qwen0,qwen1} as controllers for the takeover decision. A prompt specifies the business rule, possible commands, prior command names, current readings, remaining budget and number of advances. The model selects a command on each turn by greedy decoding. An inspection returns the raw overhead image or an estimate computed from the same image. For the latter the gauge maps pixels to a lane, bay or unknown reading. It cannot consult the office, issue a command or read hidden simulator positions.
@@ -238,7 +271,7 @@ Rules, refresh both &--&128 (48)&--&--\\
 \end{tabular*}\par}
 
 \head{The operation after the read.}
-With raw images the 7B model completes four of the 48 cases requiring a move and 36 of the other 80. With the gauge the counts are eight and 48. A rule reading only position completes the same total as the 7B model with the gauge, with three times as many successes requiring a move. Applying either workflow rule to every job gives 108 successes, with different errors (Appendix~\ref{app:controls}).
+With raw images the 7B model completes four of the 48 cases requiring a move and 36 of the other 80. With the gauge they are eight and 48. A rule reading only position completes the same total as the 7B model with the gauge, with three times as many successes requiring a move. Applying either workflow rule to every job gives 108 successes, with different errors (Appendix~\ref{app:controls}).
 
 Automatic image refresh gives the 7B model all witnesses for its 32 successes, down from 40 successes with 36 witnesses. It never tries to move. Restricting attention to evidence among successful decisions would make this change look beneficial.
 
@@ -260,31 +293,67 @@ Under grammar alone the 2B model with images exhausts the budget on every case. 
 \head{Blocking the third attempt.}
 We repeat decoding with that command removed after the second advance. With images and no repeated reads the 2B model now completes eight cases. Requiring both reads raises the 3B image result from zero to twenty against its corresponding unrestricted condition. The 7B counts are unchanged. Earlier misplaced advances still have consequences. A limit on the number of actions cannot check the physical preconditions for the first one.
 
-We also supply the initial readings in a fixed order and score only the next business decision. With images the 7B model is correct in 64 cases, and with the gauge in 80. This isolates the first choice from all subsequent moves and updates. Appendix~\ref{app:crew} describes both controls.
+An agent forced to look can still act independently of the image. We therefore hold the request order fixed and ask whether changing a reading changes the decision in the right way.
 
 \newpage
-\section{Scope, external checks and limitations}
-\head{Interactive assistants.}
-Two assistants each completed nine orders over five fixed shifts in 75 commands. One GPT-6.3 Astra session used a command client. A second session used a text relay configured for Gemini in Antigravity. We could not independently verify its backend. Both received calibrated observations in the same order. A script could memorize which items to move and still collect all required inspection events. These checks establish interface usability only.
+\subsection{When the evidence changes, does the decision follow?}\label{sec:pairs}
+Give the controller a current office decision and receiver view in that order. Restrict decoding to the four business actions. This fixes the observation schedule. We change the visible location, office decision or workflow and ask for the next action on each side independently. We count switches and cases where \emph{both} actions are correct. A switch alone can reflect the wrong rule.
 
-For a stronger demonstration, we assigned complementary friction vectors $0110$ and $1001$ to two separate GPT-6.3 Astra sessions. They saw the same instructions and the same public responses for the first five actions. Each receiver inspection returned an unlabelled PNG. The rest of the state, including arm slot estimates and courier telemetry, remained structured. Each assistant inspected six frames and completed four orders in 43 commands. One advanced items two and three. The other advanced items one and four. These cooperative local sessions were not isolated competitions. Results from two runs cannot establish a model ranking.
+\fig{fig:pairs}{pairs}{\textbf{The parcel moves. The action stays fixed. Only one side is right.} In a cleared loan the operator should close the order if the item has arrived and advance it otherwise. The 7B model with images makes the same choice as a controller that reads only the approval. Both images are unmodified inputs apart from the white outlines added here. The gauge condition receives only the zone as its position input.}
 
-\head{An external state record.}
-We applied an offline reader to the published Open-RMF multi-dropoff example and its event log~\cite{rmf}. Kitchen pickup is complete, but neither destination has established receipt. The schema scopes event identifiers to a phase. An intentionally faulty reader that retains the first occurrence of each numeric identifier reduces 24 events to 15 and assigns the wrong status to eight occurrences. Joining by task, phase and event avoids that error. The example illustrates why a delivery claim must identify the correct event. It is an interface test on a published snapshot. We have no measurements from a live fleet.
+\tab{tab:matched}{\textbf{Initial decisions and complete takeovers.} The three middle columns count pairs in which both actions are correct, among pairs requiring different actions. The final column counts jobs solved by repeating the fixed reads and following the controller's own action until completion or the first irreversible error. All columns refer to the original fixture set.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& First action & Position & Approval & Workflow & Complete\\
+Controller & /128 & /64 & /48 & /16 & /128\\
+\midrule
+2B or 3B, image &48&0&0&0&0\\
+7B, image &64&0&0&0&48\\
+7B, gauge &80&32&16&0&64\\
+\midrule
+Always advance &48&0&0&0&0\\
+Approval only &64&0&0&0&40\\
+Position only &80&32&0&0&56\\
+Both sources with workflow &128&64&48&16&128\\
+\bottomrule
+\end{tabular*}\par}
 
-\head{What the tests leave open.}
-The simulated arm has a small, calibrated vocabulary of colors and slots. The cart uses a known map and engineered navigation. The receiver has a fixed camera. On a wider set of 32 receiver conditions the geometric reader classifies all positions according to our three-way decision criterion, yet only 19 cases can be completed by the tested one-advance rule. Thirteen yield uncertainty. A reader can be correct about its uncertainty and still leave the user's job unfinished.
+With RGB input, choosing \texttt{advance} on clearance and \texttt{hold\_bay} on hold reproduces all 128 first choices of Qwen2.5-VL-7B. The model never switches across 64 position pairs. It switches on all 48 approval pairs requiring a change but never gets both sides right. It also switches on all 16 approval pairs where the correct action stays fixed. With the gauge it switches in every position pair and solves 32. The smaller models always advance on the initial images. This makes the cost of a wrong commitment visible. The 7B image policy advances outside the lane in 32 closed-loop jobs. With a calibrated zone this count falls to zero, but 64 cases still fail.
 
-The limited action set also restricts recovery. There is no way to recall a sample sent to the wrong branch, appeal a disputed approval or ask a person to resolve an unknown position. The takeover controller observes a finite transition bank at decision boundaries. It cannot change the motor waveform or watch an intermediate contact. The two workflows use explicit rules designed for this test. Extending either to a real organization would require its own authority, custody and exception policies.
+Only 16, 12 and 4 distinct input pairs underlie the three RGB comparisons (4, 3 and 1 with the gauge). In 15 of 16 location pairs the relative first-token scores change even though the selected command stays fixed. The approval-only rule matches 24 of the 48 reference decisions after one attempted advance and none of the 20 after two. A rule using approval and the attempt count reproduces all 196 decisions on each of three grids. We identified these patterns after examining the data. Appendix~\ref{app:pairs} separates the reference decisions from the model's own trajectories. The results concern behavior and cannot establish what the model recognized.
 
-\head{Evidence available for checking.}
-The original 528 shift records contain 12,744 commands. The full-shift controls add 187 records, separate from the assistant sessions. The 39 takeover conditions generate 4,992 policy histories using the same 16 physical trajectories. Model queries with identical inputs share cached replies. The archive includes these replies and decision scores for reconstructing the tables. The counts measure coverage of a design. Shared observations preclude treating them as independent trials of a deployed system.
+\newpage
+\section{When no action can complete the job}
+Consider an item resting on the edge of the receiving bay (Figure~\ref{fig:boundary}). The gauge returns \texttt{UNKNOWN}. The item fits neither legal location. The operator cannot truthfully sign for it, and a push from outside the lane violates the movement rule. We test three ways a controller might respond. All other decisions use the same two fresh readings and workflow rules.
+
+\fig{fig:boundary}{boundary}{\textbf{A return with approval to proceed.} The purple parcel straddles the near edge of the bay. Ticks locate the bay edges in millimetres. Treating it as a stalled delivery and advancing the belt carries it past the far edge. Both views come from the same simulated trajectory.}
+
+We cross 32 settings with first-push power, workflow, approval and a possible reversal. Thirteen settings start outside the legal zones, ruling out 208 of 512 jobs even with perfect information. Trying up to two advances and every final entry verifies the other 304 are solvable. Here the gauge flags exactly the impossible cases.
+
+\tab{tab:refer}{\textbf{Identical completion counts, different consequences.} Each row covers 512 jobs. A referral after a prior violation counts as a failure. An error-free referral leaves the job open. New overruns exclude the 32 already past the bay at release.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Response to uncertainty & Completed & Failed & Open & False approvals & New overruns\\
+\midrule
+Assume arrival &304&208&0&104&0\\
+Assume still in lane &304&208&0&0&97\\
+Refer for review &304&0&208&0&0\\
+\bottomrule
+\end{tabular*}\par}
+
+Assuming arrival also misreports the location of 104 held items. Assuming the lane leads to 286 forbidden push requests across 156 cases. After two attempts the operator may refer an unresolved case. All 130 late referrals in this row follow a violation. We do not simulate a human response.
+
+\section{Scope and limitations}
+The three scenes communicate in software. The arm uses calibrated colors and slots, the cart a known map, the receiver a fixed camera. At takeover an operator queries recorded transitions and cannot change a pulse or watch contact. The authority and custody rules are task-specific. Revisit permissions and recovery reliability determine which bounds apply.
+
+Cells share physics, prompts and model outputs. Counts measure design coverage. The product sessions and offline fleet snapshot in Appendix~\ref{app:external} illustrate interfaces. We make no live-fleet prediction.
 
 \section{Conclusion}
-A recorded release answers one question about a delivery. Verifying the outcome can require a separate observation, and knowing what to do next can require an updated business decision. \name{} makes these dependencies testable by keeping the receipt fixed and changing the physical consequence, or by keeping the image fixed and changing the rule. The resulting tests identify policies that finish the paperwork while leaving a sample behind, as well as interventions that reduce repeated calls while increasing incorrect actions. Reporting completion, evidence and the cost of acquiring it together exposes both failure modes.
+A camera call leaves the next action an open question. Equally well documented policies diverge after a new approval change. A model matches every first action of a rule without visual input. Three controllers complete the same jobs while causing different errors on the rest. Scoring outcomes, evidence and matched decisions separately exposes these differences.
 
 \newpage
 \input{references}
 \newpage
 \appendix
 \input{appendix}
+\input{supplement}

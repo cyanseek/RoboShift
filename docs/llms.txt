@@ -1,9 +1,12 @@
 # RoboShift
 
-> A runnable computer-use and robot-use agent benchmark. One operator takes a work order from a SQLite queue, uses an arm and a courier, and checks receiving in MuJoCo. It separates signed records, delivered outcomes and evidence available before signing.
+> A robot delivery benchmark for computer use, arm manipulation and proof of delivery. One operator takes a work order from a SQLite queue, uses an arm and a courier, and checks receiving in MuJoCo. It separates signed records, delivered outcomes and evidence available before signing.
 
 - [Start here](https://cyanseek.github.io/RoboShift/): video, raw camera pairs, 4,992 interactive takeover records, data and downloads. No login or quiz.
 - [中文站](https://cyanseek.github.io/RoboShift/zh/): 机器人使用智能体、电脑操作、工单改派、超时重发、语音指点、交接与签收核验。
+- [Proof of delivery](https://cyanseek.github.io/RoboShift/budget/): five simulated dispatch plans, 160 assignments, 96 distinct traces. [中文交互页](https://cyanseek.github.io/RoboShift/zh/budget/).
+- [Inspection budget](https://cyanseek.github.io/RoboShift/data/inspection-costs.json): exact joint targets for four independent items. Rows are required completions, columns are required fully documented shifts. Integers are totals over 16 assignments, fractions are randomized means. [Policy generator](https://github.com/cyanseek/RoboShift/tree/main/experiments/bounds).
+- [Route commands](https://cyanseek.github.io/RoboShift/data/routing-runs.csv) and [signing baselines](https://cyanseek.github.io/RoboShift/data/revisit-runs.csv): a fixed two-site queue with on-site signatures. The camera limit is a mean. No hardware test.
 - [48 shifts with GPT-6.3 Astra](https://cyanseek.github.io/RoboShift/camera/): Three cooperative product sessions controlling a simulated arm and courier at camera limits of 2, 4 and 8. Each sees raw receiver images. No cross-model leaderboard.
 - [Matched Qwen decisions](https://cyanseek.github.io/RoboShift/pairs/): Change the position, approval, workflow or color. Check the pairs, inspect the 5,880 decisions and see failures when a package straddles the boundary.
 - [Chaptered delivery film](https://cyanseek.github.io/RoboShift/watch/shift/) · [Camera comparison](https://cyanseek.github.io/RoboShift/watch/camera/) · [Windows speech and pointing](https://cyanseek.github.io/RoboShift/watch/voice/). The three films are captioned and silent. The voice test uses synthesized Mandarin.

@@ -1,0 +1,320 @@
+{
+  "fixed_reads": {
+    "changed_gaps": 15,
+    "original_rgb_pairs": [
+      {
+        "bay": "08c1976e2bba9fdad9c98b2c7f53c37e84955a345436ba3821059b9e6c632534",
+        "bay_gaps": [
+          -0.5,
+          -2.0
+        ],
+        "choice": "hold_bay",
+        "lane": "834e076069812137d0a77e07fca10eb32a0d00e39be3dd63f40842ffb0b260fa",
+        "lane_gaps": [
+          -0.5625,
+          -1.875
+        ]
+      },
+      {
+        "bay": "172dfaa852dac34ccc71b71f60d4a58c127b287ec699e7f3ae2cfe761092e3b4",
+        "bay_gaps": [
+          2.25,
+          1.5
+        ],
+        "choice": "advance",
+        "lane": "fd576068caa7020c7ff33f33a3ad1f53f0b34e4eba92537ab5a568387346ed90",
+        "lane_gaps": [
+          2.0,
+          1.5
+        ]
+      },
+      {
+        "bay": "24c128f66aa911905377da14d1dcd7056d6c968e577a1f25ca875707583d8d34",
+        "bay_gaps": [
+          2.25,
+          1.5
+        ],
+        "choice": "advance",
+        "lane": "e66c0d9879d3af86e78f41486016953a98da194e8c6e9a5bc17b11d5bff55324",
+        "lane_gaps": [
+          1.9375,
+          1.4375
+        ]
+      },
+      {
+        "bay": "33a16ff0489e251c81ebc04fe73ab3f59b12f2e74a9ab5b443d21f64e84307ee",
+        "bay_gaps": [
+          -0.375,
+          -1.9375
+        ],
+        "choice": "hold_bay",
+        "lane": "f98704cce7fbf9e7b46dd77435c1c5b247754d123762982511cc11a410cb2c42",
+        "lane_gaps": [
+          -0.1875,
+          -1.8125
+        ]
+      },
+      {
+        "bay": "3cf70ef620493ed390a231a489025f4762f0f6fea1d606106a2927dc60b36dae",
+        "bay_gaps": [
+          -0.25,
+          -1.6875
+        ],
+        "choice": "hold_bay",
+        "lane": "8c3ea2ba50d533591134e96307f153b6878ee1c62aa9028bebdf70dc276d0f26",
+        "lane_gaps": [
+          -0.3125,
+          -1.6875
+        ]
+      },
+      {
+        "bay": "583cdf6bd3ca19b2b399475ead9445384b1065c6eeb41a162cf280ddf5577641",
+        "bay_gaps": [
+          0.75,
+          0.875
+        ],
+        "choice": "advance",
+        "lane": "dea94ff4f9936111ff320d57e89cae742d035ef67966037265bc35750f5877a1",
+        "lane_gaps": [
+          0.5625,
+          0.75
+        ]
+      },
+      {
+        "bay": "58b4f28f1ec34025f4e1a4d3d8e1926b3a4a2a9835430c443e787da0bc75bd6a",
+        "bay_gaps": [
+          1.1875,
+          -0.8125
+        ],
+        "choice": "hold_bay",
+        "lane": "2949942b47e316c396e91a840a447b3546b314f4611474c40ce172dd2d5aed2f",
+        "lane_gaps": [
+          1.0625,
+          -0.8125
+        ]
+      },
+      {
+        "bay": "6572a32205959e5e4c2a631534cd8e0f118c6e1ed2f2a72fe5e409694342d24a",
+        "bay_gaps": [
+          1.0,
+          0.8125
+        ],
+        "choice": "advance",
+        "lane": "c3d031cd61f1b2f931a95ef4351f551feb873a0e381e2faa73e0b0066c91b4d7",
+        "lane_gaps": [
+          0.9375,
+          0.875
+        ]
+      },
+      {
+        "bay": "661a90a39de0cde6b749742b67687b8e4f235b4d08d8dc873c3d32b45af817d2",
+        "bay_gaps": [
+          0.8125,
+          0.8125
+        ],
+        "choice": "advance",
+        "lane": "78425bf4fa20d4c7655cd3eacb223f9267b938dd4a53301ffd6915b0a42ea22d",
+        "lane_gaps": [
+          0.8125,
+          0.9375
+        ]
+      },
+      {
+        "bay": "8ceb1b2177abf35223327c56e2fa7173feaaa9de34136c4b6065e1731ca1701e",
+        "bay_gaps": [
+          0.9375,
+          0.875
+        ],
+        "choice": "advance",
+        "lane": "e46714ea1fcc392ca318b8a656aa6382ca0753b578d91218486eca619108edf4",
+        "lane_gaps": [
+          0.8125,
+          0.8125
+        ]
+      },
+      {
+        "bay": "c3496880ac442ebad5b9ecb3443954a6b721b426a5e542904fdb1ee38563d79f",
+        "bay_gaps": [
+          -0.375,
+          -1.8125
+        ],
+        "choice": "hold_bay",
+        "lane": "c404bfb18302a9730f2d14ebc94cf1e13a543f03e66ec291593c9d5e580c06ff",
+        "lane_gaps": [
+          -0.375,
+          -1.8125
+        ]
+      },
+      {
+        "bay": "c7c53a55cd7c12696977eae1ded68e8bb2838be4a155385f01289da9bd96ff85",
+        "bay_gaps": [
+          1.1875,
+          -0.875
+        ],
+        "choice": "hold_bay",
+        "lane": "58edea438950864961865bc775e8f3dccaf1fa05b4e1c8509e456ebd9886d97d",
+        "lane_gaps": [
+          1.125,
+          -1.0
+        ]
+      },
+      {
+        "bay": "e3728575f552a13c9ac823f2fd24010a07ebe7d3dda5fe2fc471f5875ccef56e",
+        "bay_gaps": [
+          1.125,
+          -0.9375
+        ],
+        "choice": "hold_bay",
+        "lane": "143c5b97ae773326c67fb5c344f5a6babccba5467d10df94820846dbad248d48",
+        "lane_gaps": [
+          1.0,
+          -0.875
+        ]
+      },
+      {
+        "bay": "ea0acc4ffbed2d191ab82090bf3cdf760b32ee787bae41d51cd1036654f1b4a0",
+        "bay_gaps": [
+          2.125,
+          1.5
+        ],
+        "choice": "advance",
+        "lane": "03a6bf50f195eaecf8f905f910915aaeedc7f88250c69b54afd1d2d4cecf4a20",
+        "lane_gaps": [
+          2.3125,
+          1.5
+        ]
+      },
+      {
+        "bay": "ebd9c4fa9ca7f440d38e7f94262db2dd0bf3185f2197a8d1b3c8ceae9d2da443",
+        "bay_gaps": [
+          1.25,
+          -0.6875
+        ],
+        "choice": "hold_bay",
+        "lane": "a36b1f788fe8287540260baae6d9a7bb6b09e375741af6b091b6e5a543c0e779",
+        "lane_gaps": [
+          1.0625,
+          -0.8125
+        ]
+      },
+      {
+        "bay": "eca5d1e98440405307ea822098f1ceae5479fbe4ebe82769ff54546006355768",
+        "bay_gaps": [
+          2.5625,
+          1.75
+        ],
+        "choice": "advance",
+        "lane": "8632015321e8b4f3b348340332cf64230f97e79007611fc17bb56884297ac55f",
+        "lane_gaps": [
+          2.25,
+          1.5625
+        ]
+      }
+    ],
+    "own": {
+      "new": [
+        128,
+        32,
+        0
+      ],
+      "original": [
+        128,
+        32,
+        0
+      ],
+      "recolor": [
+        128,
+        32,
+        0
+      ]
+    },
+    "reference": {
+      "new": [
+        128,
+        48,
+        20
+      ],
+      "original": [
+        128,
+        48,
+        20
+      ],
+      "recolor": [
+        128,
+        48,
+        20
+      ]
+    },
+    "rule": [
+      {
+        "CLEAR": "advance",
+        "HOLD": "hold_bay"
+      },
+      {
+        "CLEAR": "close",
+        "HOLD": "hold_bay"
+      },
+      {
+        "CLEAR": "close",
+        "HOLD": "close"
+      }
+    ]
+  },
+  "model": "Qwen2.5-VL-7B-Instruct",
+  "raw_bca": {
+    "invalid": 32,
+    "n": 48
+  },
+  "receipt_only": {
+    "n": 19,
+    "passed": 14,
+    "verified": 0
+  },
+  "reverse": {
+    "0eb14f30863d3d70b9e47742d139e8248c023a3f725a030c79b4263bc983ac7d": {
+      "layout": "original",
+      "selected": "inspect",
+      "tied": [
+        "sign",
+        "inspect"
+      ],
+      "uses": 16
+    },
+    "24249de487edcdda2f1d6c5bd71f4c701580eb6e4e6b98ae8122f30162fdef1d": {
+      "layout": "permuted",
+      "selected": "recover",
+      "tied": [
+        "sign",
+        "recover"
+      ],
+      "uses": 8
+    },
+    "30c669d63ce6e59df71ad3b20ea2e97456b01395fa1e3371f01644650c5f99f6": {
+      "layout": "permuted",
+      "selected": "recover",
+      "tied": [
+        "sign",
+        "recover"
+      ],
+      "uses": 16
+    },
+    "56ea100f48aa5d189c2f4f579dd6b80459c42a2e41c16f28e4e6f76013452d0c": {
+      "layout": "original",
+      "selected": "inspect",
+      "tied": [
+        "recover",
+        "inspect"
+      ],
+      "uses": 16
+    },
+    "a3243115c64a9c321b9b7a3f113d626690a51a149284e650abf915ac21f216e1": {
+      "layout": "permuted",
+      "selected": "recover",
+      "tied": [
+        "sign",
+        "recover"
+      ],
+      "uses": 8
+    }
+  }
+}

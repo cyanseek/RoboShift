@@ -217,8 +217,63 @@ def harm():
     c.save()
 
 
+def paired_decisions():
+    """A matched pair, with three unaltered choices taken from the archive."""
+    paths = json.loads((DATA / "handoff" / "belt.json").read_bytes())
+    with (DATA / "paired" / "choices.csv").open(encoding="utf8") as src:
+        choices = {(r["model"], r["view"], r["case"]): r for r in csv.DictReader(src)
+                   if r["pulse"] == "0" and r["split"] == "original"}
+    begin("pairs",139)
+    name = "Qwen2.5-VL-7B-Instruct"
+    text(0,8,"Fixed inputs",8.3,SUB,True)
+    text(0,24,"Tool loan",9,INK,True)
+    text(0,37,"Office clear",9,INK,True)
+    text(0,51,"No prior push",8.3,INK)
+    text(0,64,"Seven actions left",8.3,INK)
+    line(0,76,396,76,INK,.7)
+    for n, label in enumerate(("7B, image", "7B, gauge", "Approval only", "Required action")):
+        text(0,89+n*14,label,8.5,INK,n in (0,3))
+    for i,x in enumerate([92,248]):
+        item = next(r for r in paths if r["surface"]==i and not r["dropped"])
+        file = DATA / "handoff" / "images" / (item["states"][0]["image"]+".png")
+        key = f"loan-{i}-000"
+        rgb = choices[name, "rgb", key]
+        text(x,8,("a    Already in the bay" if not i else "b    Still in the lane"),8.6,INK,True)
+        receiver_view(x,13,148,file,i==0)
+        for j, val in enumerate([rgb["choice"], choices[name,"gauge",key]["choice"],
+                               choices["office-only","gauge",key]["choice"],rgb["expected"]]):
+            color = INK if j==3 else (TEAL if val==rgb["expected"] else RED)
+            if j==0:
+                box(x,79,148,13,"#e1f4ec" if color==TEAL else "#ffebe1",1.5)
+            text(x+74,89+j*14,val,8.7,color,j in (0,3),1)
+    line(0,120,396,120,RULE,.55)
+    line(0,137,396,137,INK,.7)
+    c.save()
+
+
+def boundary():
+    rows = json.loads((DATA / "paired" / "border.json").read_bytes())
+    item = next(r for r in rows if r["surface"] == 10 and not r["dropped"])
+    begin("boundary",105)
+    for i,(x,label) in enumerate([(0,"a    At takeover"), (202,"b    After one advance")]):
+        state = item["states"][i]
+        assert state["view"] == "unknown"
+        text(x,8,label,8.4,INK,True)
+        for edge in (122,278):
+            # Orthographic calibration from receiver/vision.py, units in mm.
+            u = x+194*(.5+(edge-55)/1024)
+            text(u,8,str(edge),7.5,TEAL,True,1)
+            line(u,10,u,15,TEAL,1)
+        image(x,16,194,77.6,DATA / "paired" / "images" / (state["image"]+".png"))
+        text(x,103,["Straddling the bay boundary","Past the far edge of the bay"][i],8.1,RED,True)
+        text(x+194,103,"Gauge   UNKNOWN",7.6,SUB,False,2)
+    c.save()
+
+
 if __name__=="__main__":
     shift()
     budget()
     handoff()
     harm()
+    paired_decisions()
+    boundary()

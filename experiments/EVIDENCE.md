@@ -21,6 +21,20 @@ The 7B model on RGB never changed its first choice for a position or workflow ch
 
 The initial match was noticed during review of previously collected choices. The recoloring and new fixture conditions followed that observation. This is an exploratory diagnostic.
 
+## What if the scores change but the command stays the same?
+
+On 15 of the 16 distinct initial RGB position pairs, the score gap from `advance` to either `close` or the common `hold` prefix changed for the 7B checkpoint. None of the selected actions changed. These are direct differences between cached first-token logits. A difference could reflect incidental pixels or numerical precision.
+
+After looking at the archive we found a two-input rule that describes all **588 of 588** RGB decisions for this model across the three designs. It can use just approval and the number of previous attempts.
+
+| Previous attempts | Approval clear | Approval on hold | Reference states in each design | States actually reached in the original closed loop |
+| --- | --- | --- | ---: | ---: |
+| 0 | advance | hold_bay | 128 | 128 |
+| 1 | close | hold_bay | 48 | 32 |
+| 2 | close | close | 20 | 0 |
+
+These counts include repeated inputs. Reference states follow the correct previous actions, whether or not this checkpoint would have taken them. The rule is a post hoc description of these answers. [Inspect the paired score gaps and action rules](../results/paired/diagnostics.json).
+
 ## Construction
 
 1. Start with [128 cases](../roboshift/takeover.py) for each physical design. Read the current approval and location, in that order. Both expire after a push. A hold freezes a loan in place. A return must be secured in the bay even on hold.
@@ -37,6 +51,7 @@ Run from the full checkout with Python 3.10–3.13. No weights are needed for th
 
 ```sh
 python -S -m experiments.evidence --check
+python -S -m experiments.decisions --check
 python -S -m experiments.border --check
 python -S -m unittest discover -s tests -p test_evidence.py
 ```

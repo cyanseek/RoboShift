@@ -7,6 +7,7 @@ Start with the [interactive record](https://cyanseek.github.io/RoboShift/#operat
 | Did the signatures match the deliveries? | [Work](work/runs.csv) · [second layout](transfer/runs.csv) | Eight policies on 22 shifts per layout |
 | Can the controller tell which parcels stalled? | [Independent](independent/runs.csv) · [by station](station/runs.csv) · [shared](common/runs.csv) | Controlled changes to the receiver, with the public orders held fixed |
 | How many views are needed? | [Budgets](budget.json) | Exact enumeration and checks against the archived observations |
+| How often does the cart need to return? | [Immediate and deferred signatures](revisit/) · [optimized routes](routing/) | 64 baseline assignments and 96 planned ones on two layouts. Equal command paths share a trace. |
 | Was the final position checked? | [48 shifts](operators/series/) · [replay](https://cyanseek.github.io/RoboShift/camera/) | Three conversations, 16 shifts each, 192 image requests and 2,048 commands |
 | Which changes move the decision? | [5,880 choices](paired/choices.csv) · [300 comparisons](paired/pairs.csv) · [method](../experiments/EVIDENCE.md) | Distinct input counts and scenario counts. Color, position, workflow and approval tests |
 | What happens outside calibration? | [Three scripted controllers](../experiments/BORDER.md) | 512 handoffs per policy, with 208 unrecoverable at takeover |

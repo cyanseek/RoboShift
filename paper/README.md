@@ -25,5 +25,7 @@ The [vector panels](plots.py) use the archived simulator frames and numbers in `
 * Figure 2 compares hard and mean inspection budgets on the same assignments.
 * Figure 3 shows why the same hold can require two different movements.
 * Figure 4 records both completion and incorrect advances when repeated reads are disallowed.
+* Figure 5 holds the approval fixed while the parcel moves. It compares an image model with an approval-only rule.
+* Figure 6 shows a receiver outside both legal zones before and after a push.
 
-Appendices A–G cover the bounds, delayed reads, camera calibration, decoding controls, reproduction commands and full-shift comparisons.
+Appendices A–G cover the bounds, delayed reads, camera calibration, decoding controls, reproduction commands and full-shift comparisons. Appendices H–J derive the [joint inspection bounds](../experiments/bounds/) and spell out the assumptions. K–M trace decisions across time and document separate product sessions and an external event log. Appendix N gives the [route calculation and drive totals](../results/routing/). The simulator and the offline takeover test have different action spaces.

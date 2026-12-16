@@ -2,6 +2,12 @@
 
 Run `python -m experiments.budget` for the mathematical calculation. Use `python -m experiments.budget --runs results` to check the study as well. The checker supports the bundled traces and unpacked per-run checkpoints. Python 3.10 or later suffices. The program uses only the standard library and writes JSON to stdout.
 
+## What if every delivery must succeed?
+
+A row optimized only for evidence can sacrifice deliveries. At a mean allowance of five, the separate maxima below are 16 delivered and 12 documented shifts. **A single deterministic policy that delivers all 16 can document only eight with immediate confirmation or eleven with deferred confirmation.** Noisy measurements, missing evidence after an advance and a failed advance are different events. The calculation assumes reliable advances and optional confirmations.
+
+The [joint calculator](bounds/) returns an executable inspection plan for both targets, including exact means with independent policy randomness. For four items, `python -S -m experiments.bounds --items 4 --passes 16 --witnesses 8` gives 76 total views if checks must be immediate and 74 if confirmation can wait. Compare the [two implemented policies](../results/revisit/) and [minimum extra trips](../results/routing/) when signatures must be posted on site.
+
 ## Scope and results
 
 Each shift has four services. Each service independently needs either zero or one conveyor advance. All 16 assignments carry equal weight. One `inspect` observes only the local state. A blind advance cannot tell the controller whether it succeeded. An unnecessary advance overshoots irreversibly. Receipts, actions and other public fields reveal no extra hidden bits. Each run starts fresh, with no case ID, plan position, wall clock or history from other runs. Every `inspect` counts, including confirmation after recovery.

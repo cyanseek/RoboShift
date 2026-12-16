@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Proof of delivery for a robot courier · RoboShift</title>
+<meta name="description" content="Compare five dispatch rules in a MuJoCo robot delivery benchmark. Read every command and calculate the camera cost of proof of delivery."><link rel="canonical" href="https://cyanseek.github.io/RoboShift/budget/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/budget/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/budget/">
+<meta property="og:title" content="Proof of delivery for a robot courier · RoboShift"><meta property="og:description" content="Compare five dispatch rules in a MuJoCo robot delivery benchmark. Read every command and calculate the camera cost of proof of delivery.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/budget/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-en.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Proof of delivery for a robot courier · RoboShift","description":"Compare five dispatch rules in a MuJoCo robot delivery benchmark. Read every command and calculate the camera cost of proof of delivery.","url":"https://cyanseek.github.io/RoboShift/budget/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/routing-runs.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/revisit-runs.csv"}]}</script>
+<script defer src="../data/budget.js"></script><script defer src="../budget.js"></script>
+<link rel="stylesheet" href="../budget.css"></head><body data-kind="budget" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">Camera log</a><a href="../pairs/index.html">Matched pairs</a><a href="../RoboShift.pdf">Paper</a></div>
+<a class="language" href="../zh/budget/index.html" lang="zh-CN">中文</a>
+<button class="small-button" id="share">Copy link ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> Robot delivery · MuJoCo simulation</div>
+<h1>Same proof of delivery. <em>Six fewer trips.</em></h1>
+<p class="leadtext">Four parcels per shift, two destinations. Alternate stops instead of grouping them and the courier travels 96.78 m less. All 16 shifts finish, 11 with a complete camera record.</p>
+<div class="viewbar">
+  <div id="schedule" role="group" aria-label="Initial work order queue">
+    <button data-split="permuted" aria-pressed="true">West first, then East</button>
+    <button data-split="original" aria-pressed="false">East and West in turn</button>
+  </div>
+  <span>5 views per shift on average · 80 total</span>
+</div>
+<div class="tablepan"><table id="fleet"><caption>Signatures are collected on site. Each row totals 16 shifts. Select a row for the commands.</caption>
+<thead><tr><th>Dispatch plan</th><th>Proof</th><th>Extra trips</th><th>Views</th><th>Actions</th><th>Distance (m)</th></tr></thead>
+<tbody><tr data-policy="immediate"><td><button>Sign immediately</button></td><td>8</td><td>0</td><td>76</td><td>668</td><td>1,099.20</td></tr>
+<tr data-policy="no-return"><td><button>Last regular visit</button></td><td>10</td><td>0</td><td>80</td><td>672</td><td>1,099.20</td></tr>
+<tr data-policy="deferred"><td><button>Wait for all four</button></td><td>11</td><td>12</td><td>80</td><td>696</td><td>1,293.74</td></tr>
+<tr data-policy="selective"><td><button>Selective returns</button></td><td>11</td><td>12</td><td>80</td><td>696</td><td>1,293.74</td></tr>
+<tr data-policy="alternate"><td><button>Alternate sites</button></td><td>11</td><td>6</td><td>80</td><td>684</td><td>1,196.96</td></tr>
+</tbody></table></div>
+<div id="routeDeck" aria-live="polite">
+<strong id="planStats"></strong><p id="explain">Check the camera before signing. An open order can wait for the next delivery to that site.</p>
+<div id="gridRuns"></div><small>✓ Documented　– Missing checks　↩ Extra trip　·　Select a shift to inspect</small></div>
+<noscript>The table shows the West-first queue. Enable JavaScript for other queues and individual commands.</noscript>
+<div id="inspector">
+<div class="pick"><label>Shift <select id="assignment" aria-label="Shift by kit pattern"></select></label>
+<span>Red, blue, green, yellow in kit order. 1 means stalled, 0 means arrived.</span></div>
+<div id="stops"></div>
+<div class="subhead"><h2 id="caseTitle"></h2><span id="caseStats"></span></div>
+<div id="steps" tabindex="0" role="region" aria-label="All simulation commands"></div><div id="credit"></div>
+</div>
+<p class="legend">Five deterministic programs, two layouts and 160 assignments. Identical cases with identical commands share a trace. The three dispatch rules were designed after reviewing the two signing baselines.</p>
+<div class="downloads"><a href="../data/routing-runs.csv">Dispatch runs · CSV ↓</a><a href="../data/revisit-runs.csv">Signing runs · CSV ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/routing/">Trip bound and code ↗</a></div>
+<section class="calc" id="calculator">
+<div class="eyebrow"><b></b> Four parcels · Exact calculation</div>
+<h2>How many views do you need?</h2>
+<p class="leadtext">Set two minimum targets over 16 equally likely assignments. Each result meets both targets. This calculation charges for camera views only.</p>
+<div class="calcbox">
+  <div class="ranges">
+  <label for="p">Shifts completed <output for="p" id="pv">16</output></label>
+  <input id="p" type="range" min="0" max="16" value="16">
+  <label for="w">Shifts with full proof <output for="w" id="wv">11</output></label>
+  <input id="w" type="range" min="0" max="16" value="11">
+  <div class="targets"><button data-goal="16,8">16 + 8</button><button data-goal="16,11">16 + 11</button><button data-goal="6,2">6 + 2</button></div>
+  </div>
+  <div class="costs" aria-live="polite">
+  <article><h3>Immediate</h3><div id="immediate"></div></article>
+  <article><h3>Deferred</h3><div id="deferred"></div></article>
+  </div>
+</div>
+<p id="diff"></p>
+<p class="legend">Immediate means confirming a recovery before inspecting the next parcel. Deferred confirmation may wait until all first views are in. Each view reveals one item. Stalls are independent with probability ½ and one advance reliably resolves each stall. Views on failed shifts count.</p>
+<p class="legend">Totals and means refer to deterministic policies. With randomized policies the targets and cost are expectations over both the assignments and the policy’s choices. A batch of 16 can vary. A fixed limit per shift is a separate constraint.</p>
+<div class="downloads"><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/bounds/">Algorithm and policies ↗</a><a href="../data/inspection-costs.json">Full grid · JSON ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/BUDGET.md">Per-shift limits ↗</a><a href="../camera/index.html">How GPT spent its views →</a></div>
+</section>
+
+<aside class="readnext"><a href="../index.html">← Back to the lab</a><a href="../RoboShift.pdf">Technical report ↗</a>
+<a href="../pairs/index.html">Inspect matched pairs →</a></aside>
+</main></body></html>

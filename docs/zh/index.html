@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f8f5">
-<title>RoboShift · AI 怎样接管一班机器人的工作？</title>
-<meta name="description" content="给 AI 一张工单，让它指挥机械臂、配送车和收货台。看真实仿真回放、对比 Qwen 选择、下载可复核的评测和 MCP 工作台。">
+<title>RoboShift · 配送机器人与电脑操作智能体评测</title>
+<meta name="description" content="同一个助手从电脑接单、机械臂操作、移动机器人配送到核验收货。看 GPT 的签收记录、Qwen 配对测试和 MuJoCo 仿真视频，下载 MCP 工作台和数据。">
 <link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/">
-<meta property="og:type" content="website"><meta property="og:title" content="RoboShift · AI 怎样接管一班机器人的工作？">
-<meta property="og:description" content="给 AI 一张工单，让它指挥机械臂、配送车和收货台。看真实仿真回放、对比 Qwen 选择、下载可复核的评测和 MCP 工作台。"><meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-zh.png">
+<meta property="og:type" content="website"><meta property="og:title" content="RoboShift · 配送机器人与电脑操作智能体评测">
+<meta property="og:description" content="同一个助手从电脑接单、机械臂操作、移动机器人配送到核验收货。看 GPT 的签收记录、Qwen 配对测试和 MuJoCo 仿真视频，下载 MCP 工作台和数据。"><meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-zh.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/"><link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"url": "https://cyanseek.github.io/RoboShift/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/cyanseek/RoboShift", "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RoboShift", "description": "给 AI 一张工单，让它指挥机械臂、配送车和收货台。看真实仿真回放、对比 Qwen 选择、下载可复核的评测和 MCP 工作台。", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10–3.13", "license": "https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"url": "https://cyanseek.github.io/RoboShift/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/cyanseek/RoboShift", "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RoboShift", "description": "同一个助手从电脑接单、机械臂操作、移动机器人配送到核验收货。看 GPT 的签收记录、Qwen 配对测试和 MuJoCo 仿真视频，下载 MCP 工作台和数据。", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10–3.13", "license": "https://opensource.org/license/mit"}</script>
 <script defer src="../data/replay.js"></script><script defer src="../site.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
     <h1>回执到了。<br><em>货呢？</em></h1>
     <p>把一班工作交给 AI。它要看工单、指挥机械臂和配送车，还得查清现场发生了什么，才能签收。</p>
     <div class="buttons"><a href="#operator" class="primary">看模型怎么做 <span>↓</span></a><a href="../downloads/RoboShift-lab.zip" download class="secondary">下载工作台 <span>↘</span></a></div>
-    <div class="fresh"><a href="camera/index.html">看 GPT 的 48 班记录 →</a><a href="pairs/index.html">换位置，Qwen 改动作吗？ →</a></div>
+    <div class="fresh"><a href="camera/index.html">看 GPT 的 48 班记录 →</a><a href="pairs/index.html">换位置，Qwen 改动作吗？ →</a><a href="budget/index.html">少跑六趟怎么送？ →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; MuJoCo 仿真 · 本地运行 · 无需 API 密钥</small>
   </div>
   <div class="lead">
@@ -120,6 +120,7 @@
     <a href="../data/traces.jsonl.gz" download>528 条仿真轨迹 <small>JSONL.GZ ↓</small></a>
     <a href="../data/handoff-summary.csv">交班成绩 <small>CSV ↓</small></a>
     <a href="../data/handoff-rollouts.csv">交班动作 <small>CSV ↓</small></a>
+    <a href="budget/index.html">五种配送方案 <small>算一算 ↗</small></a>
     <a href="../data/budget.json">相机检查上界 <small>JSON ↓</small></a>
     <a href="../data/inspection.json">交班最少操作与策略 <small>JSON ↓</small></a>
     <a href="../data/crew-summary.csv">整班操作成绩 <small>CSV ↓</small></a>

@@ -4,7 +4,7 @@
 
 **机器人说已经发货了。货呢？**
 
-把工单、机械臂和配送车交给同一个助手。看它签字的时候，收货台上到底有没有货。
+一套配送机器人评测。把电脑接单、机械臂操作和移动机器人配送交给同一个助手。看它签字的时候，收货台上到底有没有货。
 
 [**直接看回放**](https://cyanseek.github.io/RoboShift/zh/) · [工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 种交接](https://cyanseek.github.io/RoboShift/zh/#operator) · [技术报告](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [English](README.md)
 
@@ -12,7 +12,7 @@
 
 [22 秒看完一单](https://cyanseek.github.io/RoboShift/zh/watch/shift/) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/zh/watch/camera/) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/zh/watch/voice/)
 
-[GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
+[GPT 的 48 班记录](https://cyanseek.github.io/RoboShift/zh/camera/) · [Qwen 的配对选择](https://cyanseek.github.io/RoboShift/zh/pairs/) · [签收证据与回访](https://cyanseek.github.io/RoboShift/zh/budget/) · [接入自己的助手](integrations/shifts/README.zh-CN.md)
 
 </div>
 
@@ -45,6 +45,12 @@ python -m roboshift desk --open --lang zh
 两边各用 43 个动作完成 4 单。只有主动检查收货台时才返回原图，其他传感器提供结构化读数。两次合作式测试供查看过程，无法据此推算模型总体成功率。
 
 **要看多少次，签字才有依据？** 三次新的 GPT‑6.3 Astra 会话各连续操作了 16 班，每班 4 单。限看 4 次的会话送齐了 64 单，只有 1 班证据齐全。上限放宽到 8 次的会话平均每班看 6 次，16 班都有完整证据。每种上限只有一次会话，不能排除会话差异。[查看 48 班原图和动作](https://cyanseek.github.io/RoboShift/zh/camera/) · [实验记录](results/operators/series/)
+
+## 怎样少跑六趟？
+
+每班四单、两站，平均可以看五次相机。16 班全部送到，配送车不用额外跑一趟也能给 **10 班留下完整证据**。要再多一班，按站分批送需要额外回访 12 次，改成交替送只要 6 次。这里规定必须在站点签收，所有里程来自仿真。
+
+[切换五种方案](https://cyanseek.github.io/RoboShift/zh/budget/) · [计算相机用量](https://cyanseek.github.io/RoboShift/zh/budget/#calculator) · [查原始指令和里程](results/routing/)
 
 ## 工单全签了，为什么没送成？
 

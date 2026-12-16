@@ -32,7 +32,8 @@
 <section class="method"><h2>怎样算一对？</h2>
 <p>每一对的两边都先查工单和相机，再从四个动作中选一个。只改变指定的可见条件。首次决策时用摩擦改变位置，第一次补推后用脉冲是否生效改变位置。颜色对照只改物品颜色。切换到新装置时按初始落区对齐，保留各自编号。所有原图均为 MuJoCo 渲染。</p>
 <p>每套场景有 128 个首次选择、48 个已合法补推一次的选择和 20 个已合法补推两次的选择。后两类由规则构造，模型自己运行时未必走到这里。重复输入共用一次模型输出，计数按场景展开。</p>
-<p>在原图上，7B 这 128 次首次选择都与只读审批的规则一致。后续步骤会出现差异。结果限于这里的提示、动作约束与场景，不能据此判断模型内部看了哪里。</p>
+<p>7B 的 128 个首次选择与只读审批的规则完全一致。再加入之前的补推次数，就能描述三套场景全部 588 次看图选择。这条规则来自事后分析，不能推断模型内部看了哪里。</p>
+<p>16 对不同位置输入里，15 对至少有一项候选词元分差变了，最终动作却没有一次变化。 <a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/EVIDENCE.md">核对分差和动作 ↗</a></p>
 <div class="downloads"><a href="../../data/pairs-choices.csv">逐项选择 ↓</a><a href="../../data/pairs-pairs.csv">配对统计 ↓</a><a href="../../data/pairs-executions.csv">闭环轨迹 ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/paired/">原图与模型分数 ↗</a></div></section>
 <section class="method"><div class="eyebrow"><b></b> 独立压力测试 · 脚本控制</div>
 <h2>看不清时，多推一次会怎样？</h2>

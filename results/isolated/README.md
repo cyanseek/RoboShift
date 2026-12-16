@@ -18,8 +18,10 @@ The last two rows are separate alternatives to the third row. Reversing the menu
 
 1. `journal` forces a ledger check whenever the previous response is a timeout with a receipt lookup available. It leaves other menu choices, including early termination, to the model.
 2. `station` also executes the fixed route, leaving the model to choose when signing is an option. It can choose among available inspections, recovery, signing and stopping.
-3. `reverse` changes the display order of this remaining menu and the order used for resolving ties.
+3. `reverse` reverses the displayed menu. The [outer controller](../../experiments/crew.py) still chooses the alphabetically first command among tied maxima. Five distinct 7B requests had tied maxima across 64 decisions. For example, `sign` preceded `inspect` on screen, yet the tie went to `inspect` on 16 original-layout decisions. The [diagnostics](../paired/diagnostics.json) list the keys and multiplicities.
 4. `letters` instead assigns A–D to the available commands and rotates through all cyclic shifts. Each action occupies each label and slot once. Average its raw next-token logits across these assignments. This costs more queries and changes the prompt. It does not isolate tokenization from every presentation effect.
+
+**Protocol clarification.** The original description said that the tie order was reversed as well. The table and archives have always used alphabetical ties. Run `python -S -m experiments.decisions --check` from the root to check every reversed 7B menu against its selected command.
 
 The [scorer](../../experiments/isolate_scores.py) matches the full case and command sequence to 190 additional physical simulation records or exact matches in the earlier archives. It replays every controller decision against the physical observations and checks the final scores. The two supplemental response caches contain 153 and 175 new questions respectively. The study reuses earlier responses for repeated prompts. Results concern these checkpoints and prompts, not general robot ability.
 

@@ -1,0 +1,2872 @@
+{
+  "EWEW": [
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    }
+  ],
+  "WEWE": [
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110",
+            "0111"
+          ],
+          "prefix": "011",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "101",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "110",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 15,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001"
+          ],
+          "prefix": "000",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0010",
+            "0011"
+          ],
+          "prefix": "001",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101"
+          ],
+          "prefix": "010",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0110"
+          ],
+          "prefix": "011",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001"
+          ],
+          "prefix": "100",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1010"
+          ],
+          "prefix": "101",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "110",
+          "revisit": true
+        },
+        {
+          "certify": [],
+          "prefix": "111",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 6
+    }
+  ],
+  "WWEE": [
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": false
+        },
+        {
+          "certify": [],
+          "prefix": "11",
+          "revisit": false
+        }
+      ],
+      "confirmations": 16,
+      "documented": 10,
+      "trips": 0
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "11",
+          "revisit": true
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 12
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "11",
+          "revisit": true
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 12
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "11",
+          "revisit": true
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 12
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "11",
+          "revisit": true
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 12
+    },
+    {
+      "branches": [
+        {
+          "certify": [
+            "0000",
+            "0001",
+            "0010",
+            "0011"
+          ],
+          "prefix": "00",
+          "revisit": false
+        },
+        {
+          "certify": [
+            "0100",
+            "0101",
+            "0110"
+          ],
+          "prefix": "01",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1000",
+            "1001",
+            "1010"
+          ],
+          "prefix": "10",
+          "revisit": true
+        },
+        {
+          "certify": [
+            "1100"
+          ],
+          "prefix": "11",
+          "revisit": true
+        }
+      ],
+      "confirmations": 16,
+      "documented": 11,
+      "trips": 12
+    }
+  ]
+}

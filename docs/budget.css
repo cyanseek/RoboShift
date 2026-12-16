@@ -1,0 +1,106 @@
+.viewbar,.pick,.subhead,#credit,.targets,#schedule{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}
+.viewbar{margin:24px 0 10px}
+.viewbar>span,.pick span,.subhead span,#credit,#routeDeck small,#diff,.calc .legend,#inspector code{font-size:14px;color:#51646a}
+#schedule,.targets{justify-content:flex-start;gap:4px}
+#schedule button,.targets button{color:var(--green);border:1px solid #bad2c8;background:white}
+#schedule [aria-pressed=true],.targets [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#schedule button:hover,.targets button:hover{background:#d7f0e8;color:var(--ink)}
+.tablepan{background:white;border:1px solid var(--line);border-radius:13px;overflow:auto}
+#fleet{font-size:16px}
+#fleet th,#fleet td{padding:6px 18px;vertical-align:middle}
+#fleet th:first-child,#fleet td:first-child{position:sticky;left:0;isolation:isolate}
+#fleet td:first-child{background:white}
+#fleet th{border-top:none;padding-block:10px}
+#fleet td button{color:var(--green);background:transparent;padding:0;text-align:left}
+#fleet td button:before{content:"";display:inline-block;border:1px solid #829891;border-radius:50%;width:10px;height:10px;margin-right:9px}
+#fleet .chosen td button:before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 2px white}
+#fleet tbody tr{cursor:pointer}
+#fleet tbody tr:hover td{background:#f1f6f3}
+#fleet .chosen td,#fleet .chosen:hover td{background:#d4f3e8;color:#054b3b;font-weight:700}
+#fleet caption{caption-side:bottom;color:var(--muted);font-size:13px;padding:10px 18px;white-space:normal;text-align:left;border-top:1px solid var(--line)}
+#routeDeck{background:var(--ink);color:white;border-radius:14px;padding:20px;margin:15px 0}
+#gridRuns{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin:15px 0 8px}
+#gridRuns b{font-size:14px;line-height:1.65;font-family:Consolas,monospace}
+#gridRuns button{background:#193b40;color:#7df0c9;padding:7px 0;min-width:0;border:2px solid transparent;border-radius:7px}
+#gridRuns button.partial{background:#403a34;color:#ffc792}
+#gridRuns button[aria-pressed=true],#gridRuns button:hover{border-color:currentColor}
+#gridRuns span{display:block;font-weight:700;line-height:1.3}
+#routeDeck small{color:#c0d1d6}
+#planStats{display:none}
+#inspector{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px}
+#assignment{font:600 16px/1.5 Consolas,monospace;margin-left:6px;width:110px}
+.pick label{display:flex;align-items:center}
+.pick label,.ranges label{color:var(--ink);font-size:15px;font-weight:650}
+#stops{display:flex;gap:12px;margin:22px 0;align-items:stretch}
+#stops>div{background:#f0f4ef;flex:1;text-align:center;position:relative;padding:10px 3px;border-radius:8px;font-size:17px}
+#stops .back{background:#fae7d6;color:#874516}
+#stops span{display:block;font-size:13px}
+#stops>div:not(:last-child):after{content:"";position:absolute;width:12px;right:-12px;top:50%;height:2px;background:#b7cbc2}
+.subhead h2{font-size:21px;letter-spacing:-.03em;margin:0}
+#steps{max-height:287px;overflow:auto;position:relative;border-block:1px solid var(--line);margin:12px 0;overscroll-behavior:contain}
+#steps ol{display:block;list-style:none;margin:0;padding:0}
+#steps li span{color:inherit;margin:0}
+#steps li{background:white;border-radius:0;display:grid;gap:7px;padding:8px 12px;grid-template-columns:32px 1.1fr .8fr 1fr;align-items:center;font-size:14px;border-bottom:1px solid #eff2ee}
+#steps li:last-child{border:0}
+#steps small{font:13px Consolas,monospace;text-align:center}
+#steps code{font-size:14px;color:var(--ink)}
+#steps b{text-align:right;font-weight:550}
+#steps li.ok{background:#ebf9f2;color:#006547}
+#steps li.alert{background:#fdf2e5;color:#8a430a}
+#credit code{overflow-wrap:anywhere}
+#credit a{font-size:14px}
+.calc{border-top:1px solid var(--line);margin:48px 0 36px;padding-top:42px}
+.calc h2{font-size:clamp(32px,3.4vw,45px)}
+.calcbox,.costs{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:stretch;margin:28px 0 10px}
+.costs{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.ranges label,.ranges input{display:block;width:100%;margin:0 0 12px}
+.ranges output{float:right;font-weight:720;color:var(--green)}
+.ranges input{accent-color:var(--green);height:21px;margin-bottom:22px}
+.costs article{padding:20px;background:white;border:1px solid var(--line);border-radius:12px}
+.costs article:last-child{background:#d4f3e8;border-color:#b0ded1}
+.costs h3{font-size:18px;margin:0 0 6px}
+.costs strong{font-size:56px;letter-spacing:-.06em;line-height:1.3}
+.costs span{display:block;font-size:15px}
+#diff{font-size:16px;font-weight:650;margin-top:21px;color:var(--green)}
+.study>.legend,.calc .legend{color:var(--muted)}
+.study .downloads{gap:12px 20px;justify-content:flex-start;font-size:15px;margin:16px 0}
+@media(max-width:990px){
+  #gridRuns{grid-template-columns:repeat(8,1fr)}
+  #fleet th,#fleet td{padding:5px 12px}
+  .calcbox{grid-template-columns:1fr}
+}
+@media(max-width:660px){
+  .study{padding-top:24px}
+  .viewbar{margin-top:14px}
+  .viewbar>span,.pick span,#routeDeck small{font-size:13px}
+  #fleet{font-size:14px;table-layout:fixed}
+  #fleet :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}
+  #planStats{display:block;margin-bottom:8px;color:var(--mint);font-size:13px}
+  #fleet th,#fleet td{font-size:13px;padding:0 6px;white-space:normal}
+  #fleet th{padding-block:9px}
+  #fleet td:first-child,#fleet th:first-child{width:35%;white-space:normal;border-right:1px solid var(--line)}
+  #fleet td:nth-child(2),#fleet th:nth-child(2){width:19%}
+  #fleet td:nth-child(3),#fleet th:nth-child(3){width:18%}
+  #fleet td button{font-size:13px;line-height:1.25}
+  #fleet td button:before{margin-right:4px;width:8px;height:8px}
+  #fleet caption{padding:10px}
+  #routeDeck,#inspector{padding:15px}
+  #routeDeck p{font-size:15px}
+  #stops{gap:6px;flex-wrap:wrap;margin:14px 0}
+  #stops>div{font-size:14px;min-width:47px}
+  #stops span{font-size:11px}
+  #stops>div:not(:last-child):after{width:6px;right:-6px}
+  #steps li{grid-template-columns:16px 1fr auto;gap:2px 8px;font-size:13px;padding:7px}
+  #steps small{grid-row:span 2}
+  #steps b{grid-column:2/-1;text-align:left;font-size:12px}
+  #steps code{font-size:13px}
+  .costs article{padding:12px}
+  .costs h3{font-size:16px}
+  .costs strong{font-size:42px}
+  .costs span{font-size:13px}
+  #schedule button{font-size:13px;padding:5px 8px}
+  #gridRuns{grid-template-columns:repeat(4,1fr);gap:5px}
+  #gridRuns button{padding:5px 0}
+  #gridRuns b{font-size:13px}
+  .calc{margin-top:28px}
+}

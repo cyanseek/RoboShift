@@ -2,10 +2,15 @@
 
 Use the [full repository](https://github.com/cyanseek/RoboShift) with Python 3.10–3.13. The small workbench ZIP is intended for running a shift. The archive checks below read recorded observations and commands. No weights, GPU, service or pip install required for these checks.
 
+For proof of delivery under a camera budget, start with the [exact calculator](bounds/), [two signing rules](../results/revisit/) and [three dispatch rules](../results/routing/).
+
 ```sh
 python -m roboshift handoff --case 11 --auto
 python -m experiments.check
 python -m experiments.budget --runs results
+python -m experiments.bounds --items 4 --passes 16 --witnesses 8
+python -m experiments.revisit --check
+python -m experiments.routing --check
 python -m experiments.crew_scores
 python -m experiments.handoff_scores --check
 python -m experiments.last_move --check
@@ -13,6 +18,7 @@ python -m experiments.inspection --check
 python -m experiments.ties --check
 python -m experiments.active_scores
 python -m experiments.evidence --check
+python -m experiments.decisions --check
 python -m experiments.isolate_scores --check
 python -m experiments.border --check
 ```

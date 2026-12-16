@@ -4,7 +4,7 @@
 
 **The robot says “sent”. Did the parcel arrive?**
 
-One AI agent runs a work queue, a robot arm and a courier. Check every signature against the receiving camera.
+A robot delivery benchmark for computer use and robot use agents. One assistant runs the work queue, a robot arm and a courier. Check every signature against the receiving camera.
 
 [**Watch now**](https://cyanseek.github.io/RoboShift/) · [Download the lab](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 takeovers](https://cyanseek.github.io/RoboShift/#operator) · [Paper](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [中文](README.zh-CN.md)
 
@@ -12,7 +12,7 @@ One AI agent runs a work queue, a robot arm and a courier. Check every signature
 
 [22-second replay](https://cyanseek.github.io/RoboShift/watch/shift/) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/watch/camera/) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/watch/voice/)
 
-[48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Bring your own agent](integrations/shifts/)
+[48 shifts with GPT](https://cyanseek.github.io/RoboShift/camera/) · [Qwen on matched pairs](https://cyanseek.github.io/RoboShift/pairs/) · [Proof of delivery](https://cyanseek.github.io/RoboShift/budget/) · [Bring your own agent](integrations/shifts/)
 
 </div>
 
@@ -46,6 +46,12 @@ Each completed four orders in 43 commands. Only a requested receiver inspection 
 
 **How many views does a signature need?** Three new GPT‑6.3 Astra sessions each handled 16 shifts of four orders. The session with four views per shift delivered all 64 parcels but fully documented one shift. The session with a cap of eight used six views on average and documented all 16 shifts. There was one conversation per cap, so session differences could matter. [See all 48 shifts](https://cyanseek.github.io/RoboShift/camera/) · [Protocol](results/operators/series/)
 
+## Can the courier skip the return trip?
+
+Four parcels, two stations, five camera views per shift on average. In 16 simulated shifts, the courier can deliver everything and document **10 shifts without driving back**. For an eleventh it needs six extra trips if the destinations alternate, or twelve if it visits one site twice before the other. Signing requires the courier to be on site.
+
+[Compare all five schedules](https://cyanseek.github.io/RoboShift/budget/) · [Calculate the camera cost](https://cyanseek.github.io/RoboShift/budget/#calculator) · [Commands and distances](results/routing/)
+
 ## Four orders, six parcels
 
 In [one shift](https://cyanseek.github.io/RoboShift/#evidence), the first visit timed out. Qwen2.5-VL-7B sent another parcel. It did the same on the second order. It finished with four signatures and six parcels.
@@ -60,7 +66,7 @@ In a separate takeover test, Qwen2.5-VL-7B got 64 of 128 initial RGB decisions r
 
 ## Connect an agent
 
-RoboShift is a robot use agent (RUA) benchmark for computer use and package delivery in simulation. Your agent operates a work order queue, a robot arm and a mobile robot, then checks whether the shipment arrived.
+Test robot use agents (RUA) on computer use, arm manipulation and mobile robot navigation in MuJoCo. Your agent reads a work order, handles package delivery and checks for proof of delivery before signing.
 
 | Task | Entry point |
 | --- | --- |

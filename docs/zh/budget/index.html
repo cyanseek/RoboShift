@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>配送机器人要回去几趟才能确认签收？ · RoboShift</title>
+<meta name="description" content="两站四单，换个配送顺序可少回访六次。比较五种调度、原始动作和相机成本。"><link rel="canonical" href="https://cyanseek.github.io/RoboShift/zh/budget/">
+<link rel="alternate" hreflang="zh-CN" href="https://cyanseek.github.io/RoboShift/zh/budget/">
+<link rel="alternate" hreflang="en" href="https://cyanseek.github.io/RoboShift/budget/">
+<meta property="og:title" content="配送机器人要回去几趟才能确认签收？ · RoboShift"><meta property="og:description" content="两站四单，换个配送顺序可少回访六次。比较五种调度、原始动作和相机成本。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cyanseek.github.io/RoboShift/zh/budget/">
+<meta property="og:image" content="https://cyanseek.github.io/RoboShift/media/roboshift-zh.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"配送机器人要回去几趟才能确认签收？ · RoboShift","description":"两站四单，换个配送顺序可少回访六次。比较五种调度、原始动作和相机成本。","url":"https://cyanseek.github.io/RoboShift/zh/budget/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"RoboShift","url":"https://cyanseek.github.io/RoboShift/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/routing-runs.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://cyanseek.github.io/RoboShift/data/revisit-runs.csv"}]}</script>
+<script defer src="../../data/budget.js"></script><script defer src="../../budget.js"></script>
+<link rel="stylesheet" href="../../budget.css"></head><body data-kind="budget" data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+<header><nav class="wrap"><a class="logo" href="../index.html"><img src="../../mark.svg" width="35" height="35" alt="">RoboShift</a>
+<div class="links"><a href="../camera/index.html">查签收</a><a href="../pairs/index.html">换条件</a><a href="../../RoboShift.pdf">论文</a></div>
+<a class="language" href="../../budget/index.html" lang="en">English</a>
+<button class="small-button" id="share">复制链接 ↗</button></nav></header>
+<main class="wrap study" id="main">
+
+<div class="eyebrow"><b></b> 配送机器人 · MuJoCo 仿真</div>
+<h1>签收证据一样，<em>少跑六趟。</em></h1>
+<p class="leadtext">每班四单，送往两个站点。把“西西东东”改成“西东西东”，16 班仍全部送到，11 班有完整相机记录，配送车少跑了 96.78 米。</p>
+<div class="viewbar">
+  <div id="schedule" role="group" aria-label="初始工单顺序">
+    <button data-split="permuted" aria-pressed="true">西西东东</button>
+    <button data-split="original" aria-pressed="false">东西东西</button>
+  </div>
+  <span>平均每班最多看 5 次 · 共 80 次</span>
+</div>
+<div class="tablepan"><table id="fleet"><caption>两站必须现场签收。每行合计 16 班。选择一行查看原始指令。</caption>
+<thead><tr><th>配送方案</th><th>留证</th><th>回访</th><th>查看次数</th><th>指令</th><th>里程 (m)</th></tr></thead>
+<tbody><tr data-policy="immediate"><td><button>逐件签收</button></td><td>8</td><td>0</td><td>76</td><td>668</td><td>1,099.20</td></tr>
+<tr data-policy="no-return"><td><button>末次到站签收</button></td><td>10</td><td>0</td><td>80</td><td>672</td><td>1,099.20</td></tr>
+<tr data-policy="deferred"><td><button>等四单全看完</button></td><td>11</td><td>12</td><td>80</td><td>696</td><td>1,293.74</td></tr>
+<tr data-policy="selective"><td><button>按需回访</button></td><td>11</td><td>12</td><td>80</td><td>696</td><td>1,293.74</td></tr>
+<tr data-policy="alternate"><td><button>交替配送</button></td><td>11</td><td>6</td><td>80</td><td>684</td><td>1,196.96</td></tr>
+</tbody></table></div>
+<div id="routeDeck" aria-live="polite">
+<strong id="planStats"></strong><p id="explain">相机确认必须在签收前完成。可留单，等下次送货时再确认。</p>
+<div id="gridRuns"></div><small>✓ 证据完整　– 缺复查　↩ 额外回访　·　选一班查看指令</small></div>
+<noscript>上表对应西西东东，交互与逐步指令需启用 JavaScript。</noscript>
+<div id="inspector">
+<div class="pick"><label>选一班 <select id="assignment" aria-label="按套件编号选班次"></select></label>
+<span>按红、蓝、绿、黄排列，1 表示物品卡在途中，0 表示已到位。</span></div>
+<div id="stops"></div>
+<div class="subhead"><h2 id="caseTitle"></h2><span id="caseStats"></span></div>
+<div id="steps" tabindex="0" role="region" aria-label="全部仿真指令"></div><div id="credit"></div>
+</div>
+<p class="legend">这是五个确定性程序在两个布局上的 160 个任务分配。同一情形下指令完全相同就共用轨迹。三套调度方案是在看到逐件签收和延后签收的结果后设计的。</p>
+<div class="downloads"><a href="../../data/routing-runs.csv">三种调度 · CSV ↓</a><a href="../../data/revisit-runs.csv">两种签收 · CSV ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/routing/">回访下界与代码 ↗</a></div>
+<section class="calc" id="calculator">
+<div class="eyebrow"><b></b> 四件物品 · 精确计算</div>
+<h2>相机至少要看几次？</h2>
+<p class="leadtext">这里先不计行车和指令成本。把 16 种等可能的情况各算一遍。可选不同的最低送达和留证目标，每一格都同时满足两个目标。</p>
+<div class="calcbox">
+  <div class="ranges">
+  <label for="p">至少完成几班 <output for="p" id="pv">16</output></label>
+  <input id="p" type="range" min="0" max="16" value="16">
+  <label for="w">至少几班证据齐全 <output for="w" id="wv">11</output></label>
+  <input id="w" type="range" min="0" max="16" value="11">
+  <div class="targets"><button data-goal="16,8">16 + 8</button><button data-goal="16,11">16 + 11</button><button data-goal="6,2">6 + 2</button></div>
+  </div>
+  <div class="costs" aria-live="polite">
+  <article><h3>必须立刻确认</h3><div id="immediate"></div></article>
+  <article><h3>允许延后确认</h3><div id="deferred"></div></article>
+  </div>
+</div>
+<p id="diff"></p>
+<p class="legend">“立刻”指查看下一件物品前确认本次补推。延后确认允许最后统一处理。一次查看只知道一个物品的位置。四件各自独立，卡住的概率各为一半，补推一次必定成功。未送到的班次也计入相机开销。</p>
+<p class="legend">总计和均值对应确定性策略。随机策略可独立抽签选择如何处理这一班，按送达率、证据齐全率和相机用量的期望考核。它不保证每组 16 班都达到目标。图表按平均用量计费，每班有硬上限时请看另一组结果。</p>
+<div class="downloads"><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/bounds/">算法和可执行策略 ↗</a><a href="../../data/inspection-costs.json">全部计算值 · JSON ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/BUDGET.md">每班固定上限 ↗</a><a href="../camera/index.html">看 GPT 怎么用相机 →</a></div>
+</section>
+
+<aside class="readnext"><a href="../index.html">← 回到工作台</a><a href="../../RoboShift.pdf">技术报告 ↗</a>
+<a href="../pairs/index.html">查看配对实验 →</a></aside>
+</main></body></html>

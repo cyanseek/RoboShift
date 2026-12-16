@@ -1,0 +1,316 @@
+\newpage
+\section{Proof of Theorem 2}\label{app:joint}
+Assume the independent local inspection model of Theorem 2. A witness requires inspecting every sample, diagnosing each shortfall before its advance and confirming each advance before signature. Confirmation is optional for completion. The mean charges all views, including on failed shifts, over assignments and independent coins.
+
+For targets $\Pr(P=1)\ge p$, $\Pr(W=1)\ge w$, write $u=2^{-k}$ and $\rho=\max\{w,(p-u)/(1-u)\}$. We prove that $\rho[k+f(w/\rho)]$ is optimal with value zero at $\rho=0$. The confirmation curves $f$ for immediate and deferred readings are defined in the theorem.
+
+\head{Proof.}
+Pay rewards $\lambda,\mu\ge0$ for $P,W$ respectively and subtract the
+number of views. For an upper bound on this reward give the operator the
+original local bit even on a first view after a blind advance, and let it
+correct all inspected decisions. Unseen bits remain independent and fair.
+With $r$ unread bits, stopping before another first view therefore earns
+at most $\lambda 2^{-r}$ if $r>0$. On a full pass let $g_r$ be the best
+expected witness reward less the remaining confirmation costs.
+The state records whether $W$ is still possible and, under deferral,
+how many confirmations are pending. A lost witness has $g_r=0$. Otherwise,
+\[
+\begin{array}{ll}
+\text{immediate} & g_0=\mu,\qquad
+  g_r=(g_{r-1}+(g_{r-1}-1)_+)/2,\\
+\text{deferred} & g_r(j)=\mathrm{E}[(\mu-j-J_r)_+],\qquad
+  J_r\sim\mathrm{Binomial}(r,1/2),
+\end{array}
+\]
+where $j$ counts outstanding confirmations and $x_+=\max(x,0)$.
+Paying a deferred fee early cannot improve the reward.
+
+We claim the best remaining reward equals
+$\max\{\lambda 2^{-r},\lambda-r+g_r\}$. At $r=0$ this follows by
+settling any fees worth paying. For $r>0$ let
+$G=\lambda 2^{1-r}$ and $H=\lambda-r+1$.
+Write $a,b$ for the two child values of the full-pass witness term.
+In the immediate case these are $g_{r-1},(g_{r-1}-1)_+$.
+Indeed after a pending response, paying one or giving up the witness
+yields $\max\{G-1,H+g_{r-1}-1,G,H\}=\max\{G,H+(g_{r-1}-1)_+\}$.
+In the deferred case they are $g_{r-1}(j),g_{r-1}(j+1)$.
+Both are zero for a lost witness. Thus $a\ge b\ge0$,
+$a-b\le1$ and $g_r=(a+b)/2$. By induction the value of continuing is
+\[
+   -1+\tfrac12\big(\max\{G,H+a\}+\max\{G,H+b\}\big).
+\]
+If $H+b\ge G$ this equals the full-pass value. Otherwise $H<G$ implies $r\ge2$ and
+\begin{equation}
+ G\le(r-1)/(2^{r-1}-1)\le1,\qquad H+a\le G+1\le2.
+\end{equation}
+Continuing earns at most $-1+(2+G)/2=G/2$, the value of stopping.
+Both stopping and a full pass are feasible from the initial state.
+
+With a witness still attainable the immediate recurrence gives
+$g_r=\max_{0\le i\le r}2^{i-r}(\mu-i/2)$.
+Indeed the step halves $g_{r-1}$ until $\mu=(r+1)/2$ and then
+subtracts $1/2$ from it. The $i$th term is attained by confirming
+only in the last $i$ positions, and only if all earlier bits are zero.
+Under deferral the optimal rule pays on strings whose weight is below
+$\mu$, with ties optional. Mixing adjacent choices attains the stated
+curves. At the root each model therefore has the same support values
+as its proposed curve,
+$g^\circ_k(\mu)=\max_{0\le y\le1}\{\mu y-f(y)\}$,
+with no outstanding fees. At each segment's slope this identity rules
+out a cheaper full pass. An incidental witness on the all-zero
+string is allowed even at target zero.
+
+For each segment $hy-c$ of $f$ set $\mu=h$ and
+$\lambda=(k-c)/(1-u)$. Here $g^\circ_k(h)=c$ and, since $0\le h\le k$,
+$0\le c\le g^\circ_k(k)=k/2$.
+The two root choices tie, proving
+$\mathrm{E}C\ge(k-c)(p-u)/(1-u)+hw$.
+Taking $\lambda=0,\mu=3k/2$ gives $g^\circ_k(3k/2)=k$ and
+$\mathrm{E}C\ge3kw/2$. Since $f(1)=k/2$, taking the largest
+of these bounds gives exactly the claimed cost. Mix a full pass
+of probability $\rho$ at target $w/\rho$ with a zero-view guess
+to attain it when $\rho>0$. Otherwise guessing suffices.
+\hfill$\square$
+
+\newpage
+\section{Deterministic joint targets}\label{app:integer}
+Let $N=2^k$. For integers $0\le t,w\le N$, require a deterministic
+policy to pass at least $t$ assignments and to witness at least $w$.
+Use the same optional confirmation model. With immediate confirmation, the following recurrence computes the minimum total number of inspections.
+Set
+\[
+ L_d=\lceil w/2^{k-d}\rceil\quad(0\le d\le k),\qquad
+ B_d=2^{k-d}-1,\qquad
+ R_0=M=\max\Big\{t-1,\sum_{d=0}^{k-1}L_d\Big\}.
+\]
+For $d=0,\ldots,k-1$ take
+$n_d=\max\{L_d,\lceil R_d/B_d\rceil\}$ and
+$R_{d+1}=R_d-n_d$. The minimum is
+\[
+ T(t,w)=
+ \sum_{d=0}^{k-1}2^{k-d}n_d+
+ \sum_{d=1}^{k}2^{k-d}(L_d-L_{d-1}).
+\]
+
+\head{Proof.}
+Represent a policy by its binary tree of first views. Giving the
+original bit even after a blind advance only helps. Repeated views
+of a known bit provide no new information. Each leaf passes at most
+one assignment, so there are at least $t-1$ internal nodes.
+Mark $w$ witnessed paths. Their $m_d$ distinct prefixes at depth $d$
+number at least $L_d$, since one prefix has $2^{k-d}$ completions.
+At $d<k$ each is internal. Thus the tree has at least $M$ internal
+nodes. Each internal node at depth $d$ costs $2^{k-d}$ first views.
+
+Suppose $s$ internal nodes lie strictly above depth $d$.
+Each internal node at depth $d$ supports at most $B_d$ internal
+nodes including itself. Hence the cumulative count through depth $d$
+is at least
+\[
+        s+\max\{L_d,\lceil(M-s)/B_d\rceil\}.
+\]
+This function is nondecreasing for integer $s$. Induction therefore
+shows that every cumulative count is at least the one produced by
+the recursion. Since the weights $2^{k-d}$ decrease with depth,
+this minimizes their weighted sum.
+
+To check feasibility, write $S=\sum_{e=d+1}^{k-1}L_e$.
+Suppose $R_d\ge L_d+S$, as holds initially.
+Since $L_{d+1}\le2L_d$, we have
+$S\le(B_d-1)L_d\le(B_d-1)(R_d-S)$.
+Consequently $\lceil R_d/B_d\rceil\le R_d-S$, leaving
+$R_{d+1}\ge S$. At the final level $B_{k-1}=1$, so $R_k=0$.
+Also $n_0\le1$ since $M\le N-1$, and
+$R_{d+1}\le(B_d-1)n_d=2B_{d+1}n_d$ ensures
+$n_{d+1}\le2n_d$ whenever $d+1<k$.
+Taking the first $n_d$ prefixes in lexicographic order at each depth
+as internal nodes therefore defines a tree. With zero denoting arrival,
+advance exactly when indicated and guess arrival on unread samples.
+This passes once per leaf, hence on $M+1\ge t$ assignments.
+
+At depth $d\ge1$, at most $m_{d-1}$ marked prefixes end in zero.
+Each ending in one requires a confirmation on all $2^{k-d}$
+extensions. Summing the lower bounds gives
+$\sum_{d=1}^k2^{k-d}(m_d-m_{d-1})$.
+After telescoping, every interior $m_d$ has a positive coefficient
+and the endpoints are fixed. Replacing $m_d$ by $L_d$ gives the
+second term of $T(t,w)$. The first $w$ strings in lexicographic
+order have exactly these prefix counts and belong to the tree just
+constructed. Confirm exactly on their pending prefixes. This attains
+both terms together, including the empty selection when $w=0$.
+\hfill$\square$
+
+\head{Deferred confirmations.}
+It suffices to search the integer sequences $m_0=\mathbf{1}[w>0]$,
+$m_k=w$ and $m_d\le m_{d+1}\le2m_d$. Substitute $m_d$ for $L_d$ in the first-view calculation. Keep the prescribed prefixes and fill remaining slots with children of internal nodes, possible since $n_{d+1}\le2n_d$.
+
+Minimize the leaf Hamming weight sum. Let $a_1\le\cdots\le a_{m_d}$ be the prefix weights, starting at zero when $w>0$. Keep every zero child and add a one child for each of the
+$q=m_{d+1}-m_d$ lightest parents. The next weights are the sorted
+multiset union of $(a_i)_{i=1}^{m_d}$ and $(a_i+1)_{i=1}^{q}$.
+Indeed a sole one child can be replaced by a zero child with the same
+subtree. Choosing the $q$ lightest parents then minimizes each sorted
+child weight. This update is monotone in the sorted parent weights, so it minimizes the leaf cost by induction. Take the cheapest profile. The code enumerates these profiles up to $k=6$.
+
+\newpage
+\section{Examples and limits of the inspection model}\label{app:examples}
+
+\head{Why the individual optima can be incompatible.}
+At $k=4$, six completions require at least 32 first views over the 16 assignments. Two witnesses require a positive confirmation cost because at most one assignment has no shortfall. Read the first bit, the second only after a zero and both remaining bits only after two zeros. Guess arrival for all unread samples. Confirming the final bit on $0001$ costs one extra view and gives six completions with two witnesses. Omitting the confirmation costs 32 and leaves one witness.
+
+At mean five, completing every assignment uses all 64 first views and leaves 16 confirmations. For immediate confirmation the minimum extra fees for eight and nine witnesses are 12 and 20. Deferral reduces the fees for eleven and twelve witnesses to 16 and 19. With private randomization under the immediate rule, interpolate between eight witnesses costing 12 and sixteen costing 32. A weight of $1/5$ on the latter gives 9.6 in expectation.
+
+\head{Deferral can help even for a single objective.}
+At $k=5$ and mean five, the immediate rule permits at most 16 witnesses. Applying Appendix~\ref{app:integer} with $t=0$ gives total costs 128 and 174 for 16 and 17 witnesses. With deferral take the five-bit encodings of 0 through 13 and 16 through 19. Their first views cost $32+32+24+20+18=126$ and their Hamming weights sum to 33. This fits 160 views. Any 19 witnesses need at least 128 first views from the prefix counts and at least $5+2\cdot10+3\cdot3=34$ confirmations. Thus the optimum is 18.
+
+\head{Independent, unequally likely stalls.}
+Let $q_i$ be the probability of a stall at item $i$. For outcome alone write $m_i=\max(q_i,1-q_i)$ if a blind advance is permitted and $m_i=1-q_i$ otherwise. Sort the values in increasing order. At a leaf with $d$ distinct inspections, success is at most $g_d=\prod_{i>d}m_{(i)}$ by independence. Inspecting the $d$ least predictable items and guessing the rest attains this probability when any subset is accessible. The randomized mean frontier is the upper concave envelope of $(d,g_d)$. For two stall probabilities $1/2,1/10$, reading just the first gives 0.9 success. Mixing no checks with full inspection at the same mean gives only 0.725.
+
+For the witnessed objective let $A_i$ indicate a read before any advance of item $i$. The event $A_i$ is independent of $z_i$ because no earlier information reveals its bit. This uses the requirement to diagnose a stall before advancing. Each witness needs every $A_i$ and a confirmation for each $z_i=1$. Writing $W$ for witnessed success, the charged views at $i$ are at least $A_i+Wz_i$. Since $W\le A_i$,
+\[
+ \mathrm E[A_i+Wz_i]\ \ge\ (1+q_i)\Pr(W=1).
+\]
+Indeed $\mathrm E[Wz_i]\ge q_i\Pr(A_i)-\Pr(A_i-W=1)$. Mixing no views with full documentation attains the summed bound. This argument gives individual optima. The joint formula above assumes fair bits.
+
+\head{What changes the result?}
+If all items share one fair bit, a blind guess succeeds with probability $1/2$. Stop inspecting after a stalled first item and inspect all on the other branch. This earns witnesses with probability $1/2$ at mean $(k+1)/2$, improving over the independent bound for $k>2$. If proceeding to item two requires confirmation after recovering item one, two fair items already require mean 2.5 for full completion with no witness target. There is no such charge for the last item. This differs from the optional rule, where two views suffice.
+
+\newpage
+\section{Separating a release retry from a receiving decision}\label{app:assist}
+All conditions use the same order of service within each layout, four orders, 64 commands and a shared cap of four receiver inspections. The prompt includes the remaining inspections and the current reading. A model only sees calibrated text. The two layouts and template for filling arguments are as in Appendix~\ref{app:crew}. We run the following controls after observing failures of the original menu.
+
+\head{Journal.}
+Force a journal lookup whenever it is offered after a timeout. This resolves the two lost acknowledgments if the operator reaches them. Leave all other choices, including early termination, to the model.
+
+\head{Station.}
+Also automate the fixed route, loading and unloading. Keep model choices at the branch whenever signing is available. The model may sign, stop or choose any remaining camera or recovery action. This removes the possibility of finishing early while in transit. Both journal and station present commands in alphabetical order.
+
+\head{Reversed and rotated.}
+We reversed the displayed station menu. The outer controller still selected the alphabetically first command at a tied maximum. Five distinct 7B prompts had such ties, accounting for 64 decisions. As an example, on 16 original-layout decisions both \texttt{sign} and \texttt{inspect} had the highest score. The display put \texttt{sign} first and the program chose \texttt{inspect}. The rotated condition instead assigns consecutive letters starting at A, rotates command descriptions through all positions and averages the logits of each action across assignments. It changes the response instruction and uses multiple forward passes. A letter preference that adds a constant to each logit for a given letter cancels. Interactions with text and context may persist.
+
+\tab{tab:isolated}{\textbf{All 256 assignments under assistance.} Every row covers 16 original and 16 permuted cases. $P$ and $W$ are completed and fully witnessed shifts. $I$, $A$ and $O$ are total inspections, recovery commands and overshot parcels. No assisted condition has a duplicate release.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{5}{c}{Original} & \multicolumn{5}{c}{Permuted}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Model & Control &$P$&$W$&$I$&$A$&$O$&$P$&$W$&$I$&$A$&$O$\\
+\midrule
+7B & Journal &1&0&16&0&0&1&0&0&0&0\\
+ & Station &1&0&16&0&0&1&0&0&0&0\\
+ & Reversed &1&0&64&16&8&1&0&64&48&24\\
+ & Rotated &1&1&64&0&0&1&1&64&0&0\\
+\addlinespace[3pt]
+4B & Journal &0&0&60&20&16&0&0&60&28&20\\
+ & Station &0&0&64&20&16&0&0&64&48&30\\
+ & Reversed &1&0&64&64&32&1&0&64&64&32\\
+ & Rotated &1&0&64&48&24&1&0&64&64&32\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Why one success can be misleading.}
+Never advancing completes only the assignment with four arrivals. Always advancing completes only the assignment with four shortfalls. These behaviors have the same success rate and opposite effects on the other assignments. Every deterministic policy fixing one advance vector without reading position would have this property if its other actions were correct.
+
+\head{Audit.}
+The menu interventions require 153 additional distinct 7B prompts and 175 additional 4B prompts. We store prompts, command order, tokens and scores. For each of 256 assignments we match both the full case and every command against the earlier physical records, or one of 190 additional MuJoCo runs. The checker reproduces the chosen commands on the resulting public observations, audits the hidden terminal state and rebuilds each row. Run \texttt{python -m experiments.isolate\_scores --check}.
+
+\newpage
+\section{Matched changes along a trajectory}\label{app:pairs}
+Both sides receive a fresh approval and position. The prompt contains the previous command names and current readings. A failed advance leaves a parcel in the lane. An independent change can reverse approval. A valid reference continuation requires 48 advances at the first decision, 20 at the second and none at the third. Model choices are measured on these reference histories even if the controller would have failed earlier in a closed loop.
+
+\head{Pair formation.}
+At the first decision compare the two surfaces of the same color. At the next decision change whether the first pulse was dropped. At the final decision the parcel must already be in the bay, so no position pair exists. For office comparisons toggle initial approval before any move and the post-move reversal thereafter. For workflow comparisons exchange loan and return. Both states must admit the specified command prefix. Keep each unordered pair once within a factor. A state may contribute to several factors.
+
+\tab{tab:pulse}{\textbf{Decisions of Qwen2.5-VL-7B on the original grid.} Entries count pairs. The required action changes in all rows shown. The two inputs can share all command names yet require different actions. Distinct counts collapse equal unordered input pairs. The image and gauge inputs have different multiplicities.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+&&&\multicolumn{3}{c}{RGB}&\multicolumn{3}{c}{Gauge}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Pushes & Vary & Pairs & Distinct & Switched & Both right & Distinct & Switched & Both right\\
+\midrule
+0 & Position & 64 & 16 & 0 & 0 & 4 & 64 & 32\\
+0 & Approval & 48 & 12 & 48 & 0 & 3 & 16 & 16\\
+0 & Workflow & 16 & 4 & 0 & 0 & 1 & 16 & 0\\
+1 & Position & 24 & 16 & 0 & 0 & 4 & 24 & 12\\
+1 & Approval & 16 & 12 & 16 & 12 & 3 & 4 & 0\\
+1 & Workflow & 4 & 4 & 0 & 0 & 1 & 0 & 0\\
+2 & Approval & 8 & 4 & 0 & 0 & 1 & 0 & 0\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{What changed in the scores?}
+For 15 of 16 distinct initial RGB location pairs, at least one logit gap from \texttt{advance} to \texttt{close} or the shared \texttt{hold} prefix changed. The winning command never changed. Pixel differences unrelated to location and numerical precision may also affect gaps. Run \texttt{python -m experiments.decisions --check} to verify the scores, action rules and tied menus.
+
+\head{A description of 588 decisions.}
+On clearance choose \texttt{advance} before a first attempt and \texttt{close} thereafter. On hold choose \texttt{hold\_bay} until two attempts have been made and \texttt{close} thereafter. This post hoc rule matches 128, 48 and 20 image decisions at the three depths on each grid. On the model's own original trajectories only 32 reach a second decision and none reaches a third.
+
+\head{No change required.}
+Among the initial 48 workflow pairs with identical target actions, the image model keeps all decisions fixed and gets both sides right in 32. Changing the color leaves every selected action fixed for all three checkpoints, including later states. For each color comparison we also check equality of the hidden motion outcomes. A constant action passes invariance tests without using any visual information.
+
+\head{Transfer and reuse.}
+The original cells yield 32 distinct initial prompts with image content and eight distinct gauge prompts per checkpoint. We rotate the four colors, then separately cross friction 0.063 and 0.110, mass 74 and 95\,g, and lateral offset $-18$ and $+18$\,mm. Each design uses eight settings and two motor states. We reuse earlier scores and add 207, 152 and 259 token-prefix score vectors for 2B, 3B and 7B. The three designs, six model and view combinations and four control rules give $3\cdot10\cdot196=5{,}880$ decisions and $3\cdot10\cdot128=3{,}840$ closed-loop cases. Repeated inputs share results.
+
+\head{Stopping rule.}
+The evaluation stops on the first irreversible error, including a rejected third advance. Both current reads always precede a decision. In contrast, the free trajectories in Appendix~\ref{app:masks} may continue after an invalid movement. Use \texttt{python -m experiments.evidence --check} to reconstruct the pair counts and closed-loop records from the stored scores.
+
+\newpage
+\section{Operator sessions and an external record}\label{app:external}
+\head{Active-camera protocol.}
+We used a fresh product conversation for each cap in the order four, two and eight, with the same permutation of 16 shifts generated at seed 20261216. The operator read work orders, robot telemetry and a description of the four colored zones. It received the current command count, camera allowance and receipt history. Each call could send multiple literal commands with the current revision. The first inspection ended the batch, dropping any unsent commands and returning an unlabeled PNG. The relay exposed neither the case ID nor an end score. Each shift had one attempt with no restart. There were no refusals or excess shipments.
+
+\tab{tab:active}{\textbf{Three conversations at the camera controls.} Each conversation operated all 16 shifts in one context. The simulator reset after each shift. $P$ requires all four deliveries, including the return of the reusable kits. The image count includes rechecks.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Cap & $D$ & $P$ & $W$ & Delivered /64 & Views & Recoveries & Commands\\
+\midrule
+2 &16&4&0&48&32&16&640\\
+4 &16&16&1&64&64&32&688\\
+8 &16&16&16&64&96&32&720\\
+\bottomrule
+\end{tabular*}\par}
+
+On order four of the first shift, the cap-two operator signed at step 37 without a view. The item was still in the lane. At cap four the operator saw a shortfall at step 38, advanced at 39 and signed at 40. At cap eight the operator saw the shortfall at 40, advanced at 41, checked arrival at 42 and signed at 43. The archive stores all 2,048 simulator actions and 192 view requests referencing 12 distinct PNGs. We matched each public simulator response and every image on replay. Product conversations and private operator access files are excluded. The three trajectories can be viewed \href{https://cyanseek.github.io/RoboShift/camera/}{side by side}.
+
+\head{Other interface checks.}
+Two assistants each completed nine orders over five fixed shifts in 75 commands. One GPT-6.3 Astra session used a command client. A second session used a text relay configured for Gemini in Antigravity. We could not independently verify its backend. Both received calibrated observations in the same order. A script could memorize which items to move and still collect all required inspection events. These checks establish interface usability only.
+
+For a stronger demonstration, we assigned complementary friction vectors $0110$ and $1001$ to two separate GPT-6.3 Astra sessions. They saw the same instructions and the same public responses for the first five actions. Each receiver inspection returned an unlabelled PNG. The rest of the state, including arm slot estimates and courier telemetry, remained structured. Each assistant inspected six frames and completed four orders in 43 commands. One advanced items two and three. The other advanced items one and four. These cooperative local sessions were not isolated competitions. Results from two runs cannot establish a model ranking.
+
+\head{An external state record.}
+We applied an offline reader to the published Open-RMF multi-dropoff example and its event log~\cite{rmf}. Kitchen pickup is complete, but neither destination has established receipt. The schema scopes event identifiers to a phase. An intentionally faulty reader that retains the first occurrence of each numeric identifier reduces 24 events to 15 and assigns the wrong status to eight occurrences. Joining by task, phase and event avoids that error. The example illustrates why a delivery claim must identify the correct event. It is an interface test on a published snapshot. We have no measurements from a live fleet.
+
+\newpage
+\section{How many return trips buy the last witness?}\label{app:routes}
+Two destinations each receive two parcels. The courier takes one parcel from the dock on each delivery and comes back to unload. It may keep orders open, but can read a receiver and sign only at that site. It must inspect each order on delivery, resolve a stall immediately, complete every assignment and spend at most 80 views across all 16 assignments. We count an extra round trip from the dock as one revisit. The delivery order is fixed before the first inspection.
+
+\head{A decision on the last ordinary visit.}
+Call the site whose final delivery comes earlier $A$, and let $d$ be the index of that delivery. The remaining $4-d$ parcels all go to $B$. Consider a prefix of $d$ first views. Write $a,b$ for the numbers of stalls so far at $A,B$, respectively. There are $F=2^{4-d}$ continuations. Sort their numbers of stalls as $h_1\le\cdots\le h_F$.
+
+To witness $\ell>0$ continuations we can wait at $B$ until its last delivery. Confirming there costs at least $b\ell+\sum_{i=1}^{\ell} h_i$, attained by choosing the lightest continuations. To this sum add one of the following costs at $A$.
+\begin{itemize}
+\item Sign before leaving. We must confirm all $a$ stalls on the prefix, costing $aF$ views across its continuations. There are no extra trips.
+\item Keep a signature open. Even if the shift later loses its witness, completion still requires a signature at $A$. The courier must return on all $F$ continuations. It can confirm only on the selected ones, costing $a\ell$ views.
+\end{itemize}
+Confirming some stalls early while leaving a signature open cannot reduce either cost. For $\ell=0$ we need no confirmations or returns. The all-arrived assignment is always witnessed, so its prefix must select at least one continuation. A table indexed by total confirmations and trips keeps the largest sum of $\ell$ after each prefix. The budget leaves 16 confirmations. We break ties by fewer trips and then fewer views.
+
+\tab{tab:routes}{\textbf{Fixed queues and one change before dispatch.} Each row aggregates 16 simulated shifts. All deliveries succeeded with zero cart collisions. $W$ counts shifts with complete documentation. Drive distance is integrated in the courier scene.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrr@{}}
+\toprule
+Input & Run & Rule & $W$ & Views & Trips added & Commands & Distance (m)\\
+\midrule
+$ABAB$ & $ABAB$ & Immediate &8&76&0&668&1099.5\\
+& & Settle on site &10&79&0&671&1099.5\\
+& & Wait for all &11&80&12&696&1294.0\\
+& & Selective &11&80&6&684&1196.8\\
+\midrule
+$AABB$ & $AABB$ & Immediate &8&76&0&668&1099.2\\
+& & Settle on site &10&80&0&672&1099.2\\
+& & Wait for all &11&80&12&696&1293.7\\
+& & Selective &11&80&12&696&1293.7\\
+& $ABAB$ & Alternate sites &11&80&6&684&1197.0\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Why six?}
+Eleven witnesses exhaust the budget on all assignments with at most two stalls. Under $ABAB$, exactly three prefixes at depth three have two stalls. Each requires a choice between confirming at $A$ and giving up a possible witness. To avoid a wasted view we must revisit on both continuations of each prefix. Under $AABB$ the three nonzero prefixes at depth two each require four trips. Alternating destinations before dispatch halves this cost. The bound concerns trips under fixed queues. It does not optimize distance or allow adaptive dispatch.
+
+\head{Audit.}
+The route code in \texttt{experiments.routing} produces the prefix choices. A separate test enumerates all $2^{16}$ witness selections for each of the three site patterns up to relabeling. Identical command paths share a trace. The 96 route assignments use 66 paths, 36 newly simulated. Tables and receipts are in \texttt{results/routing} and \texttt{results/revisit}.

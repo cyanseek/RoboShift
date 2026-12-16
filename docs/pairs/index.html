@@ -32,7 +32,8 @@
 <section class="method"><h2>What makes a pair?</h2>
 <p>Each side gets fresh office and camera information before a choice among four actions. The designated observation changes. Location pairs vary friction at the start or whether the first push took effect later. Color pairs change only the appearance of the item. The new fixtures are aligned by release zone and retain their own IDs. All images are MuJoCo renders.</p>
 <p>Each design has 128 first choices, 48 after one authorized push and 20 after two. The later states use valid reference histories even when the model would have made an earlier mistake. Identical inputs reuse a response. Counts are per scenario.</p>
-<p>All 128 initial RGB choices of the 7B model agree with a rule that reads only approval. Later choices diverge. This comparison describes behavior under one prompt and action constraint. It cannot identify what the model attended to.</p>
+<p>All 128 first RGB choices by the 7B model match a rule using only approval. Add the number of earlier attempts and the rule describes all 588 RGB choices across the three designs. This post hoc fit cannot establish what the model recognized.</p>
+<p>In 15 of the 16 distinct location pairs at least one first-token score gap changed. The winning action never changed. <a href="https://github.com/cyanseek/RoboShift/tree/main/experiments/EVIDENCE.md">Check score gaps and choices ↗</a></p>
 <div class="downloads"><a href="../data/pairs-choices.csv">All choices ↓</a><a href="../data/pairs-pairs.csv">Pair counts ↓</a><a href="../data/pairs-executions.csv">Closed-loop traces ↓</a><a href="https://github.com/cyanseek/RoboShift/tree/main/results/paired/">Images and scores ↗</a></div></section>
 <section class="method"><div class="eyebrow"><b></b> Separate stress test · scripted policies</div>
 <h2>What if neither zone fits?</h2>

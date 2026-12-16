@@ -57,6 +57,12 @@ jobs:
         run: python -B -S -m experiments.border --check
       - name: Verify assisted shifts
         run: python -B -S -m experiments.isolate_scores --check
+      - name: Verify confirmation timing and courier routes
+        run: |
+          python -B -S -m experiments.decisions --check
+          python -B -S -m experiments.revisit --check
+          python -B -S -m experiments.routing --check
+          python -B -S -m tools.budget_page --check
       - name: Check replay exports
         run: python -B -S -m tools.studies --check
       - name: Check movie transcripts and chapters

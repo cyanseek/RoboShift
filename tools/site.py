@@ -33,7 +33,7 @@ TEMPLATE = """<!doctype html>
     <h1>{{回执到了。<br><em>货呢？</em>|It says sent.<br><em>Did it arrive?</em>}}</h1>
     <p>{{把一班工作交给 AI。它要看工单、指挥机械臂和配送车，还得查清现场发生了什么，才能签收。|Put one assistant in charge of a work queue, a robot arm and a courier. Can it verify each delivery before signing off?}}</p>
     <div class="buttons"><a href="#operator" class="primary">{{看模型怎么做|Compare agents}} <span>↓</span></a><a href="@ROOTdownloads/RoboShift-lab.zip" download class="secondary">{{下载工作台|Download lab}} <span>↘</span></a></div>
-    <div class="fresh"><a href="camera/index.html">{{看 GPT 的 48 班记录|48 shifts with GPT}} →</a><a href="pairs/index.html">{{换位置，Qwen 改动作吗？|Test Qwen on matched pairs}} →</a></div>
+    <div class="fresh"><a href="camera/index.html">{{看 GPT 的 48 班记录|48 shifts with GPT}} →</a><a href="pairs/index.html">{{换位置，Qwen 改动作吗？|Test Qwen on matched pairs}} →</a><a href="budget/index.html">{{少跑六趟怎么送？|Six fewer return trips}} →</a></div>
     <small><a href="https://github.com/cyanseek/RoboShift">GitHub ↗</a> &nbsp; · &nbsp; {{MuJoCo 仿真 · 本地运行 · 无需 API 密钥|MuJoCo simulation · Runs locally · No API key}}</small>
   </div>
   <div class="lead">
@@ -126,6 +126,7 @@ TEMPLATE = """<!doctype html>
     <a href="@ROOTdata/traces.jsonl.gz" download>{{528 条仿真轨迹|528 shift traces}} <small>JSONL.GZ ↓</small></a>
     <a href="@ROOTdata/handoff-summary.csv">{{交班成绩|Takeover scores}} <small>CSV ↓</small></a>
     <a href="@ROOTdata/handoff-rollouts.csv">{{交班动作|Takeover runs}} <small>CSV ↓</small></a>
+    <a href="budget/index.html">{{五种配送方案|Five dispatch rules}} <small>{{算一算|Calculator}} ↗</small></a>
     <a href="@ROOTdata/budget.json">{{相机检查上界|Inspection limits}} <small>JSON ↓</small></a>
     <a href="@ROOTdata/inspection.json">{{交班最少操作与策略|Minimum-cost takeover trees}} <small>JSON ↓</small></a>
     <a href="@ROOTdata/crew-summary.csv">{{整班操作成绩|Full-shift scores}} <small>CSV ↓</small></a>
@@ -176,8 +177,8 @@ def render(lang):
     def t(c,e):
         return c if zh else e
     root = "../" if zh else ""
-    title = t("RoboShift · AI 怎样接管一班机器人的工作？","RoboShift | Computer use and robot-use agents in MuJoCo")
-    desc = t("给 AI 一张工单，让它指挥机械臂、配送车和收货台。看真实仿真回放、对比 Qwen 选择、下载可复核的评测和 MCP 工作台。","A robot-use agent benchmark spanning work orders, manipulation, mobile delivery and physical verification. Watch replays, compare Qwen decisions or run the local MCP workbench.")
+    title = t("RoboShift · 配送机器人与电脑操作智能体评测","RoboShift | Robot delivery benchmark for computer use and robot use agents")
+    desc = t("同一个助手从电脑接单、机械臂操作、移动机器人配送到核验收货。看 GPT 的签收记录、Qwen 配对测试和 MuJoCo 仿真视频，下载 MCP 工作台和数据。","Run work orders, robot arm manipulation and proof of delivery in MuJoCo. Compare GPT and Qwen decisions or try the local MCP workbench.")
     source = re.sub(r"\{\{([^{}|]+)\|([^{}]+)\}\}",lambda m:t(*m.groups()),TEMPLATE)
     pairs = ""
     for side,group,copy in [("A","north",t("已入格，签收","In bay · Sign")),("B","south",t("差一格，补推后复查","In lane · Advance and recheck"))]:
