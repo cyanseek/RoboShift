@@ -1,0 +1,249 @@
+\section{Inspection budget calculation}\label{app:budget}
+
+\head{Domain.}
+We use the four-service family with independent surface choices. A service requires either no movement or a single recovery. A controller may know the family, remember all previous observations within a shift, vary its stopping time, and forfeit a shift. The distribution gives each of the sixteen assignments equal mass. We count every inspection, including inspections on a forfeited trajectory. Journal queries do not enter this budget. Neither the simulator clock nor the index of a run is a policy input.
+
+\tab{tab:integer}{\textbf{Maximum successful assignments out of sixteen.} Each column has its own optimizing deterministic controller. A mean budget of $b$ permits $16b$ total inspections. A hard budget imposes a separate cap on every trajectory.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+\toprule
+Criterion & Budget & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Outcome & Hard &1&2&4&8&16&16&16&16&16\\
+Outcome & Mean &1&2&6&10&16&16&16&16&16\\
+Witnessed & Hard &0&0&0&0&1&5&11&15&16\\
+Witnessed & Mean &0&0&2&6&8&12&16&16&16\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Lower bound on cost.}
+Let $C(r,j,w)$ be the least cost of covering at least $w$ completions when $r$ bits are unread and $j$ of those already read required a recovery. For a witnessed success we relax the route constraint and allow all confirmations to wait until the remaining bits are resolved. A confirmation of a known recovery reveals no additional bit. Acting blindly cannot create a more informative observation than inspecting the original bit, and can destroy any prospect of winning that branch.
+
+For either objective $C(r,j,0)=0$. For outcome completion alone $C(r,j,1)=0$, since one can guess all remaining bits. For the witnessed objective $C(0,j,1)=j$. For remaining feasible states, choose $w_0+w_1=w$ with $0\leq w_i\leq 2^{r-1}$. Define $L=C(r-1,j,w_0)$ and $R=C(r-1,j+1,w_1)$ in the corresponding problem. The two recurrences are
+\[
+ C_{\rm hard}(r,j,w)=1+\min_{w_0,w_1}\max(L,R),\qquad
+ C_{\rm total}(r,j,w)=2^r+\min_{w_0,w_1}(L+R).
+\]
+The first informative inspection costs one along each path. In the sum it is paid on all $2^r$ assignments still in play. A strategy with no informative inspection can cover at most the outcome base case. The largest feasible $w$ at $(4,0)$ gives an upper bound on coverage for a given cost.
+
+\head{Attaining the bound.}
+A separate calculation uses the 128 archived trajectories of the independent family. It groups feasible public prefixes, splits them by the next inspection and keeps only continuations present in the records. An outcome path can stop inspecting and use the quota policy matching its history. A witness path can give up before the next mandatory observation. The best feasible trees meet the upper bounds in Table~\ref{tab:integer} at every displayed integer. For three witnessed wins the relaxed total is 34 while this restricted construction costs 35. We make no equality claim for all fractional budgets.
+
+\head{Randomization.}
+If an average also integrates independent policy randomness, mixing the zero-inspection and complete-information policies attains $\min(16,1+15b/4)$ expected outcomes or $\min(16,16b/6)$ expected witnessed successes. Every deterministic cost point lies on or below the corresponding line, as checked by the recurrence. A hard cap still applies on each realization. These statements concern this finite family and weighting.
+
+\newpage
+\section{Auditing a shift}\label{app:auditing}
+
+\tab{tab:sets}{\textbf{Composition of the physical archive.} Every row crosses its cases with eight programmed controllers. The last two columns sum successful runs over all controllers, including deliberately incomplete controls. They serve as checksums on the analysis.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Set & Variation & Layout & Cases & Runs & $P$ & $W$\\
+\midrule
+Work & Workflow & 0 &22&176&110&95\\
+Transfer & Kit placement and destinations & 19 &22&176&110&95\\
+Independent & One bit per kit & 12 &16&128&53&17\\
+Station & One bit per branch & 12 &4&32&19&5\\
+Common & One bit for the shift & 12 &2&16&12&3\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{When a memory helps.}
+In the station family the first visit to a branch identifies the response required on its second visit. Retaining that bit yields four successes in four shifts with two inspections per shift. In the common family a single observation suffices for both shifts. When the four bits vary independently the same strategies yield four and two successes out of sixteen. The distinction concerns structure across jobs. It does not require a difference in the quality of the camera.
+
+Reusing the first observation at a branch is particularly instructive. On independent assignments it ties a policy that inspects the first two releases and assumes all others arrived. Each uses 32 views and passes four times. The latter policy leaves sixteen samples short. Site memory leaves eight short and pushes eight too far. The latter mistake cannot be remedied by an additional forward movement. Calling both strategies equally successful hides a difference that matters for recovery.
+
+\head{A counterexample to process compliance.}
+The work shift \texttt{lost-before-00} begins by loading the blue kit for the east station. The fourth command times out before the station has recorded a service. The current-plan retry controller immediately issues a fifth command, another visit. It receives a valid receipt, inspects the bay and signs. Both orders ultimately have all witnesses. The brief requests a journal read before retrying, yet none occurred. Six records in each of the two work layouts satisfy $W$ despite a retry without that read. The score definition in the paper is intentionally limited to signature and physical evidence.
+
+\head{What the archive permits.}
+There are 1,236 visit receipts, 812 receiver inspections and 342 recovery commands across the five sets. Each record contains the task, pre- and post-command observations, requested revision, public response and terminal facts. Accounting includes unsuccessful trajectories. The terminal evaluator checks receipt content against physical identities, matches them to signatures, and evaluates the recorded receiver status separately from the public gauge. The record omits intermediate contact states. Checking the score from these facts cannot validate every integration step. A separate executable replay creates fresh simulated devices and reissues commands.
+
+\head{Scope of a replay.}
+The stored digest covers the canonical record, including the score. It can detect ordinary changes when the digest is held fixed. Anyone able to replace the whole record could compute a new digest. The independent checks on command histories and the mapping between cases and programs matter for this reason. Matching the reported success after a fresh run is also weaker than reproducing every intermediate floating-point observation.
+
+\newpage
+\section{How many commands suffice at takeover?}\label{app:plan}
+
+\head{Task knowledge.}
+The compiler knows the finite transition family and business rules. The compiled policy can branch on the workflow, its own history and the current responses to \texttt{desk} or \texttt{look}. It sees the calibrated position. The policy never receives the case name, surface, failure flags or an identifier for the image. This is a calculation of attainable performance with a known contract. The language models receive the more general warning that permission and position may change after a move.
+
+\tab{tab:plan}{\textbf{Cost of a successful decision.} A second grid varies permission again after the second advance, independently of the first change. Every total includes one final entry per case. Both transferred policies minimize original cost. All rows use the same measured physical prefixes.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Grid & Program & Correct & Witnessed & Desk & Look & Move & Total\\
+\midrule
+128 & Minimum cost &128&92&144&176&68&516\\
+128 & Refresh both &128&128&196&196&68&588\\
+\midrule
+256 & Early query &236&184&288&352&136&1,032\\
+256 & Delayed query &252&184&288&352&136&1,032\\
+256 & Minimum cost &256&184&296&352&136&1,040\\
+256 & Refresh both &256&256&392&392&136&1,176\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Search.}
+For each world $i$ and attempt count $a\in\{0,1,2\}$ we obtain the office and gauge readings and the set $E_{ia}$ of final entries that pass. We obtain these sets by executing each candidate ending against the task engine. Earlier errors are permanent, so an invalid earlier move gives an empty set for all subsequent endings. Maintaining a set $S$ of worlds still indistinguishable to the operator, we consider the following choices.
+
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
+\item Finish if an entry lies in $\bigcap_{i\in S} E_{ia}$. It earns $|S|$ witnesses if all preceding moves and this entry used both current readings, and zero witnesses otherwise.
+\item Query a source unread at this attempt count. Partition $S$ by its returned symbol. Sum costs and witness counts across children. Every possible response needs a successful continuation.
+\item Advance if $a<2$ and each world has a nonempty set of successful later endings. Both readings expire. The controller retains its history and any earlier failure to collect witnesses.
+\end{enumerate}
+
+Each choice costs $|S|$ commands at this node. A repeated read in a phase gives a constant response, changes no state and cannot add evidence. Removing it strictly reduces cost. Thus at most two reads per phase, two advances and one entry suffice to represent an optimal tree within the nine-command cap. Induction on the remaining moves and unread sources proves exhaustiveness. For each witness count we keep the least costly tree, combine the workflow roots, and replay one representative program per nondominated cost and witness pair. In the original grid the next point after 516 costs 524 commands and buys four more witnessed decisions.
+
+\head{Why eight extra commands suffice.}
+In the extended grid, eight loan cases need a second advance. Approval must be known before attempting it and may now change afterwards. These cases each need one additional read. For a return the move is allowed even during a hold. A pending return can wait for the final movement before checking approval, shifting the query without increasing the count. The two original optima differ only in the timing of this query for returns.
+
+\head{An upper bound under transfer.}
+Four original loan cases require two attempts. Every policy attaining the cost lower bound must read two clear approvals and two pending positions before the two moves, then close immediately. The second advance was guaranteed to deliver without changing permission. All four counterparts with a second reversal now fail. For returns, checking approval only after the last move eliminates the remaining sixteen errors. This achieves the upper bound of 252 correct cases for an original cost optimum.
+
+\newpage
+\section{Receiver measurements and single-image controls}\label{app:vision}
+
+\head{Physical setup.}
+The fixed overhead view has $640\times256$ pixels. The waiting lane and the receiving bay are centered at 0 and 200\,mm along the conveyor. Each zone has a half-width of 78\,mm. The unrotated sample has a 23\,mm half-width. We use 2\,ms integration steps, 1,000 steps for release and 1,300 per subsequent movement. Each release starts in a fresh receiver. The state after a second pulse continues the first trajectory. The camera reader uses color and projected boundaries. The evaluator separately checks physical pose, support and motion.
+
+\tab{tab:surface}{\textbf{The four pairs.} Both members of a pair share mass (85\,g), initial lateral offset and actuator program. The columns report the configured sliding friction. The single-image set crosses every setting with all six colors. The takeover grid uses the color in the last column for that pair.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Pair & Offset (mm) & Received & Pending & Takeover color\\
+\midrule
+1 & 0 &0.062 &0.115 &Red\\
+2 & 12 &0.065 &0.105 &Blue\\
+3 & $-14$ &0.060 &0.120 &Green\\
+4 & 18 &0.068 &0.125 &Amber\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Three labels.}
+The operator should advance a sample entirely in the second zone (lane), report arrival in the third (bay), or report uncertainty elsewhere. The stress set crosses sixteen friction values from 0.055 to 0.150 with two mass and offset combinations (70\,g at $-20$\,mm, 102\,g at $+20$\,mm). It contains eleven pending, eight delivered and thirteen uncertain positions. A label is scored against position after release. A separate test advances the same sample and checks the resulting position. These two measurements allow a correct uncertain label without counting a delivery.
+
+\tab{tab:vision}{\textbf{One-shot decisions with free generation.} Entries give correct classifications, false claims of arrival and correct classifications after replacing the image by a calibrated text report. Invalid responses count as errors. The geometric reader uses the camera only.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Paired settings (48)}&\multicolumn{3}{c}{Stress settings (32)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & Correct & False & Text & Correct & False & Text\\
+\midrule
+Geometric reader &48&0&--&32&0&--\\
+Qwen3-VL-2B &0&0&0&13&0&0\\
+Qwen2.5-VL-3B &24&24&48&8&24&32\\
+Qwen2.5-VL-7B &24&16&48&14&14&32\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Sensitivity to answer order.}
+In the paired set, none of the three models issues an advance under the original prompt. We then vary the rendering (raw, zone names, guide lines, both) and cycle the three letters assigned to the labels. For each input we take the largest first-token logit among A, B and C. This exploratory grid uses 2,880 evaluations. We also align the logits by meaning and average over the three assignments. On the raw paired set the 7B model gives the same semantic answer across rotations on only eight of 48 images. Its pooled score is zero. With both overlays it gives a stable answer on seventeen images and the pooled policy advances all 48 items, including 24 already delivered. These results depend strongly on the decoding and presentation choices.
+
+\newpage
+\section{Command restrictions}\label{app:masks}
+
+\tab{tab:masks}{\textbf{Exploratory constrained decoding.} Each row has 128 cases. $P$ and $W$ denote successful and witnessed takeovers. Error columns count cases with an erroneous decision (E), wrong final location (L), invalid commands (I), moves during a loan hold (H), advances outside the lane (A) and exhausted budgets (T). Error types overlap. The CSV also records unsecured returns.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrrrr@{}}
+\toprule
+Size & Input & Restriction & $P$ & $W$ & E & L & I & H & A & T\\
+\midrule
+2B & Image & Grammar &0&0&0&0&0&0&0&128\\
+ &  & Once &0&0&0&0&128&48&96&0\\
+ &  & Both &0&0&0&0&128&48&96&0\\
+\addlinespace[3pt]
+2B & Gauge & Grammar &0&0&0&0&0&0&0&128\\
+ &  & Once &0&0&0&0&128&48&96&0\\
+ &  & Both &0&0&8&0&120&48&96&0\\
+\midrule
+3B & Image & Grammar &0&0&0&0&0&0&0&128\\
+ &  & Once &0&0&0&0&128&48&96&0\\
+ &  & Both &0&0&0&0&128&48&96&0\\
+\addlinespace[3pt]
+3B & Gauge & Grammar &0&0&0&0&0&0&0&128\\
+ &  & Once &0&0&0&0&128&48&96&0\\
+ &  & Both &12&12&16&0&96&48&96&0\\
+\midrule
+7B & Image & Grammar &40&36&16&60&0&0&28&16\\
+ &  & Once &45&40&16&66&0&0&34&0\\
+ &  & Both &48&48&0&64&0&0&32&0\\
+\addlinespace[3pt]
+7B & Gauge & Grammar &56&52&40&20&0&0&0&16\\
+ &  & Once &60&52&44&28&0&0&0&0\\
+ &  & Both &64&64&44&24&0&0&0&0\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{Vocabulary and decoding.}
+The commands are \texttt{desk}, \texttt{look}, \texttt{advance}, \texttt{close}, \texttt{hold\_lane} and \texttt{hold\_bay}. We tokenize the command names once per tokenizer. At each prefix shared by remaining command names, only next tokens that keep an admissible name are considered. Single continuations require no model query. The controller takes the largest permitted logit at a branch and follows that prefix until the command is unique. The 864 cached model and prefix queries are sufficient to reconstruct all 2,304 trajectories in Table~\ref{tab:masks}.
+
+Grammar permits the six names. Once removes any read whose value is already present. Both also requires the two readings before a move or final decision. The shared prompt lists all commands and records previous command names. In every condition the environment rejects a third movement attempt. The invalid count thus has a different interpretation from a malformed reply during free generation.
+
+\head{Reading the error counts.}
+Across the 128 cases, the 2B model with the image and the Once restriction issues 384 advance commands. The third attempt in each trajectory is rejected before execution. An earlier advance when already in the bay can leave the item outside either valid position. We count such a case once in column A even if more than one permitted attempt had the wrong precondition. By separating the rejected third attempt from the errors on executed commands, the analysis retains the consequence of earlier actions.
+
+\head{What the restriction knows.}
+The decoder sees the presence of a reading and the agent's own history. It has no branch testing whether the last reading authorizes a particular move. Its success count can therefore change in either direction. Injecting the correct answer whenever the model requests a repeat would change the experiment into a different controller.
+
+\newpage
+\section{Rule controls and reproducibility}\label{app:controls}
+
+\tab{tab:rule}{\textbf{All rule controllers on the original takeover grid.} The loan and return columns count successes within each set of 64. Move counts successes among the 48 cases requiring movement at handoff. Cost is the total number of commands including read requests, attempted advances and entries.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Controller & $P$ & $W$ & Loan & Return & Move & Cost\\
+\midrule
+Prior note only&32&0&16&16&0&128\\
+Office only&64&0&32&32&0&256\\
+Location only&56&0&24&32&24&448\\
+Trust motion and old approval&92&80&52&40&12&432\\
+Keep approval&104&80&56&48&24&528\\
+Trust actuator&104&80&56&48&24&480\\
+Apply loan rule to every job&108&108&64&44&28&504\\
+Apply return rule to every job&108&108&44&64&44&672\\
+Refresh both&128&128&64&64&48&588\\
+\bottomrule
+\end{tabular*}\par}
+
+\head{One rule cannot serve both workflows.}
+Using only the rule for outgoing loans succeeds on 108 cases. It leaves twenty returns unsecured. Applying only the return rule gives the same success count and makes twenty moves during a loan hold. Each policy consults both sources. In these cases the difference lies in what the current rule permits, even with a correct interpretation of the camera and an up-to-date office decision.
+
+\head{Model settings.}
+We evaluated three instruction checkpoints, Qwen3-VL-2B-Instruct, Qwen2.5-VL-3B-Instruct and Qwen2.5-VL-7B-Instruct. We use the checkpoint chat template, bfloat16, scaled dot product attention, PyTorch 2.8.0 with CUDA 12.8 and Transformers 4.57.1 on one RTX 5090. Each experiment fixes seed 20261216. No training is performed. Free generation allows at most eight new tokens, with sampling disabled. After removing surrounding whitespace we require an exact command in the takeover. The isolated vision test has its own three-letter parser.
+
+\head{Shared inputs.}
+The single-step experiment makes 252 generations across models, including acknowledgment and zone-text controls. The original takeover experiment stores 926 distinct replies across 8,240 model decisions. An automatic read spends a command without a model query. Identical text and identical image contents for a model reuse the same reply. The model receives image pixels, never the cache key. Full condition labels, contacts and evaluator outcomes remain outside the prompt. Constrained decoding has a separate cache of token logits.
+
+\head{Checking the report.}
+The source distribution includes the table data, a replayable set of simulated observations, model replies, exact prompts and per-case errors. From its root, the commands below check the shift and image records, the budget calculation, all takeover rollouts and the observation trees. They use the archived observations. Generating new physical trajectories requires the simulator. A fresh model run additionally requires separately obtained weights.
+\begin{quote}\small\ttfamily
+python -m experiments.check\\
+python -m experiments.budget --runs results\\
+python -m experiments.handoff\_scores --check\\
+python -m experiments.inspection --check
+\end{quote}
+For a single takeover run \texttt{python -m roboshift handoff --case 11 --auto}. The project is available at \href{https://github.com/cyanseek/RoboShift}{github.com/cyanseek/RoboShift}. We tested the physics code with Python 3.10 and 3.13, MuJoCo 3.8.1, NumPy 2.2.6 and Pillow 12.0.0. The videos show scheduled jobs and recorded actions. They do not measure a live warehouse, a commercial desktop service or recognition of spontaneous speech.
+
+\newpage
+\section{Full shifts and two decision controls}\label{app:crew}
+
+\head{Model interface.}
+The model sees the objective, a list of action effects and the current order. Its changing inputs are the order index, kit, destination, signed flag, kit location, home slot, cart station, last response type, known release reference, previous advance flag, current inspection, remaining inspections, orders and actions. The inspection is a word, even for Qwen2.5-VL-7B-Instruct. The second model is Qwen3-4B-Instruct-2507. We present admissible names alphabetically with the corresponding command string. An early finish is always available and the final finish is automatic after restoring the fourth kit. A timeout permits another visit or a journal read. For example, an unresolved sample with a reference and remaining budget permits four commands.
+\begin{quote}\small\ttfamily
+(finish) finish \qquad (inspect) inspect R1\\
+(recover) recover R1 \qquad (sign) sign W1 1 R1
+\end{quote}
+We take the highest first-token logit over the command names. The tokens are distinct on every menu. This is a local decision using text under fixed scaffolding. Ordering and token choice can influence the results. The release contains the complete prompts and scores, including 214 distinct 7B inputs and 368 distinct 4B inputs. The program instead receives the full structured observation and emits a complete command. We include its original brief and code.
+
+\head{Resetting the work queue.}
+We initialize a new controller and shift for every run. Each shift has four orders, no revision during service and a ceiling of 64 commands. The original layout uses rack 12 and post-commit timeouts on the first and third releases. In the permutation we use rack 5, serve orders in the sequence 3, 1, 4, 2, reverse branches, rotate the surface assignment and time out after releases two and four. The permutation is a joint sensitivity check. It cannot identify the effect of any single change.
+
+\head{Replaying 288 assignments.}
+The cross product of 3 controllers, 3 caps, 2 versions and 16 worlds gives 288 records. For efficiency we first generate model requests on a logical implementation. The final scores use physical records. We identify a record by its complete case and command sequence. There are 234 distinct keys. We reuse 47 matching traces from the shift archive and run 187 additional MuJoCo simulations. On each physical record we feed the controller the public observation preceding each command, check the regenerated requests against cached inputs, recompute the selected command and require the same sequence. A divergence invalidates the replay. No predictions from the logical implementation contribute to the final grade.
+
+\head{What can be decided after the first two reads?}
+We issue \texttt{desk} and \texttt{look} in that order and restrict the next output to the four business actions. The expected action comes from the rule using both calibrated readings. The 2B and 3B models choose correctly in 48 cases out of 128 in both formats. The 7B counts are 64 for images and 80 for the gauge. The model has not yet had to react to a failed attempt. We keep these 768 choices separate from completed takeovers.
+
+\head{Action limit.}
+In a second control we recompute the 2,304 constrained trajectories with the third advance excluded from the decoder. We reuse the original logits and add 259 previously unseen prefix queries across both controls. For the three models in increasing size order, image successes with both reads required are 8, 20 and 48. With the gauge the counts are 12, 12 and 64. The two controls share a file of 3,072 rows. Reconstruct both sets of supplemental results with the following commands.
+\begin{quote}\small\ttfamily
+python -m experiments.crew\_scores\\
+python -m experiments.last\_move --check
+\end{quote}

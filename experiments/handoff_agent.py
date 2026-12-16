@@ -5,7 +5,6 @@ import argparse
 import hashlib
 import json
 import time
-from PIL import Image
 
 from roboshift.takeover import ACTIONS, PROCESS, cases, read_bank, run, ROOT
 
@@ -90,6 +89,7 @@ def evaluate(folder, query):
 
 def infer_all(folder, model, out):
     import torch
+    from PIL import Image
     import transformers
     from .vlm import infer, prepare
     if out.exists():

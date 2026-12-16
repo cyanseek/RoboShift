@@ -5,7 +5,6 @@ from pathlib import Path
 import json
 import hashlib
 import time
-from PIL import Image
 
 from roboshift.takeover import ROOT, cases, read_bank, ACTIONS, run
 from .handoff_agent import prompt, query_id
@@ -55,6 +54,7 @@ def request_id(k, prefix):
 
 def inference(folder, program, question, image, prefix, options):
     import torch
+    from PIL import Image
     proc, model = program
     content = [{"type":"text", "text":question}]
     extra = {}

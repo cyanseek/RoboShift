@@ -35,6 +35,18 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check argument forwarding and local logic server
         run: python -B tests/test_bootstrap.py
+      - name: Verify the archives using only standard Python
+        run: python -S -B -m experiments.check
+      - name: Check full-shift controller choices
+        run: python -S -B -m experiments.crew_scores
+      - name: Verify takeover runs
+        run: python -S -B -m experiments.handoff_scores --check
+      - name: Verify action-limit controls
+        run: python -S -B -m experiments.last_move --check
+      - name: Check the cost of observation
+        run: python -S -B -m experiments.inspection --check
+      - name: Verify inspection budgets
+        run: python -S -B -m experiments.budget --runs results
       - name: Create isolated environment
         run: python -m venv .venv
       - name: Install pinned packages

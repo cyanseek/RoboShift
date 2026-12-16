@@ -1,0 +1,34 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=0pt,headsep=0pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,array,tabularx}
+\usepackage{hyperref}
+\definecolor{link}{HTML}{096255}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdftitle={Can a Robot-Use Agent Sign Off on This Job?},pdfauthor={RoboShift}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\name}{RoboShift}
+\newcommand{\head}[1]{\vspace{1pt}\par\textbf{#1}\quad}
+\newcommand{\fig}[3]{\refstepcounter{figure}\label{#1}\par\noindent\includegraphics[width=\linewidth]{figures/#2.pdf}\par\vspace{-3pt}{\small\textbf{Figure \thefigure.} #3\par}\vspace{3pt}}
+\newcommand{\tab}[2]{\refstepcounter{table}\label{#1}\par{\small\textbf{Table \thetable.} #2\par}\vspace{1pt}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-9pt plus -2pt minus -1pt}{4pt}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-7pt}{2pt}{\normalfont\normalsize\bfseries}}
+\newcommand{\manualtitle}{\par\vspace*{4pt}\hrule height 3pt\vspace{10pt}
+{\centering\fontsize{18}{21}\selectfont\bfseries
+Can a Robot-Use Agent Sign Off on This Job?\\[2pt]
+\large Testing Software and Physical Evidence in \name\par}
+\vspace{6pt}\hrule height 1pt\vspace{12pt}
+{\centering\bfseries\href{https://github.com/cyanseek/RoboShift}{github.com/cyanseek/RoboShift}\quad\textnormal{Technical report \enspace$\cdot$\enspace 16 December 2026}\par}\vspace{5pt}}
+\makeatother
+\raggedbottom
+\begin{document}
+\input{main}
+\end{document}

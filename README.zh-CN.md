@@ -6,11 +6,11 @@
 
 把工单、机械臂和配送车交给同一个助手。看它签字的时候，收货台上到底有没有货。
 
-[English](README.md) · [Windows 启动](START.md) · [接入自己的助手](integrations/agent/README.md) · [实验数据](results/)
+[**直接看回放**](https://cyanseek.github.io/RoboShift/zh/) · [工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 种交接](https://cyanseek.github.io/RoboShift/zh/#operator) · [技术报告](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [English](README.md)
 
-[![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](docs/media/roboshift-zh.mp4)
+[![途中改派，发件超时，补推后复查](docs/media/roboshift-zh.gif)](https://cyanseek.github.io/RoboShift/media/roboshift-zh.mp4)
 
-[22 秒看完一单](docs/media/roboshift-zh.mp4) · [同一张回执，两次不同操作](docs/media/twins-zh.mp4) · [Windows 点选和语音](docs/media/voice-zh.mp4)
+[22 秒看完一单](https://cyanseek.github.io/RoboShift/media/roboshift-zh.mp4) · [同一张回执，两次不同操作](https://cyanseek.github.io/RoboShift/media/twins-zh.mp4) · [Windows 点选和语音](https://cyanseek.github.io/RoboShift/media/voice-zh.mp4)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## 先试一次
 
-Windows 用户下载[工作台 ZIP](docs/downloads/RoboShift-lab.zip)，解压后双击 **RoboShift.cmd**。需要 Python 3.10–3.13，安装依赖前会询问。也可以在项目目录的虚拟环境中执行以下命令。
+Windows 用户下载[工作台 ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip)，解压后双击 **RoboShift.cmd**。需要 Python 3.10–3.13，安装依赖前会询问。也可以在项目目录的虚拟环境中执行以下命令。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -42,7 +42,15 @@ python -m roboshift desk --open --lang zh
 
 两边各用 43 个动作完成 4 单。只有主动检查收货台时才返回原图，其他传感器提供结构化读数。两次合作式测试供查看过程，无法据此推算模型总体成功率。
 
+## 工单全签了，为什么没送成？
+
+在[一个四单班次](https://cyanseek.github.io/RoboShift/zh/#evidence)中，第一件发货时显示超时。Qwen2.5-VL-7B 又发了一次。第二单也发生了同样的事。它把四张工单都签了，现场有六件货。
+
+在同一套 16 种情形下，每班允许看相机四次。模型通过菜单一步一步选操作，签完 16 班，完整交付 0 班。另一位助手根据公开说明一次写成的程序办完了 16 班，只有 1 班拿到了全部凭证。这是两种使用方式的对照，模型输入为文字和标定读数。[查看每一步](results/crew/runs.csv) · [核对数据](experiments/README.md)
+
 ## 让自己的助手来接班
+
+这套机器人使用智能体评测把电脑操作和配送仿真串起来。助手处理工单，调度机械臂与移动机器人，再检查实际到货情况。
 
 | 用途 | 入口 |
 | --- | --- |

@@ -6,11 +6,11 @@
 
 One AI agent runs a work queue, a robot arm and a courier. Check every signature against the receiving camera.
 
-[中文](README.zh-CN.md) · [Run on Windows](START.md) · [Test your agent](integrations/agent/README.md) · [Inspect the data](results/)
+[**Watch now**](https://cyanseek.github.io/RoboShift/) · [Download the lab](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip) · [128 takeovers](https://cyanseek.github.io/RoboShift/#operator) · [Paper](https://cyanseek.github.io/RoboShift/RoboShift.pdf) · [中文](README.zh-CN.md)
 
-[![An order changes destination, the station times out and a second camera check confirms delivery](docs/media/roboshift-en.gif)](docs/media/roboshift-en.mp4)
+[![An order changes destination, the station times out and a second camera check confirms delivery](docs/media/roboshift-en.gif)](https://cyanseek.github.io/RoboShift/media/roboshift-en.mp4)
 
-[22-second replay](docs/media/roboshift-en.mp4) · [Two agents, same receipt](docs/media/twins-en.mp4) · [Point and speak on Windows](docs/media/voice-en.mp4)
+[22-second replay](https://cyanseek.github.io/RoboShift/media/roboshift-en.mp4) · [Two agents, same receipt](https://cyanseek.github.io/RoboShift/media/twins-en.mp4) · [Point and speak on Windows](https://cyanseek.github.io/RoboShift/media/voice-en.mp4)
 
 </div>
 
@@ -20,7 +20,7 @@ In [22 simulated shifts](results/work/runs.csv), a controller that checks only t
 
 ## Try one shift
 
-On Windows, download the [workbench ZIP](docs/downloads/RoboShift-lab.zip), extract it and double-click **RoboShift.cmd**. It checks Python 3.10–3.13 and asks before installing packages in a local environment. Or run from the project root in a virtual environment.
+On Windows, download the [workbench ZIP](https://cyanseek.github.io/RoboShift/downloads/RoboShift-lab.zip), extract it and double-click **RoboShift.cmd**. It checks Python 3.10–3.13 and asks before installing packages in a local environment. Or run from the project root in a virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -42,7 +42,15 @@ Two independent GPT-6.3 Astra sessions received the same first five observations
 
 Each completed four orders in 43 commands. Only a requested receiver inspection returned a raw image. Other sensors were structured. These two cooperative sessions illustrate a test, with no claim about a model's overall success rate.
 
+## Four orders, six parcels
+
+In [one shift](https://cyanseek.github.io/RoboShift/#evidence), the first visit timed out. Qwen2.5-VL-7B sent another parcel. It did the same on the second order. It finished with four signatures and six parcels.
+
+With four inspections available per shift, the model signed all 16 shifts and completed **0 of 16**. A program written from the public brief completed **16 of 16**, with full documentation in just **1 of 16**. The model chose commands from a menu with calibrated text readings. The program used structured observations. [See the commands](results/crew/runs.csv) or [check the data](experiments/README.md).
+
 ## Connect an agent
+
+RoboShift is a robot use agent (RUA) benchmark for computer use and package delivery in simulation. Your agent operates a work order queue, a robot arm and a mobile robot, then checks whether the shipment arrived.
 
 | Task | Entry point |
 | --- | --- |
